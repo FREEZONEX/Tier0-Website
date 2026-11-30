@@ -69,7 +69,7 @@ import {
   t as be,
   u as xe,
 } from "./TBRoaUTAt.Cu8l6vlW.mjs?v=20261116-migration-v2";
-import { m as Se, n as Ce, p as we, t as Te } from "./shared-lib.CHy_rbfQ.mjs?v=20261116-migration-v2";
+import { m as Se, n as Ce, p as we, t as Te } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
 import { n as K, t as Ee } from "./CoveredDepth.CpvS7AHa.mjs?v=20261116-migration-v2";
 import { i as De, n as Oe, r as ke, t as Ae } from "./F3NdZsOi7.BZcXtl7q.mjs?v=20261116-migration-v2";
 import { i as je, n as Me, r as Ne, t as Pe } from "./HNigw6pHS.BbLcGwmq.mjs?v=20261116-migration-v2";
@@ -1505,7 +1505,7 @@ function kt() {
       o(),
       L(),
       (wt = `"Inter", "SF Pro Text", "PingFang SC", ui-sans-serif, system-ui, sans-serif`),
-      (Tt = `https://tier0.cn/login`),
+      (Tt = `https://studio.tier0.cn/login`),
       (Et = `Build a factory WMS for raw and finished goods. Track orders, materials, batches, locations and containers from receiving to dispatch, with role handovers and stock movements.`),
       (Dt = `为本厂构建原料与成品仓库管理软件，关联订单、物料、批次、库位和容器。支持收货上架、拣货复核、生产领料与客户发货；按岗位确认交接，记录库存与收发流水。`),
       (Ot = `
@@ -8130,7 +8130,7 @@ function si() {
                                               V8jenVZfv: `rgb(0, 0, 0)`,
                                               variant: $(`I3xk_f4ia`),
                                               width: `100%`,
-                                              WNF2s4XjK: `https://tier0.cn/login`,
+                                              WNF2s4XjK: `https://studio.tier0.cn/login`,
                                               YfR8TzR1J:
                                                 Q(`v5`, u) ??
                                                 `Build reusable analyses, track KPI trends, and operationalize insights`,
@@ -15545,7 +15545,7 @@ function si() {
                                         variant: $(`PrNCe4621`),
                                         width: `100%`,
                                         WyEZsvRLk: `var(--token-e85dcc3e-e592-4926-8f15-e843778b8dd7, rgb(178, 237, 29))`,
-                                        xofycku__: `https://tier0.cn/login`,
+                                        xofycku__: `https://studio.tier0.cn/login`,
                                       }),
                                     }),
                                   }),

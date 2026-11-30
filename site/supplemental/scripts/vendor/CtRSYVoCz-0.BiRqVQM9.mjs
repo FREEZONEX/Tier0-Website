@@ -1142,7 +1142,7 @@ function $() {
             "--framer-text-decoration": `underline`,
           },
           children: /*#__PURE__*/ t(i, {
-            href: `https://tier0.cn/login`,
+            href: `https://studio.tier0.cn/login`,
             motionChild: !0,
             nodeId: `YQV4VuIGa`,
             openInNewTab: !0,
@@ -1169,7 +1169,7 @@ function $() {
             "--framer-text-color": `rgb(5, 11, 20)`,
           },
           children: /*#__PURE__*/ t(i, {
-            href: `https://tier0.cn/login`,
+            href: `https://studio.tier0.cn/login`,
             motionChild: !0,
             nodeId: `YQV4VuIGa`,
             openInNewTab: !0,

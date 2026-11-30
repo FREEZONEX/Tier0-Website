@@ -46,7 +46,7 @@ import {
   yt as ce,
 } from "./framer.Db34W8CG.mjs?v=20261116-migration-v2";
 import { n as le, t as L } from "./ShimmerGrid_Prod.D8QXYPOQ.mjs?v=20261116-migration-v2";
-import { m as ue, n as de, p as R, t as z } from "./shared-lib.CHy_rbfQ.mjs?v=20261116-migration-v2";
+import { m as ue, n as de, p as R, t as z } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
 import { i as fe, n as pe, r as me, t as B } from "./HNigw6pHS.BbLcGwmq.mjs?v=20261116-migration-v2";
 import { n as he, t as V } from "./O2sCN9yxq.5YGffmfa.mjs?v=20261116-migration-v2";
 import {
@@ -5731,7 +5731,7 @@ function pt() {
                                       H7eKfGy5E: J(`v55`, g) ?? `预约会议`,
                                       height: `100%`,
                                       id: `mz3XrQD1b`,
-                                      IoXK6IEoz: `https://tier0.cn/login`,
+                                      IoXK6IEoz: `https://studio.tier0.cn/login`,
                                       layoutId: `mz3XrQD1b`,
                                       style: { width: `100%` },
                                       variant: X(`Rym8t4ER5`),
