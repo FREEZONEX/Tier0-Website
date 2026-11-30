@@ -151,6 +151,17 @@ const LOGIN_URL = {
   en: "https://studio.tier0.cn/login",
   zh: "https://studio.tier0.cn/login"
 };
+// 国内 Cloud Base / Growth「立即订阅」。年付参数是 annual。试用仍走 LOGIN_URL。
+const STUDIO_SUBSCRIBE = {
+  base: {
+    monthly: "https://studio.tier0.cn/login?redirect=%2Fws%3Fredirect%3D%252Fhome%253Fupgrade%253D1%2526plan%253Dbase%2526cycle%253Dmonthly",
+    yearly: "https://studio.tier0.cn/login?redirect=%2Fws%3Fredirect%3D%252Fhome%253Fupgrade%253D1%2526plan%253Dbase%2526cycle%253Dannual"
+  },
+  growth: {
+    monthly: "https://studio.tier0.cn/login?redirect=%2Fws%3Fredirect%3D%252Fhome%253Fupgrade%253D1%2526plan%253Dgrowth%2526cycle%253Dmonthly",
+    yearly: "https://studio.tier0.cn/login?redirect=%2Fws%3Fredirect%3D%252Fhome%253Fupgrade%253D1%2526plan%253Dgrowth%2526cycle%253Dannual"
+  }
+};
 const TIPS = {
   price: l(
     "Monthly promo applies to first-time subscribers only. Yearly is paid upfront, about 9 months of the regular price.",
@@ -1068,7 +1079,8 @@ function Tier0PricingTable(props) {
       note: ""
     };
   };
-  const cta = (id) => id === "trial" ? Btn(startUrl, t(T.trial)) : id === "scale" ? Btn(mailto, t(T.sales)) : Btn(startUrl, t(T.start), id === "growth");
+  const subscribeHref = (id) => STUDIO_SUBSCRIBE[id][cycle === "yearly" ? "yearly" : "monthly"];
+  const cta = (id) => id === "trial" ? Btn(startUrl, t(T.trial)) : id === "scale" ? Btn(mailto, t(T.sales)) : Btn(subscribeHref(id), t(T.start), id === "growth");
   const miniPrice = (id) => {
     const x = price(id);
     const key = `${id}-${cycle}-${lang}`;
@@ -2251,7 +2263,7 @@ function Tier0PricingTable(props) {
       "c",
       CLOUD_PLANS.slice(1).map((p) => ({
         name: t(p.name),
-        href: p.id === "scale" ? mailto : startUrl
+        href: p.id === "scale" ? mailto : subscribeHref(p.id)
       })),
       CLOUD_COMPARE,
       cloudPriceRow.slice(1)
