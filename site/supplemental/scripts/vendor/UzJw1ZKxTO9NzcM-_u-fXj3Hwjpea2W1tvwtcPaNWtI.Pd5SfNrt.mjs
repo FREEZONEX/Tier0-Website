@@ -97,7 +97,7 @@ import { n as q, t as We } from "./Video.DnHPb52u.mjs?v=20261116-migration-v2";
 import { n as J, t as Ge } from "./ShimmerGrid_Prod.D8QXYPOQ.mjs?v=20261116-migration-v2";
 import { a as Y, i as Ke, n as qe, o as Je, r as Ye, t as Xe } from "./TBRoaUTAt.Cu8l6vlW.mjs?v=20261116-migration-v2";
 import { i as Ze, n as Qe, r as $e, t as et } from "./O8Bh5Q3QT.CjUYgado.mjs?v=20261116-migration-v2";
-import { g as tt, h as nt, m as rt, n as it, p as at, t as ot } from "./shared-lib.CHy_rbfQ.mjs?v=20261116-migration-v2";
+import { g as tt, h as nt, m as rt, n as it, p as at, t as ot } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
 import { n as st, t as ct } from "./CoveredDepth.CpvS7AHa.mjs?v=20261116-migration-v2";
 import { i as lt, n as ut, r as dt, t as ft } from "./F3NdZsOi7.BZcXtl7q.mjs?v=20261116-migration-v2";
 import { i as pt, n as mt, r as ht, t as gt } from "./HNigw6pHS.BbLcGwmq.mjs?v=20261116-migration-v2";
@@ -10018,7 +10018,7 @@ function wo() {
                                           V8jenVZfv: `var(--token-a48e7a66-3d76-4bfa-9d8c-23d3e889a2fa, rgb(255, 255, 255))`,
                                           variant: ao(`I3xk_f4ia`),
                                           width: `100%`,
-                                          WNF2s4XjK: `https://tier0.cn/login`,
+                                          WNF2s4XjK: `https://studio.tier0.cn/login`,
                                         }),
                                       }),
                                     }),
@@ -10103,7 +10103,7 @@ function wo() {
                                           V8jenVZfv: `var(--token-a48e7a66-3d76-4bfa-9d8c-23d3e889a2fa, rgb(255, 255, 255))`,
                                           variant: ao(`I3xk_f4ia`),
                                           width: `100%`,
-                                          WNF2s4XjK: `https://tier0.cn/login`,
+                                          WNF2s4XjK: `https://studio.tier0.cn/login`,
                                         }),
                                       }),
                                     }),
@@ -10481,7 +10481,7 @@ function wo() {
                                     V8jenVZfv: `var(--token-a48e7a66-3d76-4bfa-9d8c-23d3e889a2fa, rgb(255, 255, 255))`,
                                     variant: ao(`I3xk_f4ia`),
                                     width: `100%`,
-                                    WNF2s4XjK: `https://tier0.cn/login`,
+                                    WNF2s4XjK: `https://studio.tier0.cn/login`,
                                   }),
                                 }),
                               }),
@@ -19238,7 +19238,7 @@ function gc() {
                                                     bWnYL7Tgp: `var(--token-2727a40a-6355-410e-b173-94b4ce7b76c2, rgb(255, 255, 255))`,
                                                     D2jRnfGwK: 4,
                                                     g97uKeFXD: `var(--token-a48e7a66-3d76-4bfa-9d8c-23d3e889a2fa, rgb(255, 255, 255))`,
-                                                    GDBvPe0Ba: `https://tier0.cn/login`,
+                                                    GDBvPe0Ba: `https://studio.tier0.cn/login`,
                                                     height: `100%`,
                                                     id: `QSri0wZj0`,
                                                     JlMs2doIJ: !0,

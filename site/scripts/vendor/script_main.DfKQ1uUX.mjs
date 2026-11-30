@@ -288,7 +288,7 @@ function $() {
             OWjBLBy7w: `testimony`,
             tZPXNdqbK: `digital-twin-anchor`,
           },
-          page: x(() => import("./UzJw1ZKxTO9NzcM-_u-fXj3Hwjpea2W1tvwtcPaNWtI.Pd5SfNrt.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./UzJw1ZKxTO9NzcM-_u-fXj3Hwjpea2W1tvwtcPaNWtI.Pd5SfNrt.mjs?v=20261130-login")),
           path: `/`,
         },
         GhEbGg1jJ: {
@@ -307,12 +307,12 @@ function $() {
         },
         u6PUjJsUM: {
           elements: { WkDDoqCtu: `talk-to-expert` },
-          page: x(() => import("./SQzaCQfZqCry9RQWNJ4yPKxqDoUSStZnRspER-HE3Vk.CPFjQbVs.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./SQzaCQfZqCry9RQWNJ4yPKxqDoUSStZnRspER-HE3Vk.CPFjQbVs.mjs?v=20261130-login")),
           path: `/product/tier0-platform/uns`,
         },
         DGsQOiGKT: {
           elements: { pm_khSEhW: `talk-to-expert` },
-          page: x(() => import("./OAGwafmaN0jXifUNF3G9oZwhg1zZEw1aN5Q_l5HC-bM.Du-YmpuM.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./OAGwafmaN0jXifUNF3G9oZwhg1zZEw1aN5Q_l5HC-bM.Du-YmpuM.mjs?v=20261130-login")),
           path: `/product/tier0-platform/app-library`,
         },
         e0LeoctYs: {
@@ -411,12 +411,12 @@ function $() {
         },
         OYGu2SDQ6: {
           elements: { hhcnXrc4e: `plan`, Jv0lFmBNF: `talk-to--expert` },
-          page: x(() => import("./_jgnQmF2SLIRazi-nsRfyY0b3W36kUSTp7fRIujzSRc.DNM-9mqO.mjs?v=20261126-pricing-header")),
+          page: x(() => import("./_jgnQmF2SLIRazi-nsRfyY0b3W36kUSTp7fRIujzSRc.DNM-9mqO.mjs?v=20261130-login")),
           path: `/pricing`,
         },
         CtRSYVoCz: {
           elements: { VFNRg9rWr: `template` },
-          page: x(() => import("./RpBKRN6rxeYHejr-fKpQCYVt3TtEtof_iHqUTTFASJU.B1EXc3kr.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./RpBKRN6rxeYHejr-fKpQCYVt3TtEtof_iHqUTTFASJU.B1EXc3kr.mjs?v=20261130-login")),
           path: `/product/tier0-platform/app-builder`,
         },
         TEUe5r_sl: {
@@ -428,7 +428,7 @@ function $() {
             RsXlxeQOg: `app-builder-library-2`,
             wo16Olr54: `app-builder-library`,
           },
-          page: x(() => import("./UIIOtbKw0ARUCMbFJsidtnAC4b8Uie29Nyu2cIX6Ruc.CiPSlD_P.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./UIIOtbKw0ARUCMbFJsidtnAC4b8Uie29Nyu2cIX6Ruc.CiPSlD_P.mjs?v=20261130-login")),
           path: `/solution/wms`,
         },
         RltDUtwQC: {

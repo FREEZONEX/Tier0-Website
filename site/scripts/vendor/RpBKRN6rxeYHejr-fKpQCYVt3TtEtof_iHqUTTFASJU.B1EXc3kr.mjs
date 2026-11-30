@@ -56,7 +56,7 @@ import {
 import { n as ge, t as _e } from "./Video.DnHPb52u.mjs?v=20261116-migration-v2";
 import { n as ve, t as ye } from "./ShimmerGrid_Prod.D8QXYPOQ.mjs?v=20261116-migration-v2";
 import { a as be, i as xe, n as Se, o as Ce, r as we, t as Te } from "./TBRoaUTAt.Cu8l6vlW.mjs?v=20261116-migration-v2";
-import { m as Ee, n as De, p as Oe, t as ke } from "./shared-lib.CHy_rbfQ.mjs?v=20261116-migration-v2";
+import { m as Ee, n as De, p as Oe, t as ke } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
 import { i as Ae, n as je, r as Me, t as Ne } from "./F3NdZsOi7.BZcXtl7q.mjs?v=20261116-migration-v2";
 import { i as Pe, n as Fe, r as Ie, t as Le } from "./HNigw6pHS.BbLcGwmq.mjs?v=20261116-migration-v2";
 import { i as Re, n as ze, r as Be, t as Ve } from "./IIMP8Vr9g.Cf7xPKPX.mjs?v=20261116-migration-v2";
@@ -1490,7 +1490,7 @@ function Bn(e) {
 var Vn;
 function Hn() {
   return (Hn = t(() => {
-    (A(), (Vn = { AYmst8Nt3: new L(() => import("./CtRSYVoCz-0.BiRqVQM9.mjs?v=20261116-migration-v2")) }));
+    (A(), (Vn = { AYmst8Nt3: new L(() => import("./CtRSYVoCz-0.BiRqVQM9.mjs?v=20261130-login")) }));
   }))();
 }
 var Un,
@@ -1966,7 +1966,7 @@ function xr() {
                                                         V8jenVZfv: `rgb(0, 0, 0)`,
                                                         variant: K(`I3xk_f4ia`),
                                                         width: `100%`,
-                                                        WNF2s4XjK: `https://tier0.cn/login`,
+                                                        WNF2s4XjK: `https://studio.tier0.cn/login`,
                                                       }),
                                                     }),
                                                   }),
@@ -5525,7 +5525,7 @@ function xr() {
                                                     "--framer-text-color": `rgb(5, 11, 20)`,
                                                   },
                                                   children: /*#__PURE__*/ d(z, {
-                                                    href: `https://tier0.cn/login`,
+                                                    href: `https://studio.tier0.cn/login`,
                                                     motionChild: !0,
                                                     nodeId: `YQV4VuIGa`,
                                                     openInNewTab: !0,
@@ -5559,7 +5559,7 @@ function xr() {
                                                   "--framer-text-decoration": `underline`,
                                                 },
                                                 children: /*#__PURE__*/ d(z, {
-                                                  href: `https://tier0.cn/login`,
+                                                  href: `https://studio.tier0.cn/login`,
                                                   motionChild: !0,
                                                   nodeId: `YQV4VuIGa`,
                                                   openInNewTab: !0,
@@ -6957,13 +6957,13 @@ function xr() {
                                     W(`v131`, h) ??
                                     `构建团队真正可用的应用，无需编写代码，也无需维护背后的技术栈。`,
                                   DC7Tugabs: W(`v133`, h) ?? `将工作流转化为软件`,
-                                  exikp92XZ: `https://tier0.cn/login`,
+                                  exikp92XZ: `https://studio.tier0.cn/login`,
                                   F_yIFtkLx: W(`v134`, h) ?? `立即体验 Tier0`,
                                   Gl_ZpIhSp: W(`v130`, h) ?? `描述你的⼯作流程，上线真正可⽤的应⽤`,
                                   H7eKfGy5E: W(`v132`, h) ?? `免费开始构建`,
                                   height: `100%`,
                                   id: `QTPO6YHg6`,
-                                  IoXK6IEoz: `https://tier0.cn/login`,
+                                  IoXK6IEoz: `https://studio.tier0.cn/login`,
                                   layoutId: `QTPO6YHg6`,
                                   variant: K(`VAe_lTcMU`),
                                   width: `100%`,

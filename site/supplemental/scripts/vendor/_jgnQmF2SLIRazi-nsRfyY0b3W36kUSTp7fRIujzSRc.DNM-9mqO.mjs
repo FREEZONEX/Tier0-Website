@@ -1,4 +1,4 @@
-import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261126-pricing-header";
+import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261130-login";
 import { t as e } from "./rolldown-runtime.Bi-D_2cA.mjs?v=20261116-migration-v2";
 import {
   D as t,
@@ -51,7 +51,7 @@ import {
   yt as ge,
 } from "./framer.Db34W8CG.mjs?v=20261116-migration-v2";
 import { n as _e, t as N } from "./ShimmerGrid_Prod.D8QXYPOQ.mjs?v=20261116-migration-v2";
-import { m as P, n as ve, p as ye, t as F } from "./shared-lib.CHy_rbfQ.mjs?v=20261116-migration-v2";
+import { m as P, n as ve, p as ye, t as F } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
 import { i as I, n as be, r as xe, t as Se } from "./F3NdZsOi7.BZcXtl7q.mjs?v=20261116-migration-v2";
 import { n as L, t as Ce } from "./b6D6eMBMO.CW6ctkzX.mjs?v=20261116-migration-v2";
 import { n as we, t as Te } from "./O2sCN9yxq.5YGffmfa.mjs?v=20261116-migration-v2";
@@ -1791,7 +1791,7 @@ function Je() {
           packs: `500 / ¥300 · 1,000 / ¥600 · 3,000 / ¥1,800`,
         },
       }),
-      (Be = { en: `https://tier0.cn/login`, zh: `https://tier0.cn/login` }),
+      (Be = { en: `https://studio.tier0.cn/login`, zh: `https://studio.tier0.cn/login` }),
       (Ve = {
         price: z(
           `Monthly promo applies to first-time subscribers only. Yearly is paid upfront, about 9 months of the regular price.`,

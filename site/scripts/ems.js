@@ -1,6 +1,6 @@
 export function mountEnergyPage(emsPage) {
 document.title='能源管理系统 EMS | Tier0 解决方案';
-document.querySelector('[data-build-preview]').onclick=e=>{e.preventDefault();window.open('https://tier0.cn/login','_blank','noopener,noreferrer')};
+document.querySelector('[data-build-preview]').onclick=e=>{e.preventDefault();window.open('https://studio.tier0.cn/login','_blank','noopener,noreferrer')};
 const promptBox=emsPage.querySelector('#builder-prompt'), promptText=promptBox.defaultValue;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let typed=0;promptBox.value='';

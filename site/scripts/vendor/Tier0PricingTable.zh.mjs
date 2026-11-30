@@ -148,8 +148,8 @@ const PRICE = {
   }
 };
 const LOGIN_URL = {
-  en: "https://tier0.cn/login",
-  zh: "https://tier0.cn/login"
+  en: "https://studio.tier0.cn/login",
+  zh: "https://studio.tier0.cn/login"
 };
 const TIPS = {
   price: l(
