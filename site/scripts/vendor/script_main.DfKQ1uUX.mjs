@@ -381,7 +381,7 @@ function $() {
         },
         noD8QKjzo: {
           elements: {},
-          page: x(() => import("./pqn5jp4mPC1P7mxQ6_X-HEkxoAT02sMh4jeM8uhLjRs.DGGg1gVz.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./pqn5jp4mPC1P7mxQ6_X-HEkxoAT02sMh4jeM8uhLjRs.DGGg1gVz.mjs?v=20261201-status-domain")),
           path: `/system-status`,
         },
         KJSVessEO: {

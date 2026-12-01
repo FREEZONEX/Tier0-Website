@@ -16,7 +16,7 @@ function n(e, n) {
       { hash: `1gh6iuu`, mediaQuery: `(min-width: 810px) and (max-width: 1439.98px)` },
       { hash: `1te7pbj`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: t(`v1`, n) ?? `查看 Tier0 云端服务（tier0.dev）的当前可用性及已发布的故障通知。`,
+    description: t(`v1`, n) ?? `查看 Tier0 云端服务（studio.tier0.app）的当前可用性及已发布的故障通知。`,
     elements: {},
     framerSearch: { index: !1 },
     robots: `noindex`,
@@ -31,7 +31,7 @@ function o() {
     ((r = {
       AYmst8Nt3: {
         v0: `系统状态`,
-        v1: `查看 Tier0 Cloud (tier0.dev) 的实时运行状态及已发布的故障通告。`,
+        v1: `查看 Tier0 Cloud (studio.tier0.app) 的实时运行状态及已发布的故障通告。`,
       },
     }),
       (i = 1),
