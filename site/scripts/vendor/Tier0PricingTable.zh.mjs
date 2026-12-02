@@ -1125,7 +1125,7 @@ function Tier0PricingTable(props) {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          padding: mobile ? 20 : 24
+          padding: mobile ? 16 : 24
         }
       },
       /* @__PURE__ */ React.createElement(
@@ -1365,7 +1365,7 @@ function Tier0PricingTable(props) {
       {
         style: {
           overflowX: mobile ? "auto" : "visible",
-          marginTop: mobile ? 56 : 96
+          marginTop: mobile ? 40 : 96
         }
       },
       /* @__PURE__ */ React.createElement(
@@ -1637,7 +1637,7 @@ function Tier0PricingTable(props) {
     ...g,
     rows: g.rows.map((r) => ({ ...r, cells: r.cells.slice(1) }))
   }));
-  const Section = (title, body) => /* @__PURE__ */ React.createElement(Reveal, { style: { marginTop: mobile ? 64 : 112 } }, /* @__PURE__ */ React.createElement(
+  const Section = (title, body) => /* @__PURE__ */ React.createElement(Reveal, { style: { marginTop: mobile ? 40 : 112 } }, /* @__PURE__ */ React.createElement(
     "div",
     {
       style: {
@@ -1704,7 +1704,7 @@ function Tier0PricingTable(props) {
       style: {
         border: `1px solid ${C.line}`,
         borderRadius: 4,
-        padding: mobile ? 20 : 24,
+        padding: mobile ? 16 : 24,
         display: "flex",
         flexDirection: "column",
         gap: 10
@@ -1903,7 +1903,7 @@ function Tier0PricingTable(props) {
             display: "flex",
             alignItems: "center",
             gap: 10,
-            padding: "12px 24px",
+            padding: mobile ? "10px 16px" : "12px 24px",
             background: head.bg,
             borderBottom: `1px solid ${C.line}`,
             fontFamily: MONO,
@@ -1924,7 +1924,7 @@ function Tier0PricingTable(props) {
         "div",
         {
           style: {
-            padding: mobile ? 20 : 24,
+            padding: mobile ? 16 : 24,
             display: "flex",
             flexDirection: "column",
             gap: 12,
@@ -2010,7 +2010,7 @@ function Tier0PricingTable(props) {
       )
     );
   };
-  const Overview = /* @__PURE__ */ React.createElement(Reveal, { style: { marginBottom: mobile ? 56 : 88 } }, /* @__PURE__ */ React.createElement(
+  const Overview = /* @__PURE__ */ React.createElement(Reveal, { style: { marginBottom: mobile ? 32 : 88 } }, /* @__PURE__ */ React.createElement(
     "div",
     {
       style: {

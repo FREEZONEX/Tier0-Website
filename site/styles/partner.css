@@ -1403,3 +1403,6 @@ html.eam-document #main>.framer-ajZR9{padding-inline:0!important}
 
 /* Restore the outlined recruitment tag in the hero. */
 #partner-page .hero .eyebrow{display:inline-flex;align-items:center;justify-content:center;width:max-content;box-sizing:border-box;padding:6px 14px;border:1px solid #d5d7d9;border-radius:999px;background:#ffffffb3;color:#737980;font-size:14px;line-height:1.5;font-weight:400;align-self:center}
+
+/* Keep the hero card crop at the viewport edge on wide displays. */
+@media(min-width:701px){#partner-page .company-photo-stage{max-width:none}}
