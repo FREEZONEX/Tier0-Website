@@ -1406,3 +1406,13 @@ html.eam-document #main>.framer-ajZR9{padding-inline:0!important}
 
 /* Keep the hero card crop at the viewport edge on wide displays. */
 @media(min-width:701px){#partner-page .company-photo-stage{max-width:none}}
+
+/* Align the mobile timeline with each stage label rather than the list edge. */
+@media(max-width:700px){
+#partner-page .authorization-timeline{padding-left:0;gap:26px}
+#partner-page .authorization-timeline:before{display:none}
+#partner-page .authorization-timeline>li{padding-left:28px}
+#partner-page .authorization-timeline>li:before,#partner-page .authorization-timeline>li:nth-child(4):before,#partner-page .authorization-timeline>li:last-child:before{box-sizing:border-box;left:0;right:auto;top:17px;width:10px;height:10px;border:2px solid white;border-radius:50%;background:#d7d9dc;z-index:1}
+#partner-page .authorization-timeline>li:after{content:'';position:absolute;left:4px;top:22px;bottom:-48px;width:2px;background:#e8e9eb;z-index:0}
+#partner-page .authorization-timeline>li:last-child:after{display:none}
+}
