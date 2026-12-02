@@ -10,3 +10,9 @@
 地区引导资源 `scripts/geo-guidance.v*.js` 和 `styles/geo-guidance.v*.css` 也供国际官网 Framer 使用。更新时发布新的文件名，保留两站仍在使用的版本。回滚整站时保留 Framer 仍引用的 JS 和 CSS 并回读正式 URL。若无法保留，先在 Framer 撤下引用或切回可用版本，确认发布生效后再回滚国内站。
 
 2026-11-17 上线基线：46 页，4,724 处资源引用通过。下载页有6个入口，站点包含8份PDF资源。该计数只描述基线，不限制后续新增页面。
+
+## 中文站旧案例链接
+
+将 [案例跳转配置](operations/production-line-redirect.conf) 合入 tier0.cn 的 HTTPS server 块。配置位于站点 ZIP 之外，需要单独应用。检查现有同名 location，执行 nginx -t 并按运维流程重载。若 CDN 缓存了旧的 404，刷新这两个旧路径。
+
+验收带和不带尾斜杠的旧链接，两者的首个响应都应为 301，Location 路径均为 `/solution/production-line-optimization/`，并保留原查询参数。跟随跳转后应返回 200，页面标题包含“生产线优化”。

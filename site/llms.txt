@@ -1,0 +1,26 @@
+# Tier0 中文官网
+
+> Tier0 面向制造企业和工业系统集成商，通过统一命名空间（UNS）连接设备与业务系统的数据，在同一数据基础上构建工业应用。
+
+## 产品与文档
+
+- [平台概览](https://tier0.cn/product/tier0-platform/)：了解数据采集、建模和工业应用如何协同工作。
+- [统一命名空间](https://tier0.cn/product/tier0-platform/uns/)：将设备和业务数据组织成可复用的实时数据模型。
+- [数据采集](https://tier0.cn/product/tier0-platform/data-collection/)：连接 PLC、设备、API 与企业系统。
+- [应用构建器](https://tier0.cn/product/tier0-platform/app-builder/)：构建和发布使用工业数据的应用。
+- [应用模板库](https://tier0.cn/product/tier0-platform/app-library/)：查看可复用的工业应用模板。
+- [中文操作文档](https://tier0.cn/docs/zh-cn/)：查找操作步骤、配置说明和使用示例。
+- [版本与价格](https://tier0.cn/pricing/)：比较产品版本和部署选项。
+
+## 制造场景
+
+- [制造执行系统（MES）](https://tier0.cn/solution/mes/)：连接订单、工单、设备与质量批次。
+- [仓储管理系统（WMS）](https://tier0.cn/solution/wms/)：管理库存、物料追溯和仓储作业。
+- [能源管理系统（EMS）](https://tier0.cn/solution/ems/)：分析车间用能、产品单耗和能源告警。
+- [生产线优化案例](https://tier0.cn/solution/production-line-optimization/)：了解离散制造中的质量追溯和生产事件响应。
+
+## 中文资源
+
+- [什么是统一命名空间](https://tier0.cn/resource/blogs/what-is-unified-namespace/)：了解 UNS 的概念，以及与点对点集成的区别。
+- [资料下载](https://tier0.cn/resource/downloads/)：获取产品资料与工业数字化白皮书。
+- [技术博客](https://tier0.cn/resource/blogs/menu/)：阅读工业数据集成、应用开发和车间数字化文章。
