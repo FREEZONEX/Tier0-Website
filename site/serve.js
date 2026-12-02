@@ -9,6 +9,7 @@ import { pipeline } from 'node:stream';
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const MIME = {
+  '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
   '.pdf': 'application/pdf',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8', '.mjs': 'application/javascript; charset=utf-8',
@@ -28,16 +29,13 @@ function insideRoot(file) {
 function isFile(file) {
   try { return fs.statSync(file).isFile(); } catch { return false; }
 }
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'page-manifest.json'), 'utf8'));
+const pageFiles = new Map(manifest.entries.map(({ url, file }) => [new URL(url).pathname, file]));
+
 function locate(urlPath) {
-  if (urlPath === '/') return path.join(ROOT, 'index.html');
-  if (/^\/product\/tier0-platform\/?$/.test(urlPath)) return path.join(ROOT, 'supplemental/index.html');
-  if (/^\/resource\/downloads\/?$/.test(urlPath)) return path.join(ROOT, 'supplemental/subpages/resource_downloads.html');
-  if (!path.extname(urlPath)) {
-    const slug = urlPath.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
-    const candidate = path.join(ROOT, 'subpages', slug + '.html');
-    return isFile(candidate) ? candidate : path.join(ROOT, 'index.html');
-  }
-  return path.resolve(ROOT, '.' + urlPath);
+  const route = urlPath.replace(/\/$/, '') || '/';
+  const pageFile = pageFiles.get(route);
+  return pageFile ? path.join(ROOT, pageFile) : path.resolve(ROOT, '.' + urlPath);
 }
 function encodingAllowed(header, encoding) {
   return header.split(',').some(part => {
@@ -46,6 +44,12 @@ function encodingAllowed(header, encoding) {
     return name === encoding && (!quality || Number(quality.trim().slice(2)) > 0);
   });
 }
+
+const legacyRoutes = new Map([
+  ['/zh', '/'],
+  ['/solution/use-case/production-line-optimization', '/solution/production-line-optimization/'],
+  ['/zh/resource/blogs/reinventing-industrial-software', '/resource/blogs/reinventing-industrial-software'],
+]);
 
 const server = http.createServer((req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) {
@@ -56,6 +60,12 @@ const server = http.createServer((req, res) => {
   catch { res.writeHead(400); res.end('Bad request'); return; }
   if (pathname.includes('\0') || !insideRoot(path.resolve(ROOT, '.' + pathname))) {
     res.writeHead(403); res.end('Forbidden'); return;
+  }
+  const route = pathname.replace(/\/$/, '');
+  if (legacyRoutes.has(route)) {
+    const queryAt = req.url.indexOf('?');
+    const query = queryAt < 0 ? '' : req.url.slice(queryAt);
+    res.writeHead(301, { Location: legacyRoutes.get(route) + query }); res.end(); return;
   }
   if (/\/(?:resource\/)?downloads-info(?:\.html)?\/?$/.test(pathname)) {
     res.writeHead(302, { Location: '/resource/downloads', 'Cache-Control': 'no-store' }); res.end(); return;
