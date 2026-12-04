@@ -466,9 +466,8 @@ const CSS = `
 .t0p-li:hover .t0p-i{color:${C.faint}}
 .t0p-monthly-offer-slot{min-height:42px;padding-top:2px;box-sizing:border-box}
 .t0p-monthly-offer-slot+div{margin-top:2px!important}
-.t0p-billing-total{display:block;color:#737373;font-size:13px;line-height:20px}
+.t0p-billing-total,.t0p-trial-note{display:block;color:#737373;font-size:13px;line-height:20px}
 .t0p-monthly-offer{display:inline-flex;vertical-align:top;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;background:#eaf6cf;color:#507a00;max-width:100%;font-size:12px;font-weight:600;line-height:18px}
-.t0p-trial-note{display:block;color:#737373;font-size:14px;line-height:20px}
 
 
 .t0p-i:hover,.t0p-i[data-open="1"]{color:${C.text}!important}

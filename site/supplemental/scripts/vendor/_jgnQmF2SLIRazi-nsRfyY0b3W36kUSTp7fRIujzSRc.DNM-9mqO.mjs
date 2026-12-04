@@ -1,4 +1,4 @@
-import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261204-pricing-trial-line";
+import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261204-pricing-trial-style";
 import { t as e } from "./rolldown-runtime.Bi-D_2cA.mjs?v=20261116-migration-v2";
 import {
   D as t,
