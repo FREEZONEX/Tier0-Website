@@ -640,7 +640,7 @@ function $() {
           }),
         }),
       })),
-      (j = `GTM-NRRWS67W`),
+      (j = `GTM-K3BTFFPC`),
       (M = `Cookie 设置`),
       (N = `接受`),
       (P = `拒绝`),

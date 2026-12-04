@@ -37,7 +37,7 @@ import {
   wt as I,
   yt as ee,
 } from "./framer.Db34W8CG.mjs?v=20261116-migration-v2";
-import { m as L, n as R, p as z, t as B } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
+import { m as L, n as R, p as z, t as B } from "./shared-lib.CHy_rbfQ.mjs?v=20261204-gtm";
 import { n as V, r as te } from "./noD8QKjzo.GrHGxUMQ.mjs?v=20261116-migration-v2";
 async function ne(e, t = fetch) {
   let n = performance.now(),
