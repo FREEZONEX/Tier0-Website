@@ -1052,14 +1052,13 @@ function Tier0PricingTable(props) {
       }
     ))
   );
-  const hasMonthlyOffer = cycles.base === "monthly" || cycles.growth === "monthly";
   const billingTotal = id => {
     const [, monthly, annual] = P[id];
     const cycle = cycles[id];
     return cycle === "monthly" ? monthly : cycle === "biennial" ? (id === "base" ? 17940 : 47940) * 2 : annual;
   };
   const price = (id, billedAmount = false) => {
-    if (id === "trial") return { big: t(T.free), unit: lang === "zh" && hasMonthlyOffer ? "" : t(T.trialNote), note: "" };
+    if (id === "trial") return { big: t(T.free), unit: lang === "zh" ? "" : t(T.trialNote), note: "" };
     if (id === "scale") return { big: money(100000, P.s), num: 100000, unit: "起", note: "" };
     const selected = cycles[id];
     const [offer, monthly] = P[id];
@@ -1113,7 +1112,7 @@ function Tier0PricingTable(props) {
     if (lang !== "zh" || product !== "cloud" || !id) return null;
     const cycle = id === "base" || id === "growth" ? cycles[id] : null;
     return React.createElement("div", { className: "t0p-monthly-offer-slot" },
-      id === "trial" && hasMonthlyOffer && React.createElement("span", { className: "t0p-trial-note" }, t(T.trialNote)),
+      id === "trial" && React.createElement("span", { className: "t0p-trial-note" }, t(T.trialNote)),
       cycle === "monthly" && React.createElement("span", { className: "t0p-monthly-offer" },
         React.createElement(TagIcon),
         React.createElement("span", null, "首次订阅优惠，最多 3 个月，到期恢复原价")),
