@@ -1,0 +1,135 @@
+/* Let the closing band size the wrapper and replace its exported backdrop. */
+.framer-cT6uG .framer-1u2qdz6 {
+  height: auto;
+  background-color: transparent;
+}
+
+.framer-cT6uG .framer-1u2qdz6 .framer-d0rlxt { display: none; }
+
+.framer-cT6uG .framer-1u2qdz6 .framer-r7liav-container {
+  position: relative;
+  inset: auto;
+}
+
+/* Match the closing band on the partner page. */
+.framer-r7liav-container .framer-ZUkp7 {
+  padding: 76px 0 84px !important;
+  border-top: 1px solid #eee;
+  background:
+    linear-gradient(90deg, #fffffff2, #ffffffcc 35%, #ffffff26 67%, transparent),
+    #fff url('/assets/images/partner/cooperation-industrial-halftone.png') center 48% / cover no-repeat;
+}
+
+.framer-r7liav-container .framer-1bvzxnx {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1320px;
+  padding: 0 28px !important;
+  background: transparent;
+}
+
+.framer-r7liav-container .framer-dxqwja {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.framer-r7liav-container .framer-1d3harv {
+  align-items: flex-start;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+}
+
+.framer-r7liav-container .framer-1abg9zu,
+.framer-r7liav-container .framer-sw1iuj { width: auto; }
+
+.framer-r7liav-container .framer-1abg9zu h3 {
+  font: 400 48px/1.25 'IBM Plex Sans SC', sans-serif;
+  color: #050b14;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.framer-r7liav-container .framer-sw1iuj p {
+  font: 400 17px/1.8 'IBM Plex Sans SC', sans-serif;
+  color: #61666d;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.framer-r7liav-container .framer-151l7g8 {
+  flex: none;
+  width: max-content !important;
+  justify-content: flex-start !important;
+}
+
+.framer-r7liav-container .framer-1j6ebrv-container { height: auto; }
+
+.framer-r7liav-container .framer-151l7g8 a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 192px;
+  min-height: 52px;
+  padding: 0 24px;
+  background: #050b14 !important;
+  color: #fff;
+  text-decoration: none !important;
+  transition: background-color .15s, color .15s;
+}
+
+.framer-r7liav-container .framer-151l7g8 h6 {
+  font: 400 18px/1.5 'IBM Plex Sans SC', sans-serif;
+  color: inherit;
+}
+
+.framer-r7liav-container .framer-151l7g8 a::after { content: '→'; }
+.framer-r7liav-container .framer-151l7g8 a:hover,
+.framer-r7liav-container .framer-151l7g8 a:focus-visible {
+  background: #e6e6e6 !important;
+  color: #050b14;
+}
+
+@media (max-width: 1100px) {
+  .framer-r7liav-container .framer-1abg9zu h3 { font-size: 40px; }
+}
+
+@media (max-width: 700px) {
+  .framer-r7liav-container .framer-ZUkp7 {
+    padding: 52px 0 60px !important;
+    background-position: 62% center;
+  }
+
+  .framer-r7liav-container .framer-1bvzxnx { padding-inline: 22px !important; }
+  .framer-r7liav-container .framer-dxqwja {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .framer-r7liav-container .framer-151l7g8 { align-self: flex-start; }
+  .framer-r7liav-container .framer-1abg9zu h3 { font-size: 34px; }
+  .framer-r7liav-container .framer-sw1iuj p,
+  .framer-r7liav-container .framer-151l7g8 h6 { font-size: 16px; }
+  .framer-r7liav-container .framer-151l7g8 a {
+    min-width: 184px;
+    min-height: 48px;
+  }
+}
+
+/* Center the icons in the first line box of the two-line seat label. */
+.t0p-li-multiline > .t0p-feature-check,
+.t0p-li-multiline > .t0p-i {
+  margin-block-start: calc((1lh - 18px) / 2) !important;
+}
+
+.t0p-li-multiline > .t0p-i {
+  box-sizing: border-box;
+  height: 18px;
+  align-items: center;
+  font: inherit;
+}
+.t0p-col .t0p-card-cycle .t0p-seg { padding-block: 2px !important; }

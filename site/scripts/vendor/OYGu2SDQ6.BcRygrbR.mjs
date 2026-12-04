@@ -23,7 +23,7 @@ function n(e, n) {
     framerSearch: { index: !0 },
     robots: `max-image-preview:large`,
     serializationId: `framer-cT6uG`,
-    title: t(`v0`, n) ?? `价格 | Tier0 产品`,
+    title: t(`v0`, n) ?? `套餐与定价｜Tier0`,
     viewport: `width=device-width`,
   };
 }

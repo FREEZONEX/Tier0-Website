@@ -5,9 +5,9 @@ const addPropertyControls = () => {
 };
 const ControlType = { Enum: "Enum", Number: "Number", String: "String" };
 const l = (en, zh = en) => ({ en, zh });
-const SANS = `Inter, "IBM Plex Sans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif`;
-const DISPLAY = `"IBM Plex Sans", Inter, "PingFang SC", "Noto Sans SC", system-ui, sans-serif`;
-const MONO = `"IBM Plex Mono", ui-monospace, Menlo, monospace`;
+const SANS = `"IBM Plex Sans SC", sans-serif`;
+const DISPLAY = SANS;
+const MONO = SANS;
 const C = {
   bg: "#ffffff",
   soft: "#fafafa",
@@ -141,8 +141,8 @@ const PRICE = {
       [1e3, 600],
       [3e3, 1800]
     ],
-    base: [599, 1799, 16200],
-    growth: [1799, 5399, 48600],
+    base: [599, 2499, 23920],
+    growth: [1799, 6666, 63920],
     seat: "\xA5300",
     packs: "500 / \xA5300 \xB7 1,000 / \xA5600 \xB7 3,000 / \xA51,800"
   }
@@ -164,8 +164,8 @@ const STUDIO_SUBSCRIBE = {
 };
 const TIPS = {
   price: l(
-    "Monthly promo applies to first-time subscribers only. Yearly is paid upfront, about 9 months of the regular price.",
-    "\u6708\u4ED8\u524D 3 \u4E2A\u6708\u4F18\u60E0\u4EC5\u9650\u9996\u6B21\u8BA2\u9605\uFF1B\u5E74\u4ED8\u4E00\u6B21\u6027\u652F\u4ED8\uFF0C\u7EA6\u7B49\u4E8E 9 \u4E2A\u6708\u5E38\u89C4\u6708\u4EF7\u3002"
+    "Prices follow the selected billing term.",
+    "价格按所选计费周期显示。"
   ),
   builder: l(
     "Add extra Builder seats as needed: {seat} / seat / mo, billed per full month.",
@@ -236,14 +236,14 @@ const CLOUD_PLANS = [
   },
   {
     id: "growth",
-    name: l("Growth"),
+    name: l("Plus"),
     desc: l("Scale with your team", "\u56E2\u961F\u89C4\u6A21\u5316\u4EA4\u4ED8"),
     from: "Base",
     popular: true,
     features: [
       {
         k: "builder",
-        text: l("5 Builders, 200 Operators", "5 Builder\uFF0C200 Operator")
+        text: l("5 Builders, 200 Operators", "5 个 Builder 席位，200 个 Operator 席位")
       },
       {
         k: "credits",
@@ -261,13 +261,13 @@ const CLOUD_PLANS = [
     id: "scale",
     name: l("Scale"),
     desc: l("Built for enterprise", "\u4F01\u4E1A\u7EA7\u5B9A\u5236"),
-    from: "Growth",
+    from: "Plus",
     features: [
       {
         k: "scaleSeats",
         text: l("Custom seats & credits", "\u5B9A\u5236\u5E2D\u4F4D\u4E0E Credits")
       },
-      { k: "operator", text: l("Unlimited Operators", "\u4E0D\u9650 Operator") },
+      { k: "operator", text: l("Unlimited Operators", "\u4E0D\u9650 Operator \u5E2D\u4F4D") },
       { k: "tenant", text: l("Isolated tenant", "\u9694\u79BB\u79DF\u6237") },
       {
         k: "data",
@@ -384,82 +384,59 @@ const EDGE_PLANS = [
   {
     name: "Base",
     desc: l("Enterprise \xB7 private deployment", "\u4F01\u4E1A\u7248 \xB7 \u79C1\u6709\u5316\u90E8\u7F72"),
-    price: l("$10,000 / yr", "US$10,000 / \u5E74"),
+    price: l("$10,000 / yr", "¥100,000 起"),
     cta: "sales"
   },
   {
     name: "Plus",
     desc: l("Enterprise \xB7 private deployment", "\u4F01\u4E1A\u7248 \xB7 \u79C1\u6709\u5316\u90E8\u7F72"),
-    price: l("$20,000 / yr", "US$20,000 / \u5E74"),
-    cta: "sales"
-  },
-  {
-    name: "Cluster",
-    desc: l("Enterprise \xB7 private deployment", "\u4F01\u4E1A\u7248 \xB7 \u79C1\u6709\u5316\u90E8\u7F72"),
-    price: l("$39,900+ / yr", "US$39,900+ / \u5E74"),
+    price: l("$20,000 / yr", "¥200,000 起"),
     cta: "sales"
   }
 ];
 const EDGE_GROUPS = [
-  {
-    title: l("Features", "\u529F\u80FD"),
-    rows: [
-      {
-        k: "eAccess",
-        label: l("Access", "\u83B7\u53D6\u65B9\u5F0F"),
-        cells: [
-          l("Self-service", "\u81EA\u52A9"),
-          l("Self-service", "\u81EA\u52A9"),
-          l("Contact Sales", "\u8054\u7CFB\u9500\u552E"),
-          l("Contact Sales", "\u8054\u7CFB\u9500\u552E")
-        ]
-      },
-      {
-        k: "eUns",
-        label: l("UNS"),
-        cells: [
-          "Single Machine",
-          "Single Site",
-          "Multiple Site (3 Instance License)",
-          "Unlimited License"
-        ]
-      },
-      { k: "eFlow", label: l("Flow"), cells: [Y, Y, Y, Y] },
-      {
-        k: "eApp",
-        label: l("App Builder"),
-        cells: ["/", "/", "Cloud", "Cloud"]
-      },
-      { k: "eNotebook", label: l("Notebook"), cells: ["/", Y, Y, Y] },
-      { k: "eAnchor", label: l("Anchor"), cells: ["/", "/", Y, Y] },
-      {
-        k: "eRbac",
-        label: l("RBAC"),
-        cells: [
-          "/",
-          "Platform RBAC",
-          "Platform + App + UNS RBAC",
-          "Platform + App + UNS RBAC"
-        ]
-      },
-      {
-        k: "eAudit",
-        label: l("Audit", "\u5BA1\u8BA1"),
-        cells: [
-          "/",
-          "/",
-          "Application and System Log",
-          "Application and System Log & SIEM Integration"
-        ]
-      }
-    ]
-  }
+  { title: l("Features", "功能"), rows: [
+    { k: "eUns", label: l("UNS"), cells: [l("Single Machine", "单机部署"), l("Private deployment", "私有部署"), l("Private deployment", "私有部署")] },
+    { k: "eApps", label: l("Deployed apps", "部署应用"), cells: ["—", "5", "20"] },
+    { k: "eMcp", label: l("Managed MCP", "托管 MCP"), cells: [false, true, l("Custom", "按需定制")] },
+    { k: "eData", label: l("Dashboards and real-time database", "看板与实时库"), cells: [false, true, true] },
+    { k: "eAudit", label: l("Audit", "审计日志"), cells: [false, false, true] },
+    { k: "eAI", label: l("UNS AI / App AI"), cells: [false, false, l("Custom", "按需定制")] },
+    { k: "eSaas", label: l("Included SaaS account", "附赠 SaaS 账号"), cells: [false, true, true] }
+  ] }
 ];
 const CSS = `
+
+.t0p-col[data-plan="growth"]:hover .t0p-hash{color:#829e38!important}
+.t0p-card-heading{flex-wrap:nowrap}.t0p-card-cycle .t0p-discount{display:inline-flex;align-items:center;gap:2px;padding:0 4px;border-radius:3px;background:#f1f9dd;color:#557400;line-height:17px}.t0p-card-cycle button[aria-checked="true"] .t0p-discount{background:#eaf6cf;color:#628210;font-weight:700}.t0p-discount svg{width:10px;height:10px;flex:none}.t0p-card-cycle{flex-shrink:0;margin-left:0}.t0p-card-cycle .t0p-seg{padding:3px!important;background:${C.muted}!important;box-shadow:none!important}.t0p-col[data-plan="growth"] .t0p-card-cycle .t0p-seg{background:${C.muted}!important;box-shadow:none!important}.t0p-card-cycle .t0p-seg button[aria-checked="true"]{background:#fff!important;color:#111!important;font-weight:600!important;box-shadow:none!important}
+.t0p-card-cycle .t0p-seg button[aria-checked="false"]:not(:hover){color:#767676!important}
+.t0p-card-cycle button[aria-checked="false"] .t0p-discount{background:transparent;color:inherit}
+.t0p-card-cycle .t0p-seg button{height:28px!important;padding:0 5px!important;font-size:12px!important}
+.t0p [data-pricing-switch] .t0p-seg,.t0p-col .t0p-card-cycle .t0p-seg,.t0p-col[data-plan="growth"] .t0p-card-cycle .t0p-seg{background:#fff!important;border:1px solid #ddd;border-radius:999px!important}
+.t0p [data-pricing-switch] .t0p-seg>span{background:#f2f2f2!important;border-radius:999px!important;box-shadow:none!important}
+.t0p [data-pricing-switch] .t0p-seg button,.t0p-card-cycle .t0p-seg button{border-radius:999px!important}
+.t0p-card-cycle .t0p-seg button[aria-checked="true"]{background:#f2f2f2!important}
+.t0p-feature-check,.t0p-feature-check path{transition:background-color .2s ease,stroke .2s ease}
+.t0p-col:hover .t0p-feature-check{background:#eaf6cf!important}
+.t0p-col:hover .t0p-feature-check path{stroke:#527600}
+
+
+.t0p-flip-price{display:inline-flex;align-items:baseline;font:inherit;letter-spacing:inherit;white-space:nowrap}
+.t0p-roll-digit{display:inline-block;position:relative;overflow:hidden;height:1.1em;line-height:1.1em;vertical-align:bottom;font:inherit;font-variant-numeric:tabular-nums}
+.t0p-roll-static,.t0p-roll-track{display:flex;flex-direction:column;line-height:1.1em}
+.t0p-roll-static,.t0p-roll-track>span{height:1.1em;line-height:1.1em;flex:none}
+.t0p-roll-track{animation:t0p-number-roll .48s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes t0p-number-roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.t0p-roll-track{animation:none!important;transform:translateY(-50%)}}
 .t0p *{box-sizing:border-box}
 .t0p button,.t0p a{-webkit-tap-highlight-color:transparent}
 .t0p :focus-visible{outline:2px solid ${C.text};outline-offset:2px;border-radius:4px}
 .t0p-col{transition:background .3s ${EASE}}
+.t0p-col[data-plan="growth"]{background:#fff}
+.t0p-col[data-plan="growth"]:hover{background:radial-gradient(circle,#11111118 .55px,transparent .8px) top right / 5px 5px #f8f8f8}
+.t0p-col[data-plan="growth"] .t0p-recommended-icon{background:#dcf5a1!important;color:#416000!important}
+.t0p-col[data-plan="growth"] .t0p-btn.p{background:#b2ed1d;border-color:#b2ed1d;color:#111}
+.t0p-col[data-plan="growth"] .t0p-btn.p:hover{background:#d1f381;border-color:#d1f381}
 .t0p-col:hover{background:${C.soft}}
 .t0p-btn{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
 .t0p-btn:active{transform:scale(.98)}
@@ -487,10 +464,16 @@ const CSS = `
 .t0p-row:hover td{background:${C.soft}!important}
 .t0p-i{color:${C.mute};transition:color .2s ease}
 .t0p-li:hover .t0p-i{color:${C.faint}}
+.t0p-monthly-offer-slot{min-height:42px;padding-top:2px;box-sizing:border-box}
+.t0p-monthly-offer-slot+div{margin-top:2px!important}
+.t0p-billing-total,.t0p-trial-note{display:block;color:#737373;font-size:13px;line-height:20px}
+.t0p-monthly-offer{display:inline-flex;vertical-align:top;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;background:#eaf6cf;color:#507a00;max-width:100%;font-size:12px;font-weight:600;line-height:18px}
+
+
 .t0p-i:hover,.t0p-i[data-open="1"]{color:${C.text}!important}
 .t0p-seg button{transition:color .25s ease}
 .t0p-hash{transition:color .3s ease}
-.t0p-col:hover .t0p-hash{color:${C.lime}!important}
+.t0p-col:hover .t0p-hash{color:#728d45!important}
 .t0p-seg button:hover{color:${C.text}}
 .t0p-tip{animation:t0pTip .18s ${EASE} both}
 @keyframes t0pTip{from{opacity:0;transform:translate(-50%,-4px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
@@ -584,7 +567,7 @@ function useCountUp(target, ms = 500) {
   }, [target]);
   return v;
 }
-const money = (n, s) => s + Math.round(n).toLocaleString("en-US");
+const money = (n, s) => s + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 function SeatIcon({
   kind,
@@ -768,6 +751,7 @@ function TagIcon() {
   return /* @__PURE__ */ React.createElement(
     "svg",
     {
+      "aria-hidden": true,
       width: "14",
       height: "14",
       viewBox: "0 0 24 24",
@@ -811,14 +795,44 @@ function Was({
     v
   );
 }
+
+function FlipDigit({ value, initialFrom }) {
+  const previous = React.useRef(initialFrom ?? value);
+  const [roll, setRoll] = React.useState(null);
+  React.useLayoutEffect(() => {
+    if (previous.current === value) return;
+    const from = previous.current;
+    previous.current = value;
+    setRoll({ from, key: Date.now() });
+    const timer = setTimeout(() => setRoll(null), 520);
+    return () => clearTimeout(timer);
+  }, [value]);
+  return React.createElement("span", { className: "t0p-roll-digit", "aria-hidden": true },
+    roll ? React.createElement("span", { className: "t0p-roll-track", key: roll.key }, React.createElement("span", null, roll.from), React.createElement("span", null, value)) : React.createElement("span", { className: "t0p-roll-static" }, value)
+  );
+}
+function FlipPrice({ value }) {
+  const previous = React.useRef(value);
+  const changed = previous.current !== value;
+  React.useLayoutEffect(() => { previous.current = value; }, [value]);
+
+  // Match digits by place value so adding decimals does not shift the whole price.
+  const decimal = value.indexOf(".");
+  const integerEnd = decimal < 0 ? value.length : decimal;
+  let place = Array.from(value.slice(0, integerEnd)).filter(char => /[0-9]/.test(char)).length - 1;
+  return React.createElement("span", { className: "t0p-flip-price", "aria-label": value },
+    ...Array.from(value).map((char, index) => /[0-9]/.test(char)
+      ? React.createElement(FlipDigit, { key: "digit-" + place--, value: char, initialFrom: changed ? "0" : undefined })
+      : React.createElement("span", { key: "symbol-" + index, "aria-hidden": true }, char)));
+}
 function PriceView({
   p,
   sym,
   mobile,
   wasLabel
 }) {
-  const n = useCountUp(p.num ?? 0);
-  const fs = p.tag ? mobile ? 26 : 28 : mobile ? 32 : 40;
+  const n = p.num ?? 0;
+  const fs = mobile ? 32 : 40;
   return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(
     "div",
     {
@@ -843,14 +857,14 @@ function PriceView({
           fontVariantNumeric: "tabular-nums"
         }
       },
-      p.num === void 0 ? p.big : money(n, sym)
+      p.num === void 0 ? p.big : React.createElement(FlipPrice, { value: money(n, sym) })
     ),
     p.was !== void 0 && /* @__PURE__ */ React.createElement("span", { key: p.was, className: "t0p-in" }, /* @__PURE__ */ React.createElement(
       Was,
       {
         v: money(p.was, sym),
         label: wasLabel,
-        size: fs,
+        size: mobile ? 19 : 22,
         display: true
       }
     )),
@@ -862,37 +876,6 @@ function PriceView({
         style: { fontSize: 14, color: C.sub }
       },
       p.unit
-    )
-  ), /* @__PURE__ */ React.createElement(
-    "div",
-    {
-      key: p.tag || "-",
-      className: "t0p-in",
-      style: {
-        height: 28,
-        marginTop: 10,
-        display: p.tag ? "block" : "none"
-      }
-    },
-    p.tag && /* @__PURE__ */ React.createElement(
-      "span",
-      {
-        style: {
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          height: 28,
-          padding: "0 10px",
-          borderRadius: 4,
-          background: C.limeSoft,
-          color: C.greenDeep,
-          fontSize: 14,
-          fontWeight: 600,
-          whiteSpace: "nowrap"
-        }
-      },
-      /* @__PURE__ */ React.createElement(TagIcon, null),
-      p.tag
     )
   ), p.note && !p.tag && /* @__PURE__ */ React.createElement(
     "div",
@@ -930,7 +913,7 @@ function Tier0PricingTable(props) {
   const w = useWidth(ref);
   const cols = w >= BP.desktop - 120 ? 4 : w >= BP.tablet - 120 ? 2 : 1;
   const mobile = cols === 1;
-  const [cycle, setCycle] = React.useState(defaultCycle);
+  const [cycles, setCycles] = React.useState({ base: defaultCycle, growth: defaultCycle });
   const [product, setProduct] = React.useState(defaultProduct);
   const t = (x) => x[lang];
   const P = lang === "zh" ? PRICE.cny : PRICE.usd;
@@ -960,23 +943,25 @@ function Tier0PricingTable(props) {
     label,
     /* @__PURE__ */ React.createElement("span", { className: "ar" }, "\u2197")
   );
-  const Seg = (value, onChange, options) => {
+  const Seg = (value, onChange, options, label = "部署方式") => {
+    const compact = label !== "部署方式";
     const i = options.findIndex(([v]) => v === value);
     return /* @__PURE__ */ React.createElement(
       "div",
       {
         className: "t0p-seg",
         role: "radiogroup",
+        "aria-label": label,
         style: {
           position: "relative",
           display: "grid",
-          gridTemplateColumns: `repeat(${options.length}, 1fr)`,
+          gridTemplateColumns: compact ? `repeat(${options.length}, max-content)` : `repeat(${options.length}, 1fr)`,
           padding: 3,
           borderRadius: 4,
           background: C.muted
         }
       },
-      /* @__PURE__ */ React.createElement(
+      !compact && React.createElement(
         "span",
         {
           style: {
@@ -1003,7 +988,9 @@ function Tier0PricingTable(props) {
           style: {
             position: "relative",
             border: "none",
-            background: "transparent",
+            background: compact && value === v ? C.bg : "transparent",
+            borderRadius: 3,
+            boxShadow: compact && value === v ? "0 1px 2px #0001" : undefined,
             cursor: "pointer",
             height: 32,
             padding: "0 16px",
@@ -1040,6 +1027,7 @@ function Tier0PricingTable(props) {
   const Check = ({ hl }) => /* @__PURE__ */ React.createElement(
     "span",
     {
+      className: "t0p-feature-check",
       style: {
         display: "inline-flex",
         alignItems: "center",
@@ -1063,27 +1051,30 @@ function Tier0PricingTable(props) {
       }
     ))
   );
-  const price = (id) => {
-    if (id === "trial") return { big: t(T.free), unit: t(T.trialNote), note: "" };
-    if (id === "scale") return { big: t(T.custom), note: "" };
-    const [, reg] = P[id];
-    return cycle === "monthly" ? {
-      big: money(reg, P.s),
-      num: reg,
-      unit: t(T.mo),
-      note: ""
-    } : {
-      big: money(reg * 12, P.s),
-      num: reg * 12,
-      unit: t(T.yr),
-      note: ""
-    };
+  const billingTotal = id => {
+    const [, monthly, annual] = P[id];
+    const cycle = cycles[id];
+    return cycle === "monthly" ? monthly : cycle === "biennial" ? (id === "base" ? 17940 : 47940) * 2 : annual;
   };
-  const subscribeHref = (id) => STUDIO_SUBSCRIBE[id][cycle === "yearly" ? "yearly" : "monthly"];
-  const cta = (id) => id === "trial" ? Btn(startUrl, t(T.trial)) : id === "scale" ? Btn(mailto, t(T.sales)) : Btn(subscribeHref(id), t(T.start), id === "growth");
+  const price = (id, billedAmount = false) => {
+    if (id === "trial") return { big: t(T.free), unit: lang === "zh" ? "" : t(T.trialNote), note: "" };
+    if (id === "scale") return { big: money(100000, P.s), num: 100000, unit: "起", note: "" };
+    const selected = cycles[id];
+    const [offer, monthly] = P[id];
+    if (lang === "zh" && selected === "monthly" && !billedAmount) {
+      return { num: offer, was: monthly, unit: t(T.mo), note: "" };
+    }
+    const total = billingTotal(id);
+    const months = selected === "monthly" ? 1 : selected === "biennial" ? 24 : 12;
+    const value = billedAmount ? total / (months === 24 ? 2 : 1) : total / months;
+    const unit = !billedAmount || months === 1 ? t(T.mo) : t(T.yr);
+    return { big: money(value, P.s), num: value, unit, note: "" };
+  };
+  const subscribeHref = (id) => cycles[id] === "biennial" ? mailto : STUDIO_SUBSCRIBE[id][cycles[id] === "yearly" ? "yearly" : "monthly"];
+  const cta = (id) => id === "trial" ? Btn(startUrl, t(T.trial)) : id === "scale" ? Btn(mailto, t(T.sales)) : Btn(subscribeHref(id), cycles[id] === "biennial" ? t(T.sales) : t(T.start), id === "growth");
   const miniPrice = (id) => {
-    const x = price(id);
-    const key = `${id}-${cycle}-${lang}`;
+    const x = price(id, true);
+    const key = `${id}-${lang}`;
     return [
       key,
       /* @__PURE__ */ React.createElement(
@@ -1091,6 +1082,7 @@ function Tier0PricingTable(props) {
         {
           style: {
             display: "inline-flex",
+            position: "relative",
             alignItems: "baseline",
             gap: 6,
             whiteSpace: "nowrap"
@@ -1104,106 +1096,44 @@ function Tier0PricingTable(props) {
             size: 13
           }
         ),
-        /* @__PURE__ */ React.createElement("span", { style: { color: C.text, fontWeight: 500 } }, x.big),
-        x.unit && /* @__PURE__ */ React.createElement("span", null, x.unit)
+        /* @__PURE__ */ React.createElement("span", { style: { color: C.text, fontWeight: 500 } }, x.num === undefined ? x.big : React.createElement(FlipPrice, { value: x.big })),
+        x.unit && /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", left: "100%", marginLeft: 5 } }, x.unit)
       )
     ];
   };
-  const Column = (i, name, desc, priceNode, button, popular, below) => /* @__PURE__ */ React.createElement(
-    Reveal,
-    {
-      key: name,
-      delay: i * 60,
-      style: { background: C.bg, display: "flex" }
-    },
-    /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        className: "t0p-col",
-        style: {
-          position: "relative",
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          padding: mobile ? 16 : 24
-        }
-      },
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 8,
-            minHeight: 26
-          }
-        },
-        /* @__PURE__ */ React.createElement(
-          "span",
-          {
-            style: {
-              fontFamily: DISPLAY,
-              fontSize: 22,
-              fontWeight: 500,
-              letterSpacing: -0.3,
-              lineHeight: "26px"
-            }
-          },
-          /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              className: "t0p-hash",
-              style: { color: C.mute, marginRight: 6 }
-            },
-            "#"
-          ),
-          name
-        ),
-        popular && /* @__PURE__ */ React.createElement(
-          "span",
-          {
-            style: {
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontFamily: MONO,
-              fontSize: 12,
-              color: C.greenDeep,
-              padding: "2px 8px",
-              borderRadius: 4,
-              background: C.limeSoft
-            }
-          },
-          /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              style: {
-                width: 6,
-                height: 6,
-                background: C.lime
-              }
-            }
-          ),
-          t(T.popular)
-        )
+  const Recommended = () => React.createElement("span", {
+    className: "t0p-recommended-icon", role: "img", "aria-label": "推荐", title: "推荐",
+    style: { color: C.greenDeep, background: C.limeSoft, borderRadius: 4, padding: 5, display: "inline-flex", marginLeft: 6, verticalAlign: "middle" }
+  }, React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true },
+    React.createElement("path", { d: "M3 10h4v12H4a1 1 0 0 1-1-1V10Zm6 0 3-7a3 3 0 0 1 3 3l-1 4h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H9Z" })
+  ));
+  const billingNote = id => {
+    if (lang !== "zh" || product !== "cloud" || !id) return null;
+    const cycle = id === "base" || id === "growth" ? cycles[id] : null;
+    return React.createElement("div", { className: "t0p-monthly-offer-slot" },
+      id === "trial" && React.createElement("span", { className: "t0p-trial-note" }, t(T.trialNote)),
+      cycle === "monthly" && React.createElement("span", { className: "t0p-monthly-offer" },
+        React.createElement(TagIcon),
+        React.createElement("span", null, "首次订阅优惠，最多 3 个月，到期恢复原价")),
+      (cycle === "yearly" || cycle === "biennial") && React.createElement("span", { className: "t0p-billing-total" },
+        (cycle === "yearly" ? "年付合计 " : "两年合计 ") + money(billingTotal(id), P.s))
+    );
+  };
+  const Column = (i, name, desc, priceNode, button, popular, below, planId) => React.createElement(
+    Reveal, { key: name, delay: i * 60, style: { background: C.bg, display: "flex" } },
+    React.createElement("div", { className: "t0p-col", "data-plan": planId, "data-cycle": planId && cycles[planId], style: { position: "relative", flex: 1, display: "flex", flexDirection: "column", padding: mobile ? 16 : 24 } },
+      React.createElement("div", { className: "t0p-card-heading", style: { position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 38 } },
+        React.createElement("span", { style: { fontFamily: DISPLAY, fontSize: 22, fontWeight: 500, letterSpacing: -.3, lineHeight: "26px", whiteSpace: "nowrap" } }, React.createElement("span", { className: "t0p-hash", style: { color: popular ? "#829e38" : C.mute, marginRight: 6 } }, "#"), name),
+        popular && React.createElement(Recommended),
+
       ),
-      /* @__PURE__ */ React.createElement(
-        "span",
-        {
-          style: {
-            position: "relative",
-            fontSize: 14,
-            lineHeight: "20px",
-            color: C.sub,
-            marginTop: 6
-          }
-        },
-        desc
-      ),
-      /* @__PURE__ */ React.createElement("div", { style: { marginTop: mobile ? 16 : 24 } }, priceNode),
-      /* @__PURE__ */ React.createElement("div", { style: { marginTop: 20 } }, button),
+      React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, minHeight: 24, fontSize: 14, lineHeight: "20px", color: C.sub, marginTop: 6 } }, React.createElement("span", null, desc)),
+      planId && React.createElement("div", {
+        style: { display: "flex", justifyContent: "flex-start", minHeight: !mobile || cycles[planId] ? 34 : 0, marginTop: cycles[planId] || !mobile ? 22 : 0 }
+      }, planId && ["base", "growth"].includes(planId) && React.createElement("div", { className: "t0p-card-cycle" }, Seg(cycles[planId], value => setCycles(current => ({ ...current, [planId]: value })), [["monthly", t(T.monthly)], ["yearly", React.createElement("span", null, "年付 ", React.createElement("span", { className: "t0p-discount" }, "8 折"))], ["biennial", React.createElement("span", null, "两年 ", React.createElement("span", { className: "t0p-discount" }, "6 折"))]], name + " 计费周期"))),
+      React.createElement("div", { className: "t0p-card-price", "aria-live": "polite", style: { marginTop: planId && (!mobile || cycles[planId]) ? 14 : mobile ? 16 : 24 } }, priceNode),
+      billingNote(planId),
+      React.createElement("div", { style: { marginTop: planId ? 12 : 20 } }, button),
       below
     )
   );
@@ -1221,10 +1151,10 @@ function Tier0PricingTable(props) {
       "div",
       {
         key: f.text.en,
-        className: "t0p-li",
+        className: lang === "zh" && f.text.en === "5 Builders, 200 Operators" ? "t0p-li t0p-li-multiline" : "t0p-li",
         style: {
           display: "flex",
-          alignItems: "center",
+          alignItems: lang === "zh" && f.text.en === "5 Builders, 200 Operators" ? "flex-start" : "center",
           gap: 10,
           padding: "7px 0",
           fontSize: 14
@@ -1241,7 +1171,12 @@ function Tier0PricingTable(props) {
             gap: 8
           }
         },
-        t(f.text),
+        lang === "zh" && f.text.en === "5 Builders, 200 Operators"
+          ? React.createElement("span", null,
+              React.createElement("span", { style: { whiteSpace: "nowrap" } }, "5 个 Builder 席位，"),
+              " ",
+              React.createElement("span", { style: { whiteSpace: "nowrap" } }, "200 个 Operator 席位"))
+          : t(f.text),
         f.soon && Soon()
       ),
       /* @__PURE__ */ React.createElement(Info, { text: tip(f.k), href: doc(f.k), more: t(T.more) })
@@ -1249,7 +1184,7 @@ function Tier0PricingTable(props) {
   );
   const grid = {
     display: "grid",
-    gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+    gridTemplateColumns: `repeat(${product === "cloud" ? cols : Math.min(cols, EDGE_PLANS.length)}, minmax(0, 1fr))`,
     gap: 1,
     background: C.line,
     border: `1px solid ${C.line}`,
@@ -1332,7 +1267,7 @@ function Tier0PricingTable(props) {
     const px = mobile ? 12 : 24;
     const fs = mobile ? 14 : 15;
     const th = {
-      padding: `16px ${px}px 18px`,
+      padding: `12px ${px}px 18px`,
       fontWeight: 500,
       fontSize: 16,
       textAlign: "center",
@@ -1365,7 +1300,7 @@ function Tier0PricingTable(props) {
       {
         style: {
           overflowX: mobile ? "auto" : "visible",
-          marginTop: mobile ? 40 : 96
+          marginTop: mobile ? 52 : 76
         }
       },
       /* @__PURE__ */ React.createElement(
@@ -1376,7 +1311,7 @@ function Tier0PricingTable(props) {
             fontSize: mobile ? 28 : 40,
             fontWeight: 400,
             letterSpacing: -0.8,
-            margin: "0 0 28px"
+            margin: mobile ? "0 0 12px" : "0 0 16px"
           }
         },
         /* @__PURE__ */ React.createElement("span", { style: { color: C.lime, marginRight: 10 } }, "#"),
@@ -1420,14 +1355,18 @@ function Tier0PricingTable(props) {
             style: {
               fontFamily: DISPLAY,
               fontSize: mobile ? 17 : 20,
-              fontWeight: 500
+              fontWeight: 500,
+              position: "relative",
+              display: "inline-block"
             }
           },
           /* @__PURE__ */ React.createElement(
             "span",
             {
               style: {
-                color: j === HL ? C.lime : C.mute,
+                color: j === HL ? "#829e38" : C.mute,
+                position: "absolute",
+                right: "100%",
                 marginRight: 6
               }
             },
@@ -1438,9 +1377,13 @@ function Tier0PricingTable(props) {
           "div",
           {
             key: priceRow[j][0],
-            className: "t0p-in",
             style: {
               marginTop: 4,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: 24,
+              lineHeight: "24px",
               fontSize: 13,
               fontWeight: 400,
               color: C.sub
@@ -1637,7 +1580,7 @@ function Tier0PricingTable(props) {
     ...g,
     rows: g.rows.map((r) => ({ ...r, cells: r.cells.slice(1) }))
   }));
-  const Section = (title, body) => /* @__PURE__ */ React.createElement(Reveal, { style: { marginTop: mobile ? 40 : 112 } }, /* @__PURE__ */ React.createElement(
+  const Section = (title, body) => /* @__PURE__ */ React.createElement(Reveal, { style: { marginTop: mobile ? 52 : 76 } }, /* @__PURE__ */ React.createElement(
     "div",
     {
       style: {
@@ -1814,7 +1757,7 @@ function Tier0PricingTable(props) {
         /* @__PURE__ */ React.createElement(React.Fragment, null, "Base", " ", /* @__PURE__ */ React.createElement("b", { style: { fontWeight: 500 } }, t(T.hwBase))),
         "b"
       ), Chip(
-        /* @__PURE__ */ React.createElement(React.Fragment, null, "Growth", " ", /* @__PURE__ */ React.createElement("b", { style: { fontWeight: 500 } }, t(T.hwGrowth))),
+        /* @__PURE__ */ React.createElement(React.Fragment, null, "Plus", " ", /* @__PURE__ */ React.createElement("b", { style: { fontWeight: 500 } }, t(T.hwGrowth))),
         "g"
       )),
       t(T.hwDesc),
@@ -1822,332 +1765,6 @@ function Tier0PricingTable(props) {
     ))
   );
   const pricingRef = React.useRef(null);
-  const jump = (prod) => {
-    setProduct(prod);
-    const el = pricingRef.current;
-    if (el && typeof window !== "undefined")
-      window.scrollTo({
-        top: el.getBoundingClientRect().top + window.scrollY - stickyOffset - 16,
-        behavior: "smooth"
-      });
-  };
-  const ovCols = w >= 900;
-  const Star = () => /* @__PURE__ */ React.createElement("svg", { width: "13", height: "13", viewBox: "0 0 24 24", fill: C.green }, /* @__PURE__ */ React.createElement("path", { d: "M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" }));
-  const OvRow = (name, priceText, onClick, key) => /* @__PURE__ */ React.createElement(
-    "button",
-    {
-      key,
-      type: "button",
-      className: "t0p-ovrow",
-      onClick,
-      style: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        width: "100%",
-        padding: "14px 16px",
-        border: `1px solid ${C.line}`,
-        borderRadius: 4,
-        background: C.bg,
-        cursor: "pointer",
-        fontFamily: SANS,
-        fontSize: 15,
-        color: C.text,
-        textAlign: "left"
-      }
-    },
-    /* @__PURE__ */ React.createElement(
-      "span",
-      {
-        style: {
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          fontWeight: 500
-        }
-      },
-      name
-    ),
-    /* @__PURE__ */ React.createElement(
-      "span",
-      {
-        key: priceText[0],
-        className: "t0p-in",
-        style: {
-          fontFamily: MONO,
-          fontSize: 13,
-          color: C.sub,
-          whiteSpace: "nowrap"
-        }
-      },
-      priceText[1]
-    )
-  );
-  const OvCol = (label, tone, title, tag, desc, note, body, last) => {
-    const head = tone === "saas" ? { bg: C.tint, fg: C.greenDeep, sq: C.green } : tone === "priv" ? { bg: C.muted, fg: C.text, sq: C.text } : { bg: C.soft, fg: C.sub, sq: C.faint };
-    return /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: "column",
-          borderRight: ovCols && !last ? `1px solid ${C.line}` : void 0,
-          borderBottom: !ovCols && !last ? `1px solid ${C.line}` : void 0
-        }
-      },
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            padding: mobile ? "10px 16px" : "12px 24px",
-            background: head.bg,
-            borderBottom: `1px solid ${C.line}`,
-            fontFamily: MONO,
-            fontSize: 12,
-            letterSpacing: 0.6,
-            color: head.fg
-          }
-        },
-        /* @__PURE__ */ React.createElement(
-          "span",
-          {
-            style: { width: 7, height: 7, background: head.sq }
-          }
-        ),
-        label
-      ),
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            padding: mobile ? 16 : 24,
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            flex: 1
-          }
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              flexWrap: "wrap"
-            }
-          },
-          /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              style: {
-                fontFamily: DISPLAY,
-                fontSize: 22,
-                fontWeight: 500
-              }
-            },
-            title
-          ),
-          tag && /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              style: {
-                fontSize: 12,
-                color: C.greenDeep,
-                padding: "2px 8px",
-                borderRadius: 4,
-                border: `1px solid ${C.tintLine}`,
-                background: C.tint
-              }
-            },
-            tag
-          )
-        ),
-        /* @__PURE__ */ React.createElement(
-          "p",
-          {
-            style: {
-              margin: 0,
-              fontSize: 16,
-              color: C.text,
-              lineHeight: 1.5
-            }
-          },
-          desc
-        ),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              padding: "10px 14px",
-              background: C.soft,
-              border: `1px solid ${C.line}`,
-              borderRadius: 4,
-              fontFamily: MONO,
-              fontSize: 12,
-              lineHeight: 1.7,
-              color: C.sub
-            }
-          },
-          note
-        ),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              gap: 8,
-              marginTop: 4
-            }
-          },
-          body
-        )
-      )
-    );
-  };
-  const Overview = /* @__PURE__ */ React.createElement(Reveal, { style: { marginBottom: mobile ? 32 : 88 } }, /* @__PURE__ */ React.createElement(
-    "div",
-    {
-      style: {
-        position: "relative",
-        border: `1px solid ${C.line}`,
-        borderRadius: 4,
-        overflow: "hidden",
-        display: "grid",
-        gridTemplateColumns: ovCols ? "repeat(3, minmax(0, 1fr))" : "1fr"
-      }
-    },
-    OvCol(
-      t(T.ovOpen),
-      "open",
-      "Edge",
-      null,
-      t(T.ovEdgeDesc),
-      t(T.ovEdgeNote),
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            border: `1px solid ${C.line}`,
-            borderRadius: 4,
-            padding: 16,
-            display: "flex",
-            flexDirection: "column",
-            gap: 10
-          }
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "baseline"
-            }
-          },
-          /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              style: {
-                fontFamily: DISPLAY,
-                fontSize: 18,
-                fontWeight: 500
-              }
-            },
-            "Apache-2.0"
-          ),
-          /* @__PURE__ */ React.createElement(
-            "span",
-            {
-              style: {
-                fontFamily: MONO,
-                fontSize: 13,
-                color: C.sub
-              }
-            },
-            t(T.free)
-          )
-        ),
-        /* @__PURE__ */ React.createElement(
-          "p",
-          {
-            style: {
-              margin: 0,
-              fontSize: 14,
-              color: C.sub,
-              lineHeight: 1.6
-            }
-          },
-          t(T.ovEdgeCard)
-        ),
-        /* @__PURE__ */ React.createElement(
-          "a",
-          {
-            className: "t0p-more",
-            href: edgeUrl,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            style: {
-              fontFamily: MONO,
-              fontSize: 13,
-              color: C.greenDeep,
-              textDecoration: "none",
-              width: "fit-content"
-            }
-          },
-          t(T.ovGithub),
-          " ",
-          /* @__PURE__ */ React.createElement("span", { className: "ar" }, "\u2197")
-        )
-      )
-    ),
-    OvCol(
-      t(T.ovSaas),
-      "saas",
-      "Cloud",
-      t(T.ovCloudTag),
-      t(T.ovCloudDesc),
-      t(T.ovCloudNote),
-      /* @__PURE__ */ React.createElement(React.Fragment, null, OvRow(
-        "Base",
-        miniPrice("base"),
-        () => jump("cloud"),
-        "b"
-      ), OvRow(
-        /* @__PURE__ */ React.createElement(React.Fragment, null, "Growth ", /* @__PURE__ */ React.createElement(Star, null)),
-        miniPrice("growth"),
-        () => jump("cloud"),
-        "g"
-      ), OvRow(
-        "Scale",
-        ["scale", t(T.custom)],
-        () => jump("cloud"),
-        "s"
-      ))
-    ),
-    OvCol(
-      t(T.ovPriv),
-      "priv",
-      "Enterprise",
-      null,
-      t(T.ovEntDesc),
-      t(T.ovEntNote),
-      /* @__PURE__ */ React.createElement(React.Fragment, null, EDGE_PLANS.slice(1).map(
-        (p) => OvRow(
-          p.name === "Cluster" ? /* @__PURE__ */ React.createElement(React.Fragment, null, p.name, " ", /* @__PURE__ */ React.createElement(Star, null)) : p.name,
-          [p.name, t(p.price)],
-          () => jump("edge"),
-          p.name
-        )
-      )),
-      true
-    )
-  ));
   const cloudPriceRow = CLOUD_PLANS.map((p) => miniPrice(p.id));
   return /* @__PURE__ */ React.createElement(
     "div",
@@ -2166,40 +1783,9 @@ function Tier0PricingTable(props) {
       }
     },
     /* @__PURE__ */ React.createElement("style", null, CSS),
-    Overview,
-    /* @__PURE__ */ React.createElement("div", { ref: pricingRef }),
-    /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: mobile ? "column" : "row",
-          alignItems: mobile ? "stretch" : "center",
-          gap: 12,
-          marginBottom: mobile ? 20 : 28
-        }
-      },
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            display: "flex",
-            flexDirection: mobile ? "column" : "row",
-            gap: 8
-          }
-        },
-        Seg(product, setProduct, [
-          ["cloud", "Cloud"],
-          ["edge", t(T.selfHosted)]
-        ]),
-        product === "cloud" && Seg(cycle, setCycle, [
-          ["monthly", t(T.monthly)],
-          [
-            "yearly",
-            t(T.yearly)
-          ]
-        ])
-      )
+    React.createElement("div", { ref: pricingRef }),
+    React.createElement("div", { "data-pricing-switch": true, style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10, marginBottom: mobile ? 20 : 24 } },
+      Seg(product, setProduct, [["cloud", "Cloud 云托管"], ["edge", "Enterprise 自部署"]])
     ),
     product === "cloud" ? /* @__PURE__ */ React.createElement("div", { key: "cloud" }, /* @__PURE__ */ React.createElement("div", { style: grid }, CLOUD_PLANS.map(
       (p, i) => Column(
@@ -2217,7 +1803,8 @@ function Tier0PricingTable(props) {
         ),
         cta(p.id),
         p.popular,
-        FeatureList(p)
+        FeatureList(p),
+        p.id
       )
     )), /* @__PURE__ */ React.createElement(
       "div",
@@ -2271,7 +1858,7 @@ function Tier0PricingTable(props) {
       (p, i) => Column(
         i,
         p.name,
-        t(p.desc),
+        t(p.cta === "trial" ? T.ovEdgeDesc : T.ovEntDesc),
         /* @__PURE__ */ React.createElement(
           PriceView,
           {

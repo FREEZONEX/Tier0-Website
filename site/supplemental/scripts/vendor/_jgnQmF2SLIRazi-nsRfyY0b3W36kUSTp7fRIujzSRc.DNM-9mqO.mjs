@@ -1,4 +1,4 @@
-import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261202-pricing-mobile";
+import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261204-pricing-trial-style";
 import { t as e } from "./rolldown-runtime.Bi-D_2cA.mjs?v=20261116-migration-v2";
 import {
   D as t,
@@ -1856,7 +1856,7 @@ function Je() {
           from: `Base`,
           popular: !0,
           features: [
-            { k: `builder`, text: z(`5 Builders, 200 Operators`, `5 Builder，200 Operator`) },
+            { k: `builder`, text: z(`5 Builders, 200 Operators`, `5 Builder · 200 Operator 席`) },
             { k: `credits`, text: z(`5,000 AI Credits / mo`, `每月 5,000 AI Credits`) },
             { k: `apps`, text: z(`20 deployed apps`, `20 个部署应用`) },
             { k: `anchor`, text: z(`Anchor`) },
@@ -2149,7 +2149,7 @@ function Xe(e) {
 var Ze;
 function Qe() {
   return (Qe = e(() => {
-    (E(), (Ze = { AYmst8Nt3: new me(() => import("./OYGu2SDQ6-0.CzdTAL86.mjs?v=20261116-migration-v2")) }));
+    (E(), (Ze = { AYmst8Nt3: new me(() => import("./OYGu2SDQ6-0.CzdTAL86.mjs?v=20261204-pricing-cta-copy")) }));
   }))();
 }
 var $e,
@@ -2363,7 +2363,7 @@ function Ct() {
                                       "data-styles-preset": `F3NdZsOi7`,
                                       dir: `auto`,
                                       style: { "--framer-text-alignment": `center` },
-                                      children: `方案、功能、用量及价格`,
+                                      children: `Tier0 套餐与定价`,
                                     }),
                                   }),
                                 className: `framer-1z0q7a2`,
@@ -2436,7 +2436,7 @@ function Ct() {
                                     children: /*#__PURE__*/ p(Te, {
                                       AspCk9Iwt:
                                         Z(`v3`, u) ??
-                                        `从 Builder 开始体验应用生成，或联系我们获取完整 Tier0 平台能力。`,
+                                        `告诉我们你的应用场景和部署需求，我们会帮你选出合适的 Tier0 方案。`,
                                       DC7Tugabs: Z(`v5`, u) ?? `下一步`,
                                       exikp92XZ: e[0],
                                       F_yIFtkLx: Z(`v6`, u) ?? `立即体验 Tier0`,
