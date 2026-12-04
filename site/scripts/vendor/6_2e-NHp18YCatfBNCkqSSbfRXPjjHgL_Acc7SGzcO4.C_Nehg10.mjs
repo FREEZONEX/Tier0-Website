@@ -36,7 +36,7 @@ import {
   wt as P,
   yt as te,
 } from "./framer.Db34W8CG.mjs?v=20261116-migration-v2";
-import { m as F, n as I, p as L, t as R } from "./shared-lib.CHy_rbfQ.mjs?v=20261130-login";
+import { m as F, n as I, p as L, t as R } from "./shared-lib.CHy_rbfQ.mjs?v=20261204-gtm";
 import { n as z, r as ne } from "./gN1Hj9wQE.T6AS1bQA.mjs?v=20261116-migration-v2";
 function re(e) {
   let t = Object.assign(

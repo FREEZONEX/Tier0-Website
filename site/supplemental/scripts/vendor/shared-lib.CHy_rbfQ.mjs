@@ -2983,6 +2983,9 @@ function Et() {
         customDomain: a,
         customScriptName: o,
       }) => {
+        // The container is installed in HTML; keep consent updates without loading it twice.
+        const source = Ct(t, i, n, a, o);
+        if (Array.from(document.scripts).some(script => script.src === source)) return;
         let s = wt({
             dataLayer: e,
             dataLayerName: t,
@@ -4679,7 +4682,7 @@ function Dn(e) {
 var On;
 function kn() {
   return (kn = t(() => {
-    (z(), (On = { AYmst8Nt3: new Ce(() => import("./vZPSHe6dm-0.CgjonOFV.mjs?v=20261116-migration-v2")) }));
+    (z(), (On = { AYmst8Nt3: new Ce(() => import("./vZPSHe6dm-0.CgjonOFV.mjs?v=20261204-gtm")) }));
   }))();
 }
 function An(e, t) {
@@ -7858,7 +7861,7 @@ function Kr() {
                                         worldTitle: W(`v29`, s) ?? `Cookie Settings`,
                                         worldType: `simple`,
                                       },
-                                      gtmId: W(`v28`, s) ?? `GTM-NRRWS67W`,
+                                      gtmId: W(`v28`, s) ?? `GTM-K3BTFFPC`,
                                       height: `100%`,
                                       id: `WLbVrm9Qs`,
                                       layoutId: `WLbVrm9Qs`,
