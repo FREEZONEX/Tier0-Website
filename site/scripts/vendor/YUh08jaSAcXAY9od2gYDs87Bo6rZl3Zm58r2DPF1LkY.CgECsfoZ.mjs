@@ -367,10 +367,10 @@ function f() {
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "@id": "https://tier0.app/pricing#product",
+  "@id": "https://tier0.cn/pricing/#product",
   "name": "Tier0 平台",
-  "description": "An industrial data platform for building a Unified Namespace and turning industrial data into operational applications, analytics, and AI.",
-  "url": "https://tier0.app/pricing",
+  "description": "比较 Tier0 Cloud 云托管和企业自部署方案的价格、功能与用量。",
+  "url": "https://tier0.cn/pricing/",
   "brand": {
     "@type": "Brand",
     "name": "Tier0"
@@ -381,75 +381,59 @@ function f() {
   "offers": [
     {
       "@type": "Offer",
-      "name": "Builder",
-      "price": "199",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Cloud Builder plan, billed monthly per seat, for application generation and management.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Cloud Base 标准版 · 月付",
+      "price": "2499",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "标准月订价格"
     },
     {
       "@type": "Offer",
-      "name": "Growth",
-      "price": "20000",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Cloud Growth plan, billed annually, supporting up to 5 edge connections.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Cloud Plus 专业版 · 月付",
+      "price": "6666",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "标准月订价格"
     },
     {
       "@type": "Offer",
-      "name": "Scale",
-      "price": "38000",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Cloud Scale plan, billed annually, supporting up to 10 edge connections.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Cloud Base 标准版 · 年付",
+      "price": "23920",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "一年实际支付总额，折合月价约 1993.33 元"
     },
     {
       "@type": "Offer",
-      "name": "Base",
-      "price": "10000",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Private deployment Base plan, billed annually.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Cloud Plus 专业版 · 年付",
+      "price": "63920",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "一年实际支付总额，折合月价约 5326.67 元"
     },
     {
       "@type": "Offer",
-      "name": "Plus",
-      "price": "20000",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Private deployment Plus plan, billed annually.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Cloud Scale 旗舰版",
+      "price": "100000",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "10万元起，价格、周期及配置以合同约定为准"
     },
     {
       "@type": "Offer",
-      "name": "Cluster",
-      "price": "39900",
-      "priceCurrency": "USD",
-      "url": "https://tier0.app/pricing",
-      "availability": "https://schema.org/InStock",
-      "description": "Private deployment Cluster plan, starting at USD 39,900 per year, with high availability and multi-instance deployment.",
-      "seller": {
-        "@id": "https://tier0.app/#organization"
-      }
+      "name": "Local Base 标准版",
+      "price": "100000",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "10万元起，需联系销售确认"
+    },
+    {
+      "@type": "Offer",
+      "name": "Local Plus 专业版",
+      "price": "200000",
+      "priceCurrency": "CNY",
+      "url": "https://tier0.cn/pricing/",
+      "description": "20万元起，需联系销售确认"
     }
   ]
 }
