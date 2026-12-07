@@ -69,7 +69,7 @@ function Ce(e) {
 var I;
 function L() {
   return (L = e(() => {
-    (_(), (I = { AYmst8Nt3: new w(() => import("./QF1mELLnB-0.B3hA018W.mjs?v=20261116-migration-v2")) }));
+    (_(), (I = { AYmst8Nt3: new w(() => import("./QF1mELLnB-0.B3hA018W.mjs?v=20261207-terms-contact-label")) }));
   }))();
 }
 var R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $;
@@ -231,7 +231,7 @@ function we() {
                                         style: { "--framer-text-color": `rgba(9, 9, 9, 0.6)` },
                                         children: [
                                           /*#__PURE__*/ c(`strong`, { children: `最后更新时间：` }),
-                                          `2026年10月30日`,
+                                          `2026年12月7日`,
                                         ],
                                       }),
                                     }),
@@ -246,7 +246,7 @@ function we() {
                                         style: { "--framer-text-color": `rgba(9, 9, 9, 0.6)` },
                                         children: [
                                           /*#__PURE__*/ c(`strong`, { children: `最后更新时间：` }),
-                                          `2026年10月30日`,
+                                          `2026年12月7日`,
                                         ],
                                       }),
                                     }),
@@ -264,7 +264,7 @@ function we() {
                                         style: { "--framer-text-color": `rgba(9, 9, 9, 0.6)` },
                                         children: [
                                           /*#__PURE__*/ c(`strong`, { children: `最后更新时间：` }),
-                                          `2026年10月30日`,
+                                          `2026年12月7日`,
                                         ],
                                       }),
                                     }),
@@ -305,7 +305,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `本服务条款（简称“本条款”）由 FREEZONEX PTE. LTD.（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
+                                              children: `本服务条款（简称“本条款”）由杭州富睿泽科技有限公司（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -563,7 +563,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `仅在订单或结账页面有明确说明且经您同意的情况下，订阅才会自动续订。您可在续订前通过管理控制台或“联系我们”取消续订。除另有约定外，取消操作将在当前付费周期届满时生效，并停止扣缴下一周期的续订费用。`,
+                                              children: `国内订阅到期后不会自动续订或扣费。如需继续使用，请重新下单，费用以您确认的订单或结账页面为准。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -662,7 +662,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。您可根据第 9 条的约定取消续订。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
+                                              children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -791,7 +791,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `除另有书面明确约定且符合适用强制性法律规范外，本条款均受新加坡法律管辖并按其解释。发生争议时，双方应首先通过指定联系人秉持诚意友好协商解决。若自发出书面争议通知后 30 天内仍未能协商解决，任何一方均应将争议提交至具有管辖权的新加坡法院进行专属诉讼管辖。此争议解决程序不妨碍任何一方向有管辖权的机构申请紧急保全措施，或在法定诉讼时效内采取必要的维权措施。`,
+                                              children: `本条款的订立、效力、解释、履行及争议解决适用中华人民共和国大陆地区法律。因本条款或相关服务引起的争议，双方可以先行协商。协商不成的，任何一方均可依法向有管辖权的人民法院提起诉讼。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -836,7 +836,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `如对本条款、订阅政策、数据导出或系统安全有任何疑问，请通过 https://tier0.app/talk-to-team 或发送邮件至 info@freezonex.io 与我们取得联系。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`,
+                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                             }),
                                           ],
                                         }),
@@ -870,7 +870,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `本服务条款（简称“本条款”）由 FREEZONEX PTE. LTD.（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
+                                              children: `本服务条款（简称“本条款”）由杭州富睿泽科技有限公司（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -1128,7 +1128,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `仅在订单或结账页面有明确说明且经您同意的情况下，订阅才会自动续订。您可在续订前通过管理控制台或“联系我们”取消续订。除另有约定外，取消操作将在当前付费周期届满时生效，并停止扣缴下一周期的续订费用。`,
+                                              children: `国内订阅到期后不会自动续订或扣费。如需继续使用，请重新下单，费用以您确认的订单或结账页面为准。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -1227,7 +1227,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。您可根据第 9 条的约定取消续订。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
+                                              children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -1356,7 +1356,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `除另有书面明确约定且符合适用强制性法律规范外，本条款均受新加坡法律管辖并按其解释。发生争议时，双方应首先通过指定联系人秉持诚意友好协商解决。若自发出书面争议通知后 30 天内仍未能协商解决，任何一方均应将争议提交至具有管辖权的新加坡法院进行专属诉讼管辖。此争议解决程序不妨碍任何一方向有管辖权的机构申请紧急保全措施，或在法定诉讼时效内采取必要的维权措施。`,
+                                              children: `本条款的订立、效力、解释、履行及争议解决适用中华人民共和国大陆地区法律。因本条款或相关服务引起的争议，双方可以先行协商。协商不成的，任何一方均可依法向有管辖权的人民法院提起诉讼。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -1401,7 +1401,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: `如对本条款、订阅政策、数据导出或系统安全有任何疑问，请通过 https://tier0.app/talk-to-team 或发送邮件至 info@freezonex.io 与我们取得联系。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`,
+                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                             }),
                                           ],
                                         }),
@@ -1437,7 +1437,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: `本服务条款（简称“本条款”）由 FREEZONEX PTE. LTD.（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
+                                            children: `本服务条款（简称“本条款”）由杭州富睿泽科技有限公司（简称“Tier0”或“我们”）与接受本条款的个人或其所代表的机构（简称“您”）订立。本条款适用于您购买或使用 Tier0 Cloud、Tier0 Enterprise 以及相关软件、API、文档和技术支持服务。`,
                                           }),
                                           /*#__PURE__*/ c(`p`, {
                                             className: `framer-styles-preset-81u0hx`,
@@ -1695,7 +1695,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: `仅在订单或结账页面有明确说明且经您同意的情况下，订阅才会自动续订。您可在续订前通过管理控制台或“联系我们”取消续订。除另有约定外，取消操作将在当前付费周期届满时生效，并停止扣缴下一周期的续订费用。`,
+                                            children: `国内订阅到期后不会自动续订或扣费。如需继续使用，请重新下单，费用以您确认的订单或结账页面为准。`,
                                           }),
                                           /*#__PURE__*/ c(`p`, {
                                             className: `framer-styles-preset-81u0hx`,
@@ -1794,7 +1794,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。您可根据第 9 条的约定取消续订。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
+                                            children: `任何一方在对方发生重大违约行为且自收到书面通知后 30 天内未予纠正时，均有权终止受影响的订单；若违约行为实质上已不可纠正，守约方有权立即解除协议。如我们在您未发生违约的情况下单方提前终止付费服务，我们将至少提前 60 天发出通知，并按比例退还未使用周期的预付费用。即便因法律强制要求或突发重大安全事件导致无法提前通知，亦不免除应承担的退款义务。`,
                                           }),
                                           /*#__PURE__*/ c(`p`, {
                                             className: `framer-styles-preset-81u0hx`,
@@ -1923,7 +1923,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: `除另有书面明确约定且符合适用强制性法律规范外，本条款均受新加坡法律管辖并按其解释。发生争议时，双方应首先通过指定联系人秉持诚意友好协商解决。若自发出书面争议通知后 30 天内仍未能协商解决，任何一方均应将争议提交至具有管辖权的新加坡法院进行专属诉讼管辖。此争议解决程序不妨碍任何一方向有管辖权的机构申请紧急保全措施，或在法定诉讼时效内采取必要的维权措施。`,
+                                            children: `本条款的订立、效力、解释、履行及争议解决适用中华人民共和国大陆地区法律。因本条款或相关服务引起的争议，双方可以先行协商。协商不成的，任何一方均可依法向有管辖权的人民法院提起诉讼。`,
                                           }),
                                           /*#__PURE__*/ c(`p`, {
                                             className: `framer-styles-preset-81u0hx`,
@@ -1968,7 +1968,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: `如对本条款、订阅政策、数据导出或系统安全有任何疑问，请通过 https://tier0.app/talk-to-team 或发送邮件至 info@freezonex.io 与我们取得联系。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`,
+                                            children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                           }),
                                         ],
                                       }),

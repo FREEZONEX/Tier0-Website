@@ -34,7 +34,7 @@ function d() {
             style: {
               "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
             },
-            children: `FREEZONEX PTE. LTD. ("FREEZONEX", "我们", "我们的", 或者 "我们") 致力于保护您的隐私。 本隐私政策概述了我们在您访问我们的网站 (www.tier0.app)、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
+            children: `杭州富睿泽科技有限公司（以下简称“我们”）致力于保护您的隐私。本隐私政策概述了我们在您访问我们的网站（tier0.cn）、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
           }),
           /*#__PURE__*/ a(`ol`, {
             className: `framer-styles-preset-1jf1i0p`,
@@ -237,7 +237,7 @@ function d() {
                     className: `framer-styles-preset-81u0hx`,
                     "data-styles-preset": `IIMP8Vr9g`,
                     style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                    children: `所有第三方都有义务保护您的信息，并仅用于 FREEZONEX 指定的目的。`,
+                    children: `所有第三方都有义务保护您的信息，并仅用于我们指定的目的。`,
                   }),
                   /*#__PURE__*/ i(`p`, {
                     className: `framer-styles-preset-81u0hx`,
@@ -473,7 +473,7 @@ function d() {
             "data-styles-preset": `IIMP8Vr9g`,
             dir: `auto`,
             style: { "--framer-text-color": `rgb(51, 51, 51)` },
-            children: `FREEZONEX PTE. LTD. ("FREEZONEX", "我们", "我们的", 或者 "我们") 致力于保护您的隐私。 本隐私政策概述了我们在您访问我们的网站 (www.tier0.app)、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
+            children: `杭州富睿泽科技有限公司（以下简称“我们”）致力于保护您的隐私。本隐私政策概述了我们在您访问我们的网站（tier0.cn）、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
           }),
           /*#__PURE__*/ a(`ol`, {
             className: `framer-styles-preset-1jf1i0p`,
@@ -674,7 +674,7 @@ function d() {
                     className: `framer-styles-preset-81u0hx`,
                     "data-styles-preset": `IIMP8Vr9g`,
                     style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                    children: `所有第三方都有义务保护您的信息，并仅用于 FREEZONEX 指定的目的。`,
+                    children: `所有第三方都有义务保护您的信息，并仅用于我们指定的目的。`,
                   }),
                   /*#__PURE__*/ i(`p`, {
                     className: `framer-styles-preset-81u0hx`,
