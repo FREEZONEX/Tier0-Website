@@ -232,7 +232,7 @@ function we() {
                                       style: { "--framer-text-color": `rgba(9, 9, 9, 0.6)` },
                                       children: [
                                         /*#__PURE__*/ c(`strong`, { children: `最后更新时间：` }),
-                                        `2026年1月12日`,
+                                        `2026年12月7日`,
                                       ],
                                     }),
                                   }),
@@ -258,12 +258,12 @@ function we() {
                                         dir: `auto`,
                                         children: [
                                           `本隐私政策（以下简称“本政策”）说明 `,
-                                          /*#__PURE__*/ c(`strong`, { children: `Tier0` }),
-                                          `（以下简称“Tier0”或“我们”）在您使用我们的网站和工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
+                                          /*#__PURE__*/ c(`strong`, { children: `杭州富睿泽科技有限公司` }),
+                                          `（Tier0 国内服务运营主体，以下简称“我们”）在您使用我们的网站、Tier0 国内安卓版及工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
                                         ],
                                       }),
                                       /*#__PURE__*/ c(`p`, {
-                                        className: `framer-styles-preset-81u0hx`,
+                                        className: `framer-styles-preset-81u0hx cn-policy-dpa`,
                                         "data-styles-preset": `IIMP8Vr9g`,
                                         dir: `auto`,
                                         children: `本政策纳入我们的服务条款及任何适用的数据处理协议（DPA）。`,
@@ -1075,6 +1075,7 @@ function we() {
                                               }),
                                             ],
                                           }),
+                                          androidSdkDisclosure("p"),
                                           /*#__PURE__*/ l(`li`, {
                                             "data-preset-tag": `p`,
                                             children: [
@@ -1141,12 +1142,12 @@ function we() {
                                         dir: `auto`,
                                         children: [
                                           `本隐私政策（以下简称“本政策”）说明 `,
-                                          /*#__PURE__*/ c(`strong`, { children: `Tier0` }),
-                                          `（以下简称“Tier0”或“我们”）在您使用我们的网站和工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
+                                          /*#__PURE__*/ c(`strong`, { children: `杭州富睿泽科技有限公司` }),
+                                          `（Tier0 国内服务运营主体，以下简称“我们”）在您使用我们的网站、Tier0 国内安卓版及工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
                                         ],
                                       }),
                                       /*#__PURE__*/ c(`p`, {
-                                        className: `framer-styles-preset-81u0hx`,
+                                        className: `framer-styles-preset-81u0hx cn-policy-dpa`,
                                         "data-styles-preset": `IIMP8Vr9g`,
                                         dir: `auto`,
                                         children: `本政策纳入我们的服务条款及任何适用的数据处理协议（DPA）。`,
@@ -1958,6 +1959,7 @@ function we() {
                                               }),
                                             ],
                                           }),
+                                          androidSdkDisclosure("p"),
                                           /*#__PURE__*/ l(`li`, {
                                             "data-preset-tag": `p`,
                                             children: [
@@ -2029,17 +2031,14 @@ function we() {
                                       },
                                       children: [
                                         `本隐私政策（以下简称“本政策”）说明 `,
-                                        /*#__PURE__*/ c(`strong`, { children: `Tier0` }),
-                                        `（以下简称“Tier0”或“我们”）在您使用我们的网站和工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
+                                        /*#__PURE__*/ c(`strong`, { children: `杭州富睿泽科技有限公司` }),
+                                        `（Tier0 国内服务运营主体，以下简称“我们”）在您使用我们的网站、Tier0 国内安卓版及工业物联网软件即服务产品时，如何收集、存储、使用和披露您的相关信息。这些产品包括 Tier0 云平台、UNS Manager、连接服务、Node-RED 实例、数据 Notebook 和 AI 应用生成器（统称“服务”）。`,
                                       ],
                                     }),
                                     /*#__PURE__*/ c(`p`, {
-                                      className: `framer-styles-preset-81u0hx`,
+                                      className: `framer-styles-preset-81u0hx cn-policy-dpa`,
                                       "data-styles-preset": `IIMP8Vr9g`,
                                       dir: `auto`,
-                                      style: {
-                                        "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
-                                      },
                                       children: `本政策纳入我们的服务条款及任何适用的数据处理协议（DPA）。`,
                                     }),
                                     /*#__PURE__*/ l(`ol`, {
@@ -2835,6 +2834,7 @@ function we() {
                                             }),
                                           ],
                                         }),
+                                        androidSdkDisclosure("h5"),
                                         /*#__PURE__*/ l(`li`, {
                                           "data-preset-tag": `h5`,
                                           children: [
@@ -2975,6 +2975,12 @@ function we() {
         `.framer-UcUja .framer-1uqveoa { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 40px; height: min-content; justify-content: center; overflow: hidden; padding: 120px 50px 0px 0px; position: relative; width: 100%; z-index: 1; }`,
         `.framer-UcUja .framer-45ngaq { align-content: center; align-items: center; display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 10px; height: min-content; justify-content: center; overflow: var(--overflow-clip-fallback, clip); padding: 0px; position: relative; width: 100%; }`,
         `.framer-UcUja .framer-14upcej, .framer-UcUja .framer-1k6y1fn { --framer-link-text-color: #0099ff; --framer-link-text-decoration: underline; --framer-paragraph-spacing: 0px; flex: none; height: auto; max-width: 100%; position: relative; white-space: pre-wrap; width: 1190px; word-break: break-word; word-wrap: break-word; z-index: 1; }`,
+        `.framer-UcUja .framer-sycefa > ol > li + li { margin-block-start: 24px; }
+.framer-UcUja .framer-sycefa .cn-sdk-list { margin-block: 12px 0; padding-inline-start: 0; list-style: none; }
+.framer-UcUja .framer-sycefa .cn-sdk-list > li { padding-inline-start: 0; }
+.framer-UcUja .framer-sycefa .cn-sdk-list > li::before { content: none; }
+.framer-UcUja .framer-sycefa .cn-sdk-list > li + li { margin-block-start: 16px; }
+`,
         `.framer-UcUja .framer-sycefa { flex: none; height: auto; position: relative; white-space: pre-wrap; width: 100%; word-break: break-word; word-wrap: break-word; }`,
         `.framer-UcUja .framer-15nj0tc { align-content: center; align-items: center; background-color: var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, #050b14); display: flex; flex: none; flex-direction: column; flex-wrap: nowrap; gap: 100px; height: 438px; justify-content: flex-start; padding: 0px; position: relative; width: 100%; z-index: 1; }`,
         `.framer-UcUja .framer-u9d3bh-container { flex: 1 0 0px; height: 1px; position: relative; width: 100%; }`,
@@ -3165,3 +3171,76 @@ function we() {
 we();
 export { $ as __FramerMetadata__, Q as default, H as queryParamNames };
 //# sourceMappingURL=HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs.map
+
+const androidPushSdks = [
+  [
+    "阿里云移动推送 SDK（EMAS）",
+    "由阿里云计算有限公司提供，集成版本为 3.10.1。适用设备为全部安卓设备。",
+    "向用户推送消息通知。使用场景为登录后登记设备、接收通知。",
+    "处理的信息包括设备标识符（设备 ID / UTDID 等）、设备品牌与型号、操作系统版本、网络类型、运营商信息、IP 地址、应用包名与版本。",
+    "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202112071754_83380.html"
+  ],
+  [
+    "小米推送 SDK",
+    "由北京小米移动软件有限公司提供，集成版本为 7.12.4。适用设备为小米、Redmi。",
+    "在小米 / Redmi 设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
+    "处理的信息包括设备标识符（OAID、加密的 Android ID 等）、推送 Token、设备型号、系统版本、网络类型、应用包名与版本。",
+    "https://dev.mi.com/console/doc/detail?pId=1822"
+  ],
+  [
+    "华为推送 SDK（HMS Core Push）",
+    "由华为软件技术有限公司提供，集成版本为 6.13.0.300。适用设备为华为。",
+    "在华为设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
+    "处理的信息包括应用匿名标识（AAID）、推送 Token、设备型号、系统版本、应用包名与版本。",
+    "https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides-V5/personal-data-0000001050166427-V5/"
+  ],
+  [
+    "荣耀推送 SDK",
+    "由荣耀终端有限公司提供，集成版本为 8.0.12.307。适用设备为荣耀。",
+    "在荣耀设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
+    "处理的信息包括应用匿名标识（AAID）、推送 Token、设备型号、系统版本、应用包名与版本。",
+    "https://developer.honor.com/cn/docs/11002/guides/sdk-data-security"
+  ],
+  [
+    "OPPO 推送 SDK",
+    "由广东欢太科技有限公司提供，集成版本为 3.7.1。适用设备为OPPO、一加、realme。",
+    "在 OPPO / 一加 / realme 设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
+    "处理的信息包括设备标识符（OAID、Android ID 等）、推送 Registration ID、设备型号、系统版本、应用包名与版本、网络类型。",
+    "https://open.oppomobile.com/wiki/doc#id=10288"
+  ],
+  [
+    "vivo 推送 SDK",
+    "由维沃移动通信有限公司提供，集成版本为 随阿里云辅助通道 3.10.1 集成。适用设备为vivo、iQOO。",
+    "在 vivo / iQOO 设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
+    "处理的信息包括设备标识符、推送 RegId、设备型号、系统版本、应用包名与版本、网络类型。",
+    "https://dev.vivo.com.cn/documentCenter/doc/878"
+  ]
+];
+
+function androidSdkDisclosure(heading) {
+  const paragraph = text => c("p", { dir: "auto", children: text });
+  return l("li", {
+    "data-preset-tag": heading,
+    children: [
+      c(heading, { dir: "auto", children: c("strong", { children: "第三方 SDK 共享清单" }) }),
+      paragraph("为向您发送消息通知，Tier0 国内安卓版 1.0.4（包名 io.freezonex.tier0）接入以下推送 SDK。我们在您同意本政策后才初始化相关 SDK。厂商推送 SDK 仅在对应品牌设备上启用。"),
+      l("ul", {
+        className: "cn-sdk-list",
+        role: "list",
+        dir: "auto",
+        children: androidPushSdks.map(([name, provider, usage, data, href]) => l("li", {
+          "data-preset-tag": "p",
+          children: [
+            c("p", { dir: "auto", children: c("strong", { children: name }) }),
+            paragraph(provider),
+            paragraph(usage),
+            paragraph(data),
+            c("p", { dir: "auto", children: c("a", {
+              href, target: "_blank", rel: "noopener noreferrer", children: "查看" + name + "的隐私说明"
+            }) })
+          ]
+        }, name))
+      })
+    ]
+  }, "android-push-sdks");
+}

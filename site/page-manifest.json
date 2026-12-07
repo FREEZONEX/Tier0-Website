@@ -1,6 +1,6 @@
 {
-  "pages": 49,
-  "sitemapPages": 39,
+  "pages": 48,
+  "sitemapPages": 38,
   "missingSitemapPages": [],
   "entries": [
     {
@@ -38,10 +38,6 @@
     {
       "url": "https://t02801.framer.website/solution/production-line-optimization",
       "file": "subpages/solution_production-line-optimization.html"
-    },
-    {
-      "url": "https://t02801.framer.website/talk-to-team",
-      "file": "subpages/talk-to-team.html"
     },
     {
       "url": "https://t02801.framer.website/resource/events",

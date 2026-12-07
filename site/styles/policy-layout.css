@@ -1,0 +1,136 @@
+/* Shared document rhythm for the two privacy policies and the terms. */
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) {
+  --policy-section-gap: 24px;
+  --policy-section-heading-size: 20px;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > p:empty {
+  display: none;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > p:has(~ ol):not(:has(~ p:not(:empty) ~ ol)) {
+  margin-block-end: 0 !important;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > p ~ ol {
+  margin-block-start: var(--policy-section-gap) !important;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > ol > li + li {
+  margin-block-start: var(--policy-section-gap);
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > ol > li > :is(h5, p):first-child {
+  --framer-text-color: #050b14;
+  color: #050b14;
+  font-size: var(--policy-section-heading-size);
+  line-height: 1.45;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) p:not(
+  .cn-policy-crosslink,
+  :is(.framer-sycefa, .framer-1vp579e, .framer-167wply) > ol > li > p:first-child
+) {
+  --framer-text-color: #333 !important;
+  color: #333;
+}
+
+:is(.framer-45ngaq, .framer-1tz38f8, .framer-gpl4tg) h6.framer-text,
+:is(.framer-45ngaq, .framer-1tz38f8, .framer-gpl4tg) h6.framer-text strong,
+:is(.framer-sycefa, .framer-1vp579e) > p.cn-policy-crosslink,
+:is(.framer-sycefa, .framer-1vp579e) > p.cn-policy-crosslink a:not(:hover) {
+  --framer-text-color: #666 !important;
+  color: #666 !important;
+}
+
+@media (max-width: 1439px) {
+  #main > :is(.framer-UcUja, .framer-dZgAr, .framer-Zf3Fl),
+  #main :is(.framer-1q52uh9, .framer-1qnsx40, .framer-l7e6sp),
+  #main :is(.framer-1uqveoa, .framer-hcfbii, .framer-vpmkz5) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+
+  :is(.framer-sycefa, .framer-1vp579e, .framer-167wply) {
+    --policy-section-gap: 20px;
+    --policy-section-heading-size: 18px;
+  }
+
+  :is(.framer-1uqveoa, .framer-hcfbii, .framer-vpmkz5):has(> :is(.framer-45ngaq, .framer-1tz38f8, .framer-gpl4tg)) {
+    gap: 28px;
+    padding-inline: 40px;
+  }
+
+  :is(.framer-1q52uh9, .framer-1qnsx40, .framer-l7e6sp):has(> :is(.framer-1uqveoa, .framer-hcfbii, .framer-vpmkz5)) {
+    padding-block-start: 108px;
+  }
+}
+
+@media (max-width: 809px) {
+  :is(.framer-sycefa, .framer-1vp579e, .framer-167wply) {
+    --policy-section-gap: 16px;
+    --policy-section-heading-size: 14px;
+  }
+
+  :is(.framer-1uqveoa, .framer-hcfbii, .framer-vpmkz5):has(> :is(.framer-45ngaq, .framer-1tz38f8, .framer-gpl4tg)) {
+    gap: 20px;
+    padding-block-start: 96px;
+    padding-inline: 22px;
+  }
+
+  :is(.framer-1q52uh9, .framer-1qnsx40, .framer-l7e6sp):has(> :is(.framer-1uqveoa, .framer-hcfbii, .framer-vpmkz5)) {
+    padding-block-start: 0;
+  }
+}
+
+/* The SDK entries sit inside a numbered heading preset. Restore body typography. */
+.framer-sycefa > ol > li:has(> .cn-sdk-list) {
+  --sdk-body-size: 18px;
+  --sdk-body-leading: 1.7;
+}
+
+.framer-sycefa > ol > li:has(> .cn-sdk-list) > p:not(:first-child),
+.framer-sycefa .cn-sdk-list > li > p {
+  --framer-text-color: #333;
+  --framer-font-size: var(--sdk-body-size);
+  --framer-font-weight: 400;
+  --framer-line-height: var(--sdk-body-leading);
+  color: #333;
+  font-size: var(--sdk-body-size);
+  font-weight: 400;
+  line-height: var(--sdk-body-leading);
+  margin-block: 0;
+}
+
+.framer-sycefa .cn-sdk-list > li > p > strong {
+  font-weight: 600;
+}
+
+.framer-sycefa .cn-sdk-list > li > p > a {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 1439px) {
+  .framer-sycefa > ol > li:has(> .cn-sdk-list) {
+    --sdk-body-size: 16px;
+    --sdk-body-leading: 1.6;
+  }
+}
+
+@media (max-width: 809px) {
+  .framer-sycefa > ol > li:has(> .cn-sdk-list) {
+    --sdk-body-size: 12px;
+    --sdk-body-leading: 1.7;
+  }
+}
+
+.framer-167wply a.cn-terms-contact {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

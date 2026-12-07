@@ -354,19 +354,9 @@ function $() {
           page: x(() => import("./TWmp_95uc6_JvIRx-62CFGEB1cJdTiyu7xAUSLOOXOY.CW-b18E6.mjs?v=20261116-migration-v2")),
           path: `/solution/production-line-optimization`,
         },
-        RCRTBRG3j: {
-          elements: {},
-          page: x(() => import("./yMpD2RKZ3bdGDssUmImGqUKX3Hiw9l3_UEXtyFR0KGs.DzwzzASh.mjs?v=20261116-migration-v2")),
-          path: `/talk-to-team`,
-        },
-        P_MLCUSc2: {
-          elements: {},
-          page: x(() => import("./011SSkP1PFYib2bDLhghwlt4xlXvlC9mekmnhUZpKjk.B383ocEN.mjs?v=20261116-migration-v2")),
-          path: `/talk-to-team/success`,
-        },
         fHDmqdJOv: {
           elements: {},
-          page: x(() => import("./5hhCxmHIav3ERnTqsgR9QVEaVxEM1I4aQ7FHfVKcXdE.6UV5oRvN.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./5hhCxmHIav3ERnTqsgR9QVEaVxEM1I4aQ7FHfVKcXdE.6UV5oRvN.mjs?v=20261207-cn-website-policy")),
           path: `/policy`,
         },
         q61sgHWli: {
@@ -386,12 +376,12 @@ function $() {
         },
         KJSVessEO: {
           elements: {},
-          page: x(() => import("./HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs?v=20261207-policy-date-monthly")),
           path: `/tier0-policy`,
         },
         QF1mELLnB: {
           elements: {},
-          page: x(() => import("./lP8ht8iEj0nEFn7bvJS1M4CaHlE_xcHyWSlmwHW9Xzg.DAVA9_5q.mjs?v=20261116-migration-v2")),
+          page: x(() => import("./lP8ht8iEj0nEFn7bvJS1M4CaHlE_xcHyWSlmwHW9Xzg.DAVA9_5q.mjs?v=20261207-terms-contact-label")),
           path: `/terms`,
         },
         sbQ_pJmt8: {
@@ -411,7 +401,7 @@ function $() {
         },
         OYGu2SDQ6: {
           elements: { hhcnXrc4e: `plan`, Jv0lFmBNF: `talk-to--expert` },
-          page: x(() => import("./_jgnQmF2SLIRazi-nsRfyY0b3W36kUSTp7fRIujzSRc.DNM-9mqO.mjs?v=20261204-pricing-trial-style")),
+          page: x(() => import("./_jgnQmF2SLIRazi-nsRfyY0b3W36kUSTp7fRIujzSRc.DNM-9mqO.mjs?v=20261207-pricing-copy-restored")),
           path: `/pricing`,
         },
         CtRSYVoCz: {

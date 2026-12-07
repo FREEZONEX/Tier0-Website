@@ -1,4 +1,4 @@
-import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261204-pricing-trial-style";
+import UpdatedPricingTable from "./Tier0PricingTable.zh.mjs?v=20261207-pricing-copy-restored";
 import { t as e } from "./rolldown-runtime.Bi-D_2cA.mjs?v=20261116-migration-v2";
 import {
   D as t,
@@ -2382,7 +2382,7 @@ function Ct() {
                             nodeId: `dRkFyeoKt`,
                             scopeId: `OYGu2SDQ6`,
                             children: /*#__PURE__*/ p(Le, {
-                              defaultCycle: `yearly`,
+                              defaultCycle: `monthly`,
                               defaultProduct: `cloud`,
                               edgeUrl: `https://github.com/FREEZONEX/Tier0-Edge`,
                               height: `100%`,

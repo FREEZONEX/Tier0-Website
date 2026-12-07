@@ -39,7 +39,7 @@ import { i as k, n as A, r as j, t as ue } from "./IIMP8Vr9g.Cf7xPKPX.mjs?v=2026
 import { i as M, n as N, r as P, t as de } from "./aqwnXEE4n.hmCSLb_E.mjs?v=20261116-migration-v2";
 import { i as fe, n as pe, r as me, t as he } from "./GMGpjhxIs.BratIYER.mjs?v=20261116-migration-v2";
 import { i as ge, n as _e, r as ve, t as ye } from "./o4jsOQ1eV.DTMKPJq3.mjs?v=20261116-migration-v2";
-import { n as be, r as xe } from "./fHDmqdJOv.CHAOWL22.mjs?v=20261116-migration-v2";
+import { n as be, r as xe } from "./fHDmqdJOv.CHAOWL22.mjs?v=20261207-cn-website-policy";
 function F(e, t) {
   for (; t; ) {
     let n = I[t.id];
@@ -69,7 +69,7 @@ function Ce(e) {
 var I;
 function L() {
   return (L = e(() => {
-    (_(), (I = { AYmst8Nt3: new w(() => import("./fHDmqdJOv-0.DJSiQJ2x.mjs?v=20261116-migration-v2")) }));
+    (_(), (I = { AYmst8Nt3: new w(() => import("./fHDmqdJOv-0.DJSiQJ2x.mjs?v=20261207-cn-website-policy")) }));
   }))();
 }
 var R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $;
@@ -286,7 +286,7 @@ function we() {
                                         "data-styles-preset": `IIMP8Vr9g`,
                                         dir: `auto`,
                                         style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                        children: `FREEZONEX PTE. LTD. (“FREEZONEX”, “我们”, “我们的”, 或者 “我们”) 致力于保护您的隐私。 本隐私政策概述了我们在您访问我们的网站 (www.tier0.app)、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
+                                        children: `杭州富睿泽科技有限公司（以下简称“我们”）致力于保护您的隐私。本隐私政策概述了我们在您访问我们的网站（tier0.cn）、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
                                       }),
                                       /*#__PURE__*/ l(`ol`, {
                                         className: `framer-styles-preset-1jf1i0p`,
@@ -547,7 +547,7 @@ function we() {
                                                 "data-styles-preset": `IIMP8Vr9g`,
                                                 dir: `auto`,
                                                 style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                                children: `所有第三方都有义务保护您的信息，并仅用于 FREEZONEX 指定的目的。`,
+                                                children: `所有第三方都有义务保护您的信息，并仅用于我们指定的目的。`,
                                               }),
                                               /*#__PURE__*/ c(`p`, {
                                                 className: `framer-styles-preset-81u0hx`,
@@ -839,7 +839,7 @@ function we() {
                                       style: {
                                         "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
                                       },
-                                      children: `FREEZONEX PTE. LTD. (“FREEZONEX”, “我们”, “我们的”, 或者 “我们”) 致力于保护您的隐私。 本隐私政策概述了我们在您访问我们的网站 (www.tier0.app)、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
+                                      children: `杭州富睿泽科技有限公司（以下简称“我们”）致力于保护您的隐私。本隐私政策概述了我们在您访问我们的网站（tier0.cn）、使用我们的产品和服务或与我们互动时如何收集、使用、披露和保护您的个人信息。`,
                                     }),
                                     /*#__PURE__*/ l(`ol`, {
                                       className: `framer-styles-preset-1jf1i0p`,
@@ -1102,7 +1102,7 @@ function we() {
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
                                               style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                              children: `所有第三方都有义务保护您的信息，并仅用于 FREEZONEX 指定的目的。`,
+                                              children: `所有第三方都有义务保护您的信息，并仅用于我们指定的目的。`,
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,

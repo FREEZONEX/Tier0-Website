@@ -16,7 +16,7 @@ function n(e, n) {
       { hash: `q9uzx4`, mediaQuery: `(min-width: 810px) and (max-width: 1439.98px)` },
       { hash: `6n3bhv`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: t(`v1`, n) ?? `阅读 Tier0 隐私政策，了解 FREEZONEX 如何收集、处理和保护用户数据。`,
+    description: t(`v1`, n) ?? `阅读 Tier0 隐私政策，了解杭州富睿泽科技有限公司如何收集、处理和保护用户数据。`,
     elements: {},
     framerSearch: { index: !1 },
     robots: `noindex`,
@@ -31,7 +31,7 @@ function o() {
     ((r = {
       AYmst8Nt3: {
         v0: `策略`,
-        v1: `阅读 Tier0 隐私政策，了解 FREEZONEX 如何收集、处理及保护您的用户与运营数据。`,
+        v1: `阅读 Tier0 隐私政策，了解杭州富睿泽科技有限公司如何收集、处理及保护您的用户与运营数据。`,
       },
     }),
       (i = 1),
