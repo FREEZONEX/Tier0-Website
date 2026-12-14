@@ -16,3 +16,13 @@
 将 [案例跳转配置](operations/production-line-redirect.conf) 合入 tier0.cn 的 HTTPS server 块。配置位于站点 ZIP 之外，需要单独应用。检查现有同名 location，执行 nginx -t 并按运维流程重载。若 CDN 缓存了旧的 404，刷新这两个旧路径。
 
 验收带和不带尾斜杠的旧链接，两者的首个响应都应为 301，Location 路径均为 `/solution/production-line-optimization/`，并保留原查询参数。跟随跳转后应返回 200，页面标题包含“生产线优化”。
+
+## 中文站 llms.txt 编码
+
+[llms.txt 编码配置](operations/llms-charset.conf) 应保留在 tier0.cn 的 HTTPS server 块中。站点 ZIP 部署只同步站点目录。若迁移或替换 Nginx 配置，将此配置合入目标 server 块，已有同名 location 时合并其中的指令。执行 `nginx -t` 并按运维流程重载。
+
+每次发版后检查不带查询参数的公网原链接。使用 GET 确认状态为 200 且响应头含 `Content-Type: text/plain; charset=utf-8`，再用新浏览器会话确认「Tier0 中文官网」和正文显示正常。若 CDN 仍返回旧响应头，对该地址执行 URL 刷新后复验。
+
+```sh
+curl -fsS -D - -o /dev/null https://tier0.cn/llms.txt
+```
