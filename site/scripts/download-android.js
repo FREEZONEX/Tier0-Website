@@ -19,8 +19,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     }
   }
 
+  const appleMobile = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const mobile = matchMedia('(max-width: 700px)');
-  const handset = navigator.userAgentData?.mobile ||
+  const handset = navigator.userAgentData?.mobile || /iPhone|iPod/i.test(navigator.userAgent) ||
     (/\bAndroid\b/i.test(navigator.userAgent) && /\bMobile\b/i.test(navigator.userAgent));
   const isPhone = () => mobile.matches || handset;
   const desktopList = page.querySelector('.store-list');
@@ -181,6 +182,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   const back = dialog.querySelector('.back');
   const titles = { picker: '选择应用商店', help: '下载帮助' };
   const visit = document.getElementById('visit-store');
+  const deviceHelp = document.getElementById('device-help');
+  const visitHelp = document.getElementById('visit-help');
+  const embeddedHelp = document.getElementById('embedded-description');
   link.addEventListener('click', () => link.select());
   let lastStore;
   let canPrompt = performance.getEntriesByType('navigation')[0]?.type !== 'back_forward';
@@ -194,28 +198,32 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     }
     clearTimeout(feedbackTimer);
     clearFeedback();
+    dialog.classList.toggle('store-drawer', view === 'picker');
     dialog.querySelectorAll('section').forEach(section => section.hidden = section.id !== view);
     back.hidden = view !== 'recommendation';
     const title = dialog.querySelector('h2');
     dialog.removeAttribute('aria-describedby');
     if (view === 'recommendation') {
-      dialog.setAttribute('aria-describedby', embedded ? 'embedded-description' : 'store-description');
+      dialog.setAttribute('aria-describedby', 'store-description');
       const store = lastStore;
       const { family } = store.dataset;
       title.replaceChildren(store.querySelector('.mark').cloneNode(true), store.dataset.store);
-      document.getElementById('visit-help').hidden = true;
+      visitHelp.hidden = true;
+      deviceHelp.hidden = true;
+      deviceHelp.textContent = '';
       // For native schemes, preserve the choice across the handoff to the system browser.
       const destination = storeDestinations[family];
       link.value = embedded && !destination.startsWith('https:') ? downloadUrl + '?store=' + family : storeLink(family);
       link.scrollLeft = 0;
-      if (!embedded) {
-        visit.href = destination;
-        visit.setAttribute('aria-label', '前往' + store.dataset.store + '下载 Tier0');
-        const fallback = recommendation.querySelector('.web-fallback');
-        fallback.hidden = !storePages[family] || storePages[family] === destination;
-        if (fallback.hidden) fallback.removeAttribute('href');
-        else fallback.href = storePages[family];
-      }
+      // Use a web listing where available outside an Android system browser.
+      const webUrl = storePages[family];
+      visit.href = (embedded || appleMobile) && webUrl ? webUrl : destination;
+      visit.setAttribute('aria-label', '前往' + store.dataset.store + '下载 Tier0');
+      embeddedHelp.hidden = !embedded || !!webUrl;
+      const fallback = recommendation.querySelector('.web-fallback');
+      fallback.hidden = !webUrl || webUrl === visit.href;
+      if (fallback.hidden) fallback.removeAttribute('href');
+      else fallback.href = webUrl;
     } else {
       title.textContent = titles[view];
     }
@@ -226,11 +234,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     if (target === lastStore) target.scrollIntoView({ block: 'nearest' });
   }
 
-  visit.hidden = embedded;
-  document.getElementById('store-description').hidden = embedded;
-  document.getElementById('embedded-description').hidden = !embedded;
-  document.getElementById('copy-browser-link').hidden = !embedded;
-  recommendation.querySelector('.store-link button').hidden = embedded;
   document.getElementById('picker-description').hidden = embedded;
   const browserGuide = picker.querySelector('.picker-embedded');
   browserGuide.hidden = !embedded;
@@ -270,15 +273,41 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     show('recommendation');
   }
 
-  visit.addEventListener('click', () => {
-    // Leave the actual launch to the link. Provide search help after cancellation
-    // or a blocked scheme without guessing whether the store opened.
-    document.getElementById('visit-help').hidden = false;
+  visit.addEventListener('click', event => {
+    // iOS cannot handle an Android-only store URI. Keep the share link available.
+    if (appleMobile && !visit.href.startsWith('https:')) {
+      event.preventDefault();
+      deviceHelp.hidden = false;
+      deviceHelp.textContent = '请用安卓手机扫码，或将上方链接复制到安卓手机打开。';
+    } else {
+      // Keep the user gesture for the store URI. Show help if the browser blocks it.
+      visitHelp.hidden = false;
+    }
+    (deviceHelp.hidden ? visitHelp : deviceHelp).scrollIntoView({ block: 'nearest' });
   });
 
   document.querySelectorAll('[data-open]').forEach(button => {
     if (button !== back) button.hidden = false;
     button.addEventListener('click', () => show(button.dataset.open));
+  });
+  // Restrict drag-to-dismiss to the handle so the store list can scroll normally.
+  const handle = dialog.querySelector('.drawer-handle');
+  let dragStart;
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    handle.setPointerCapture(event.pointerId);
+    dragStart = event.clientY;
+  });
+  handle.addEventListener('pointermove', event => {
+    if (dragStart == null || !event.isPrimary || reduceMotion.matches) return;
+    dialog.style.translate = '0 ' + Math.max(0, event.clientY - dragStart) + 'px';
+  });
+  handle.addEventListener('pointerup', event => {
+    if (event.isPrimary && dragStart != null && event.clientY - dragStart > 60) dialog.close();
+  });
+  handle.addEventListener('lostpointercapture', () => {
+    dragStart = null;
+    dialog.style.removeProperty('translate');
   });
   page.classList.toggle('handset', handset);
   page.classList.add('enhanced');
