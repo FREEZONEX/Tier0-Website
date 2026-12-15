@@ -1,5 +1,5 @@
 {
-  "pages": 48,
+  "pages": 49,
   "sitemapPages": 38,
   "missingSitemapPages": [],
   "entries": [
@@ -194,6 +194,10 @@
     {
       "url": "https://t02801.framer.website/partner",
       "file": "subpages/partner.html"
+    },
+    {
+      "url": "https://t02801.framer.website/download/android",
+      "file": "supplemental/subpages/download_android.html"
     }
   ]
 }
