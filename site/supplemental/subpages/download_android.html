@@ -14,12 +14,12 @@
   <link rel="stylesheet" href="/styles/layout-refinements.css?v=42">
   <link rel="stylesheet" href="/styles/navigation-hover.css?v=20261117-1">
   <link rel="stylesheet" href="/styles/site-fonts.css?v=20261117">
-  <link rel="stylesheet" href="/styles/download-android.css?v=20261215-37">
+  <link rel="stylesheet" href="/styles/download-android.css?v=20261215-38">
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261209-wechat2"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
   <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
-  <script type="module" src="/scripts/download-android.js?v=20261215-37"></script>
+  <script type="module" src="/scripts/download-android.js?v=20261215-38"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -77,7 +77,8 @@
               </div>
               <figcaption aria-live="polite" aria-atomic="true">
                 <span class="scan-caption">扫码前往华为应用市场</span>
-                <span class="scan-hint" hidden>扫码后点「前往下载」</span>
+                <span class="store-handoff" hidden><span>未打开？</span><button type="button">复制手机链接</button></span>
+                <input class="handoff-url" aria-label="手机链接，请手动复制" readonly hidden>
                 <a class="store-visit" rel="noopener noreferrer" hidden>
                   前往应用商店<svg aria-hidden="true"><use href="#out"/></svg>
                 </a>

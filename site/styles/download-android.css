@@ -169,7 +169,7 @@ h1 { font-size: clamp(52px, 5vw, 72px); margin: 22px 0 18px; font-weight: 400; l
 .options { position: relative; margin-top: clamp(22px, 4vh, 36px) }
 .download-link { text-align: center }
 figure { margin: 0 }
-/* Keep the QR fixed as the action changes between a store link and phone instructions. */
+/* Keep the QR and primary action still when offering the mobile link. */
 figcaption {
   --action-height: 46px;
   --action-gap: 12px;
@@ -183,8 +183,22 @@ figcaption {
   font-size: 15px;
   white-space: nowrap;
 }
-.scan-hint { font-size: 14px; margin-top: 4px }
-figcaption:has(.scan-hint:not([hidden])) .scan-caption { font-weight: 500; color: var(--ink); font-size: 16px }
+.store-handoff button {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.handoff-url {
+  width: 100%;
+  min-width: 0;
+  height: 1.5em;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+  border-radius: 4px;
+}
 .store-visit {
   display: inline-flex;
   margin-top: var(--action-gap);
@@ -435,8 +449,7 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
   .options { --logo: 28px; --gap: 10px; --pad: 12px; column-gap: 3vw; padding-right: 2vw }
   .options .store-list > * { font-size: 14px; padding: 0 9px }
   .store-visit { font-size: 14px; gap: 5px }
-  figcaption, .scan-hint { font-size: 13px }
-  figcaption { --action-height: 42px }
+  figcaption { font-size: 13px; --action-height: 42px }
 }
 @media (min-width: 701px) and (max-height: 800px) {
   main { padding-block: 24px }
