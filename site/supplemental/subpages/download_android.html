@@ -18,7 +18,8 @@
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261209-wechat2"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
-  <script type="module" src="/scripts/download-android.js?v=20261215-35"></script>
+  <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
+  <script type="module" src="/scripts/download-android.js?v=20261215-36"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -62,21 +63,21 @@
         <div class="options" id="stores">
           <p class="browser-tip" hidden>点击右上角的「···」，选择「在浏览器中打开」。</p>
           <div class="store-list" role="group" aria-label="应用商店">
-            <button data-store="小米应用商店" data-family="xiaomi"><span class="mark mi" aria-hidden="true"></span>小米应用商店</button>
-            <button data-store="vivo 应用商店" data-family="vivo"><span class="mark vivo" aria-hidden="true"></span>vivo 应用商店</button>
-            <button data-store="OPPO 软件商店" data-family="oppo"><span class="mark oppo" aria-hidden="true"></span>OPPO 软件商店</button>
-            <button data-store="荣耀应用市场" data-family="honor"><span class="mark honor" aria-hidden="true"></span>荣耀应用市场</button>
             <button data-store="华为应用市场" data-family="huawei"><span class="mark huawei" aria-hidden="true"></span>华为应用市场</button>
+            <button data-store="小米应用商店" data-family="xiaomi"><span class="mark mi" aria-hidden="true"></span>小米应用商店</button>
+            <button data-store="OPPO 软件商店" data-family="oppo"><span class="mark oppo" aria-hidden="true"></span>OPPO 软件商店</button>
+            <button data-store="vivo 应用商店" data-family="vivo"><span class="mark vivo" aria-hidden="true"></span>vivo 应用商店</button>
+            <button data-store="荣耀应用市场" data-family="honor"><span class="mark honor" aria-hidden="true"></span>荣耀应用市场</button>
           </div>
           <div class="download-link">
             <figure id="store-code">
               <div class="code-frame">
-                <img class="qr" src="/assets/android/qr.svg?v=20261215-2" alt="Tier0 安卓下载二维码" width="220" height="220">
+                <img class="qr" data-qr-family="huawei" src="/assets/android/qr-huawei.png?v=20261215-1" alt="华为应用市场下载二维码" width="220" height="220">
                 <span class="scan-line" aria-hidden="true"></span>
               </div>
               <figcaption aria-live="polite" aria-atomic="true">
-                <span class="scan-caption">手机扫码下载</span>
-                <span class="scan-hint" hidden>或选择左侧应用商店</span>
+                <span class="scan-caption">扫码前往华为应用市场</span>
+                <span class="scan-hint" hidden>扫码后点「前往下载」</span>
                 <a class="store-visit" rel="noopener noreferrer" hidden>
                   前往应用商店<svg aria-hidden="true"><use href="#out"/></svg>
                 </a>
