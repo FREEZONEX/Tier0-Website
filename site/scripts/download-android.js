@@ -27,7 +27,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   const desktopList = page.querySelector('.store-list');
   const list = desktopList.cloneNode(true);
   const storeVisit = page.querySelector('.store-visit');
-  const scanHint = page.querySelector('.scan-hint');
+  const handoff = page.querySelector('.store-handoff');
+  const copyHandoff = handoff.querySelector('button');
+  const handoffUrl = page.querySelector('.handoff-url');
   const android = /\bAndroid\b/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android';
   const embedded = /MicroMessenger|wxwork|DingTalk|Lark|Feishu|\bQQ\//i.test(navigator.userAgent);
 
@@ -65,9 +67,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     const previous = selected;
     selected = row;
     const { family, store } = row.dataset;
-    // A desktop browser cannot launch the OPPO or HONOR Android store.
     const webUrl = storePages[family];
-    const destination = webUrl || (android && !embedded && storeDestinations[family]);
     activeUrl = storeLink(family);
     desktopList.style.setProperty('--selection', choices.indexOf(row));
     desktopList.classList.add('has-selection');
@@ -78,19 +78,15 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
     const qr = codeFor(row);
     if (!frame.contains(qr)) frame.querySelector('.qr').replaceWith(qr);
-    storeVisit.hidden = !destination;
-    scanHint.hidden = !!destination;
-    if (destination) {
-      storeVisit.href = destination;
-      storeVisit.target = webUrl ? '_blank' : '_self';
-      storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
-      caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
-    } else {
-      storeVisit.removeAttribute('href');
-      storeVisit.removeAttribute('aria-label');
-      storeVisit.removeAttribute('target');
-      caption.textContent = '请用手机扫码下载';
-    }
+    // OPPO and HONOR have no public listing. Launch their registered handler
+    // directly from this click. Keep the QR and share URL on HTTPS.
+    storeVisit.href = webUrl || storeDestinations[family];
+    storeVisit.target = webUrl ? '_blank' : '_self';
+    storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
+    storeVisit.hidden = false;
+    handoff.hidden = handoffUrl.hidden = true;
+    caption.hidden = false;
+    caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
 
     if (animate && !reduceMotion.matches && qr.animate) {
       scan.getAnimations().forEach(animation => animation.cancel());
@@ -110,6 +106,33 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       }
     }
   }
+
+  // A browser cannot tell us whether a native store opened. Offer a
+  // non-scanning fallback in place of the caption without another dialog.
+  storeVisit.addEventListener('click', event => {
+    if (storePages[selected.dataset.family]) return;
+    if (appleMobile) event.preventDefault();
+    caption.hidden = handoffUrl.hidden = true;
+    copyHandoff.textContent = '复制手机链接';
+    handoff.firstElementChild.hidden = false;
+    handoff.hidden = false;
+  });
+  copyHandoff.addEventListener('click', async () => {
+    const url = activeUrl;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url !== activeUrl) return;
+      handoff.firstElementChild.hidden = true;
+      copyHandoff.textContent = '手机链接已复制';
+    } catch {
+      if (url !== activeUrl) return;
+      handoff.hidden = true;
+      handoffUrl.value = url;
+      handoffUrl.hidden = false;
+      handoffUrl.focus();
+      handoffUrl.select();
+    }
+  });
 
   for (const choice of choices) {
     choice.setAttribute('aria-controls', 'store-code');
