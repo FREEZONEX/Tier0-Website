@@ -14,11 +14,12 @@
   <link rel="stylesheet" href="/styles/layout-refinements.css?v=42">
   <link rel="stylesheet" href="/styles/navigation-hover.css?v=20261117-1">
   <link rel="stylesheet" href="/styles/site-fonts.css?v=20261117">
-  <link rel="stylesheet" href="/styles/download-android.css?v=20261215-35">
+  <link rel="stylesheet" href="/styles/download-android.css?v=20261215-37">
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261209-wechat2"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
-  <script type="module" src="/scripts/download-android.js?v=20261215-35"></script>
+  <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
+  <script type="module" src="/scripts/download-android.js?v=20261215-37"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -62,21 +63,21 @@
         <div class="options" id="stores">
           <p class="browser-tip" hidden>点击右上角的「···」，选择「在浏览器中打开」。</p>
           <div class="store-list" role="group" aria-label="应用商店">
-            <button data-store="小米应用商店" data-family="xiaomi"><span class="mark mi" aria-hidden="true"></span>小米应用商店</button>
-            <button data-store="vivo 应用商店" data-family="vivo"><span class="mark vivo" aria-hidden="true"></span>vivo 应用商店</button>
-            <button data-store="OPPO 软件商店" data-family="oppo"><span class="mark oppo" aria-hidden="true"></span>OPPO 软件商店</button>
-            <button data-store="荣耀应用市场" data-family="honor"><span class="mark honor" aria-hidden="true"></span>荣耀应用市场</button>
             <button data-store="华为应用市场" data-family="huawei"><span class="mark huawei" aria-hidden="true"></span>华为应用市场</button>
+            <button data-store="小米应用商店" data-family="xiaomi"><span class="mark mi" aria-hidden="true"></span>小米应用商店</button>
+            <button data-store="OPPO 软件商店" data-family="oppo"><span class="mark oppo" aria-hidden="true"></span>OPPO 软件商店</button>
+            <button data-store="vivo 应用商店" data-family="vivo"><span class="mark vivo" aria-hidden="true"></span>vivo 应用商店</button>
+            <button data-store="荣耀应用市场" data-family="honor"><span class="mark honor" aria-hidden="true"></span>荣耀应用市场</button>
           </div>
           <div class="download-link">
             <figure id="store-code">
               <div class="code-frame">
-                <img class="qr" src="/assets/android/qr.svg?v=20261215-2" alt="Tier0 安卓下载二维码" width="220" height="220">
+                <img class="qr" data-qr-family="huawei" src="/assets/android/qr-huawei.png?v=20261215-1" alt="华为应用市场下载二维码" width="220" height="220">
                 <span class="scan-line" aria-hidden="true"></span>
               </div>
               <figcaption aria-live="polite" aria-atomic="true">
-                <span class="scan-caption">手机扫码下载</span>
-                <span class="scan-hint" hidden>或选择左侧应用商店</span>
+                <span class="scan-caption">扫码前往华为应用市场</span>
+                <span class="scan-hint" hidden>扫码后点「前往下载」</span>
                 <a class="store-visit" rel="noopener noreferrer" hidden>
                   前往应用商店<svg aria-hidden="true"><use href="#out"/></svg>
                 </a>
@@ -159,6 +160,7 @@
 
   <dialog aria-labelledby="dialog-title">
     <div class="modal-content">
+      <div class="drawer-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <button class="back" data-open="picker" aria-label="返回应用商店列表" hidden><svg aria-hidden="true"><use href="#right"/></svg></button>
         <h2 id="dialog-title" tabindex="-1"></h2>
@@ -166,7 +168,6 @@
       </div>
       <section id="recommendation" hidden>
         <p id="store-description">将打开<strong>Tier0</strong>详情页，请按提示安装。</p>
-        <p id="embedded-description" hidden>点击右上角的「···」，选择「在浏览器中打开」，或复制链接到手机浏览器。</p>
         <div class="store-link">
           <input type="url" readonly aria-label="下载链接" dir="ltr">
           <button class="text-action" data-copy="url"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制链接</span></button>
@@ -174,9 +175,10 @@
         <div class="store-actions">
           <button class="cancel">取消</button>
           <a id="visit-store" class="store-action">前往下载</a>
-          <button id="copy-browser-link" class="store-action" data-copy="url" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制下载链接</span></button>
         </div>
+        <p id="device-help" role="status" hidden></p>
         <div id="visit-help" hidden>
+          <p id="embedded-description" hidden>若未跳转，请点右上角的「···」，选择「在浏览器中打开」，再点「前往下载」。</p>
           <a class="text-action web-fallback" target="_blank" rel="noopener" hidden>在网页中查看<svg aria-hidden="true"><use href="#out"/></svg></a>
           <p>若商店未打开，请在商店中搜索</p>
           <div class="search-term">Tier0<button class="text-action" data-copy="name"><svg aria-hidden="true"><use href="#copy"/></svg>复制名称</button></div>

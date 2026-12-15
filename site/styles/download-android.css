@@ -389,6 +389,33 @@ dialog {
 }
 dialog::backdrop { background: rgb(5 11 20 / 38%); backdrop-filter: blur(3px) }
 .modal-content { padding: 20px 24px }
+.drawer-handle { display: none }
+dialog.store-drawer {
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 640px);
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top));
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 48px rgb(5 11 20 / 12%);
+}
+.store-drawer .modal-content {
+  padding: 0 clamp(18px, 5.6vw, 28px) calc(22px + env(safe-area-inset-bottom));
+}
+.store-drawer .drawer-handle {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  touch-action: none;
+  cursor: grab;
+}
+.drawer-handle::after {
+  content: "";
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: #e1e4e5;
+}
 .modal-head { display: flex; align-items: center; gap: 4px; margin: 0 -12px 8px 0 }
 .modal-head button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px }
 .close { margin-left: auto }
@@ -487,7 +514,8 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
 .store-action svg { width: 18px; height: 18px }
 .store-action:hover { background: #c5f44e }
 .store-action:active { background: #9bda11 }
-#visit-help { margin-top: 14px }
+#visit-help, #device-help { margin-top: 14px }
+#embedded-description:not([hidden]) ~ p { display: none }
 .web-fallback { margin: -8px 0 4px }
 #visit-help .search-term { margin: 6px 0 }
 @media (max-width: 360px) {
@@ -618,6 +646,8 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: open-dialog .2s cubic-bezier(.2,.8,.25,1) }
+  dialog.store-drawer[open] { animation: open-drawer .28s cubic-bezier(.22,.8,.22,1) }
+  @keyframes open-drawer { from { transform: translateY(100%) } }
   dialog[open]::backdrop { animation: dim .22s ease-out }
   #picker .store-list button, .store-actions > * { transition: background-color .15s }
   .modal-content section:not([hidden]) { animation: dim .16s ease-out }
