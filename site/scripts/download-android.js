@@ -78,15 +78,22 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
     const qr = codeFor(row);
     if (!frame.contains(qr)) frame.querySelector('.qr').replaceWith(qr);
-    // OPPO and HONOR have no public listing. Launch their registered handler
-    // directly from this click. Keep the QR and share URL on HTTPS.
-    storeVisit.href = webUrl || storeDestinations[family];
-    storeVisit.target = webUrl ? '_blank' : '_self';
-    storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
-    storeVisit.hidden = false;
+    // Native-only stores can also open on Android tablets using this layout.
+    const destination = webUrl || (android && storeDestinations[family]);
+    storeVisit.hidden = !destination;
     handoff.hidden = handoffUrl.hidden = true;
     caption.hidden = false;
-    caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
+    if (destination) {
+      storeVisit.href = destination;
+      storeVisit.target = webUrl ? '_blank' : '_self';
+      storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
+      caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
+    } else {
+      storeVisit.removeAttribute('href');
+      storeVisit.removeAttribute('target');
+      storeVisit.removeAttribute('aria-label');
+      caption.textContent = row.dataset.scanLabel || '请用手机扫码下载';
+    }
 
     if (animate && !reduceMotion.matches && qr.animate) {
       scan.getAnimations().forEach(animation => animation.cancel());
@@ -109,9 +116,8 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
   // A browser cannot tell us whether a native store opened. Offer a
   // non-scanning fallback in place of the caption without another dialog.
-  storeVisit.addEventListener('click', event => {
-    if (storePages[selected.dataset.family]) return;
-    if (appleMobile) event.preventDefault();
+  storeVisit.addEventListener('click', () => {
+    if (storeVisit.hidden || storePages[selected.dataset.family]) return;
     caption.hidden = handoffUrl.hidden = true;
     copyHandoff.textContent = '复制手机链接';
     handoff.firstElementChild.hidden = false;
