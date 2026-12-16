@@ -69,7 +69,7 @@ function Ce(e) {
 var I;
 function L() {
   return (L = e(() => {
-    (_(), (I = { AYmst8Nt3: new w(() => import("./QF1mELLnB-0.B3hA018W.mjs?v=20261207-terms-contact-label")) }));
+    (_(), (I = { AYmst8Nt3: new w(() => import("./QF1mELLnB-0.B3hA018W.mjs?v=20261215-policy-email-links")) }));
   }))();
 }
 var R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $;
@@ -836,7 +836,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
+                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), `。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                             }),
                                           ],
                                         }),
@@ -1401,7 +1401,7 @@ function we() {
                                               className: `framer-styles-preset-81u0hx`,
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
-                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
+                                              children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), `。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                             }),
                                           ],
                                         }),
@@ -1968,7 +1968,7 @@ function we() {
                                             className: `framer-styles-preset-81u0hx`,
                                             "data-styles-preset": `IIMP8Vr9g`,
                                             dir: `auto`,
-                                            children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
+                                            children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, c(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), `。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                                           }),
                                         ],
                                       }),

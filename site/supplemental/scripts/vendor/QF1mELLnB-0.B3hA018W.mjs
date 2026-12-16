@@ -458,7 +458,7 @@ function d() {
                 /*#__PURE__*/ i(`p`, {
                   className: `framer-styles-preset-81u0hx`,
                   "data-styles-preset": `IIMP8Vr9g`,
-                  children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, i(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
+                  children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, i(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 `, i(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), `。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                 }),
               ],
             }),
@@ -903,7 +903,7 @@ function d() {
                 /*#__PURE__*/ i(`p`, {
                   className: `framer-styles-preset-81u0hx`,
                   "data-styles-preset": `IIMP8Vr9g`,
-                  children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, i(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 info@freezonex.io。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
+                  children: [`如对本条款、订阅政策、数据导出或系统安全有任何疑问，请`, i(`a`, { className: `cn-terms-contact`, href: `https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf`, target: `_blank`, rel: `noopener noreferrer`, children: `联系 Tier0 团队` }), `，或发送邮件至 `, i(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), `。发送法定书面通知时，请采用订单载明的送达方式或发送至上述电子邮箱，并务必注明关联账户、组织名称及处理事项。`],
                 }),
               ],
             }),

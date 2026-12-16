@@ -86,14 +86,14 @@
   }
 }
 
-/* The SDK entries sit inside a numbered heading preset. Restore body typography. */
-.framer-sycefa > ol > li:has(> .cn-sdk-list) {
+/* Android disclosure sections share the policy body typography. */
+.framer-sycefa > ol > li:has(> :is(.cn-sdk-list, .cn-permissions-list)) {
   --sdk-body-size: 18px;
   --sdk-body-leading: 1.7;
 }
 
-.framer-sycefa > ol > li:has(> .cn-sdk-list) > p:not(:first-child),
-.framer-sycefa .cn-sdk-list > li > p {
+.framer-sycefa > ol > li:has(> :is(.cn-sdk-list, .cn-permissions-list)) > p:not(:first-child),
+.framer-sycefa :is(.cn-sdk-list, .cn-permissions-list) > li > p {
   --framer-text-color: #333;
   --framer-font-size: var(--sdk-body-size);
   --framer-font-weight: 400;
@@ -103,6 +103,10 @@
   font-weight: 400;
   line-height: var(--sdk-body-leading);
   margin-block: 0;
+}
+
+.framer-sycefa > ol > li > ul.cn-permissions-list {
+  margin-block: 12px 0;
 }
 
 .framer-sycefa .cn-sdk-list > li > p > strong {
@@ -117,14 +121,14 @@
 }
 
 @media (max-width: 1439px) {
-  .framer-sycefa > ol > li:has(> .cn-sdk-list) {
+  .framer-sycefa > ol > li:has(> :is(.cn-sdk-list, .cn-permissions-list)) {
     --sdk-body-size: 16px;
     --sdk-body-leading: 1.6;
   }
 }
 
 @media (max-width: 809px) {
-  .framer-sycefa > ol > li:has(> .cn-sdk-list) {
+  .framer-sycefa > ol > li:has(> :is(.cn-sdk-list, .cn-permissions-list)) {
     --sdk-body-size: 12px;
     --sdk-body-leading: 1.7;
   }
@@ -133,4 +137,16 @@
 .framer-167wply a.cn-terms-contact {
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) a[href^="mailto:"] {
+  color: #4b5563;
+  text-decoration-line: underline !important;
+  text-underline-offset: 0.18em;
+}
+
+:is(.framer-sycefa, .framer-1vp579e, .framer-167wply) a[href^="mailto:"]:is(:hover, :focus-visible),
+.framer-sycefa .cn-sdk-list > li > p > a:is(:hover, :focus-visible),
+.framer-167wply a.cn-terms-contact:is(:hover, :focus-visible) {
+  color: #365600;
 }

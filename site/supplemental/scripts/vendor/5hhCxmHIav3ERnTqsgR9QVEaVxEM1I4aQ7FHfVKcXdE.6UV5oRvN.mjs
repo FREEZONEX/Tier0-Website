@@ -69,7 +69,7 @@ function Ce(e) {
 var I;
 function L() {
   return (L = e(() => {
-    (_(), (I = { AYmst8Nt3: new w(() => import("./fHDmqdJOv-0.DJSiQJ2x.mjs?v=20261207-cn-website-policy")) }));
+    (_(), (I = { AYmst8Nt3: new w(() => import("./fHDmqdJOv-0.DJSiQJ2x.mjs?v=20261215-policy-email-links")) }));
   }))();
 }
 var R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $;
@@ -681,7 +681,7 @@ function we() {
                                                 "data-styles-preset": `IIMP8Vr9g`,
                                                 dir: `auto`,
                                                 style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                                children: `要行使以上列出的任何权利，请通过 info@freezonex.io 联系我们。`,
+                                                children: [`要行使以上列出的任何权利，请通过 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), ` 联系我们。`],
                                               }),
                                               /*#__PURE__*/ c(`p`, {
                                                 className: `framer-styles-preset-81u0hx`,
@@ -816,7 +816,7 @@ function we() {
                                                 "data-styles-preset": `IIMP8Vr9g`,
                                                 dir: `auto`,
                                                 style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                                children: `如果您对本隐私政策或我们的数据做法有任何疑问或担忧，请通过 info@freezonex.io 联系我们。`,
+                                                children: [`如果您对本隐私政策或我们的数据做法有任何疑问或担忧，请通过 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), ` 联系我们。`],
                                               }),
                                             ],
                                           }),
@@ -1236,7 +1236,7 @@ function we() {
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
                                               style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                              children: `要行使以上列出的任何权利，请通过 info@freezonex.io 联系我们。`,
+                                              children: [`要行使以上列出的任何权利，请通过 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), ` 联系我们。`],
                                             }),
                                             /*#__PURE__*/ c(`p`, {
                                               className: `framer-styles-preset-81u0hx`,
@@ -1371,7 +1371,7 @@ function we() {
                                               "data-styles-preset": `IIMP8Vr9g`,
                                               dir: `auto`,
                                               style: { "--framer-text-color": `rgb(51, 51, 51)` },
-                                              children: `如果您对本隐私政策或我们的数据做法有任何疑问或担忧，请通过 info@freezonex.io 联系我们。`,
+                                              children: [`如果您对本隐私政策或我们的数据做法有任何疑问或担忧，请通过 `, c(`a`, { href: `mailto:info@freezonex.io`, children: `info@freezonex.io` }), ` 联系我们。`],
                                             }),
                                           ],
                                         }),
