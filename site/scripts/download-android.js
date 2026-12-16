@@ -34,7 +34,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   const requested = params.get('store');
   // QR links may specify a known store, never an arbitrary redirect URL.
   const preset = choices.find(row => row.dataset.family === requested);
-  let guideFamily = preset?.dataset.family;
+  const openBrowser = document.getElementById('open-browser');
+  const guideText = document.getElementById('guide-text');
+  const defaultGuide = guideText.textContent;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let selected;
   const storeLink = family => storePages[family] || downloadUrl + '?store=' + family;
@@ -132,9 +134,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       const copyStore = !copyName && recommendation.contains(button);
       const copyValue = () => {
         if (copyName) return 'Tier0';
-        if (button.closest('#browser-guide')) {
-          return guideFamily ? downloadUrl + '?store=' + guideFamily : downloadUrl;
-        }
         if (copyStore && lastStore) {
           const family = lastStore.dataset.family;
           return android ? downloadUrl + '?store=' + family : storeLink(family);
@@ -182,12 +181,27 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   }
 
   function feishuGuide(destination, family) {
-    guideFamily = family;
     const name = /^[a-z]/i.test(destination) ? ' ' + destination : destination;
-    document.getElementById('guide-text').textContent =
-      '如果没有打开' + name + '，请点右上角的「···」，选择「在浏览器中打开」。也可以复制链接，再粘贴到手机浏览器的地址栏打开。';
+    browserPrompt(family, '如果没有打开' + name + '，请点「在浏览器中打开」继续。');
+  }
+
+  function browserPrompt(family, text = defaultGuide) {
+    const url = new URL(downloadUrl);
+    if (family) url.searchParams.set('store', family);
+    openBrowser.href = 'intent://' + url.host + url.pathname + url.search +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    guideText.textContent = text;
     show('browser-guide');
   }
+
+  openBrowser.addEventListener('click', () => {
+    stopWaiting();
+    launchTimer = setTimeout(() => {
+      launchTimer = undefined;
+      if (document.hidden || !dialog.open) return;
+      guideText.textContent = '如果没有跳转，请点右上角的「···」，选择「在浏览器中打开」。';
+    }, 2200);
+  });
 
   function watchLaunch(event) {
     stopWaiting();
@@ -383,10 +397,15 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     firstVisit = false;
     if (!canLaunch) {
       if (!entry || !isPhone() || appleMobile) return;
-      if (android && embedded) show('browser-guide');
+      if (android && embedded) browserPrompt(preset?.dataset.family);
       return;
     }
 
+    // A previous positive result may be stale after leaving to uninstall.
+    if (!entry) {
+      openApp.hidden = true;
+      if (dialog.open && !document.getElementById('installed').hidden) dialog.close();
+    }
     const launchFailed = entry && params.get('download') === '1';
     if (feishu && launchFailed) return feishuGuide('Tier0', preset?.dataset.family);
     const model = entry ? detectAndroidStore(navigator).catch(() => null) : null;

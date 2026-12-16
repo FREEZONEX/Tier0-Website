@@ -246,6 +246,12 @@ async function interactive(b) {
   assert(!await l('dialog').isVisible());
   assert.equal(await p.innerText('code'), '');
   pass('unknown model, installed, close');
+  await setup('23127PN0CC', 'uninstalled', '', 'honor');
+  await confirm('xiaomi');
+  await click('#recommendation .cancel');
+  await actions(false);
+  await shot(p, 'xiaomi-uninstalled');
+  pass('Xiaomi', 'after uninstall shows only store action');
   await setup('SM-S9280', 'installed');
   await wait('#installed');
   await click('dialog .close');
@@ -254,7 +260,7 @@ async function interactive(b) {
   await result('已打开 Tier0');
   await p.click('section button');
   pass('Samsung', 'verified page launch');
-  for (const state of ['unlinked', 'missing', 'unsupported']) {
+  for (const state of ['unlinked', 'missing', 'uninstalled', 'unsupported']) {
     await setup('SM-S9280', state);
     await wait('#download-tier0');
     await actions(false);
@@ -400,6 +406,17 @@ async function devices(b) {
     await fit(p);
     pass(f, 'touch targets and clipboard');
   }
+  await go('model=23127PN0CC&installed');
+  await p.waitForSelector('#installed');
+  await p.evaluate(() => {
+    navigator.getInstalledRelatedApps = async () => [];
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await p.waitForSelector('dialog', {state:'hidden'});
+  assert(!await p.isVisible('#open-tier0'));
+  await p.tap('#download-tier0');
+  await p.waitForSelector('#picker');
+  pass('uninstall while open clears stale confirmation');
   await go('model=SM-S9280&pending');
   await p.waitForFunction(() => typeof window.done === 'function');
   await p.evaluate(() => done());
@@ -502,39 +519,30 @@ async function devices(b) {
   }
   await p.close();
 }
-async function copyGuide(b) {
+async function externalBrowser(b) {
   const p = await page(b, {
     isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (Linux; Android 14; K) Mobile MicroMessenger/8.0'
   });
-  await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
-    value: { async writeText(text) {
-      if (window.deny) throw Error('blocked');
-      window.copied = text;
-    } },
+  await p.addInitScript(() => document.addEventListener('click', e => {
+    if (!e.target.closest('#open-browser')) return;
+    e.preventDefault();
+    window.opened = e.target.closest('a').href;
   }));
   for (const width of [320, 390]) {
     await p.setViewportSize({width, height: 760});
-    await p.goto(site + '?store=oppo');
-    const button = p.locator('#browser-guide [data-copy]');
+    await p.goto(site + '?store=oppo&next=https://example.org');
+    const button = p.locator('#open-browser');
     await button.waitFor();
-    await p.evaluate(() => document.fonts.ready);
-    assert.equal(await button.innerText(), '复制链接');
-    assert(await button.locator('svg').isVisible());
-    assert.equal(await button.locator('use').getAttribute('href'), '#copy');
-    const before = await p.locator('dialog').boundingBox();
+    assert.equal(await button.innerText(), '在浏览器中打开');
+    assert.equal(await p.locator('#browser-guide [data-copy]').count(), 0);
+    await shot(p, 'browser-' + width);
     await button.tap();
-    assert.equal(await p.evaluate(() => window.copied), 'https://tier0.cn/download/android/?store=oppo');
-    assert.equal(await button.innerText(), '复制链接');
-    assert.doesNotMatch(await p.innerText('dialog'), /已复制/);
-    assert.deepEqual(await p.locator('dialog').boundingBox(), before);
-    assert(await button.evaluate(el => el.scrollWidth <= el.clientWidth));
-    await shot(p, 'copy-guide-' + width);
-    await p.evaluate(() => window.deny = true);
-    await button.tap();
-    await p.waitForSelector('.fallback input');
-    assert.equal(await p.inputValue('.fallback input'), 'https://tier0.cn/download/android/?store=oppo');
-    pass(width, 'copy guide icon, unchanged dialog and manual fallback');
+    assert.equal(await p.evaluate(() => window.opened),
+      'intent://tier0.cn/download/android/?store=oppo#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end');
+    await p.getByText(/如果没有跳转，请点右上角/).waitFor();
+    await shot(p, 'browser-help-' + width);
+    pass(width, 'browser intent and menu fallback');
   }
   await p.close();
 }
@@ -564,8 +572,8 @@ async function feishuWebview(b) {
   assert(!await p.isVisible('#browser-guide'));
   await p.waitForSelector('#browser-guide');
   assert.match(await p.innerText('#guide-text'), /OPPO 软件商店.*在浏览器中打开/);
-  await p.tap('#browser-guide [data-copy]');
-  assert.equal(await p.evaluate(() => copied), 'https://tier0.cn/download/android/?store=oppo');
+  await p.tap('#open-browser');
+  assert.match(await p.evaluate(() => clicked), /^intent:\/\/tier0\.cn\/download\/android\/\?store=oppo#Intent;/);
   await shot(p, 'feishu-store-guide');
   pass('Feishu with wv', 'blocked store retains manual choice');
   await p.goto(site + '?store=honor');
@@ -659,7 +667,7 @@ async function desktop(b) {
 (async () => {
   const b = await chromium.launch({ channel: 'chrome', headless: true });
   try {
-    const results = await Promise.allSettled([interactive(b), devices(b), desktop(b), firstPaint(b), copyGuide(b), feishuWebview(b)]);
+    const results = await Promise.allSettled([interactive(b), devices(b), desktop(b), firstPaint(b), externalBrowser(b), feishuWebview(b)]);
     for (const r of results) if (r.status === 'rejected') errors.push(String(r.reason.stack));
     console.log('PASSED', checks.length, 'ERRORS', errors.length);
     if (out) fs.writeFileSync(out + '/results.json', JSON.stringify({ checks, errors }, null, 2));
