@@ -150,6 +150,15 @@ async function interactive(b) {
     assert.equal(await l('#open-tip').count(), 0);
     assert(!(await l('dialog').isVisible()));
     await actions(true);
+    if (f === 'xiaomi') {
+      const before = await l('#download-tier0').boundingBox();
+      await l('#launch-toast').filter({hasText: '未打开'}).waitFor();
+      assert.equal(await l('#launch-toast').evaluate(el => getComputedStyle(el).position), 'fixed');
+      assert.deepEqual(await l('#download-tier0').boundingBox(), before);
+      await shot(p, 'toast');
+      await l('#launch-toast').filter({hasText: '未打开'}).waitFor({state: 'detached'});
+      await click('#open-tier0');
+    }
     await click('#download-tier0');
     await wait('#picker');
     await click('#picker [data-family=' + f + ']');

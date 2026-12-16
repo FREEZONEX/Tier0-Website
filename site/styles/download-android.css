@@ -382,6 +382,29 @@ figcaption:has(.store-visit[hidden]) .scan-caption {
   }
 }
 
+#launch-toast {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(32px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #151a22;
+  color: #fff;
+  box-shadow: 0 4px 18px #050b1426;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+#launch-toast:not(:empty) { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  #launch-toast { transition: opacity .16s ease }
+}
 html:has(dialog[open]) { overflow: hidden }
 dialog {
   position: fixed;

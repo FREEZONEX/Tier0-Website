@@ -215,7 +215,25 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     }, link.protocol === 'https:' ? 4500 : 2200);
   }
 
+  const toast = document.getElementById('launch-toast');
+  let toastTimer;
+  function clearToast() {
+    clearTimeout(toastTimer);
+    toast.textContent = '';
+  }
+
+  function onOpenApp() {
+    if (dialog.open) dialog.close();
+    clearToast();
+    toastTimer = setTimeout(() => {
+      if (document.hidden || dialog.open) return;
+      toast.textContent = '未打开？请重试或选择应用商店。';
+      toastTimer = setTimeout(clearToast, 3200);
+    }, 2200);
+  }
+
   function show(view) {
+    clearToast();
     stopWaiting();
     canPrompt = false;
     if (view === 'picker' && !isPhone()) {
@@ -293,6 +311,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
   window.addEventListener('pagehide', () => {
     canPrompt = false;
+    clearToast();
     if (dialog.open && (launchTimer || !recommendation.hidden)) dialog.close();
     stopWaiting();
   });
@@ -368,7 +387,8 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
         link.addEventListener('click', watchLaunch);
       }
     } else {
-      confirmOpen.addEventListener('click', () => dialog.close());
+      confirmOpen.addEventListener('click', onOpenApp);
+      openApp.addEventListener('click', onOpenApp);
     }
   }
 
@@ -388,6 +408,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   let firstVisit = true;
   async function refreshActions() {
     if (document.hidden) {
+      clearToast();
       if (dialog.open && (launchTimer || (!recommendation.hidden && !visitHelp.hidden))) dialog.close();
       stopWaiting();
       return;
