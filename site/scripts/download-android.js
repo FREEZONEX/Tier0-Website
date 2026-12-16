@@ -20,7 +20,10 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   }
 
   const appleMobile = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const android = !appleMobile && (/\bAndroid\b/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android');
+  // Samsung Internet may omit the Android token when it requests a desktop page.
+  const android = !appleMobile && (/\bAndroid\b/i.test(navigator.userAgent) ||
+    navigator.userAgentData?.platform === 'Android' ||
+    (/\bSamsungBrowser\//i.test(navigator.userAgent) && /\bLinux\b/i.test(navigator.userAgent)));
   const mobile = matchMedia('(max-width: 700px)');
   const handset = android || appleMobile || !!navigator.userAgentData?.mobile;
   const isPhone = () => mobile.matches || handset;
@@ -147,13 +150,14 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       clearTimeout(feedbackTimer);
       try {
         await navigator.clipboard.writeText(text);
+        if (copyName) return;
         if (text !== copyValue() || !button.getClientRects().length) return;
         if (copyStore) {
           const label = button.querySelector('span');
           label.dataset.originalLabel ??= label.textContent;
           label.textContent = '已复制';
         } else {
-          modalContent.querySelector('.feedback').textContent = copyName ? '已复制应用名称' : '已复制下载链接';
+          modalContent.querySelector('.feedback').textContent = '已复制下载链接';
         }
         feedbackTimer = setTimeout(clearFeedback, 1800);
       } catch {
@@ -233,10 +237,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       if (shareOnly) visit.removeAttribute('href');
       else visit.href = !android && webUrl ? webUrl : destination;
       visit.setAttribute('aria-label', appleMobile ? '查看' + store.dataset.store + '网页' : '前往' + store.dataset.store + '下载 Tier0');
-      const fallback = recommendation.querySelector('.web-fallback');
-      fallback.hidden = !webUrl || webUrl === visit.href;
-      if (fallback.hidden) fallback.removeAttribute('href');
-      else fallback.href = webUrl;
     } else {
       title.textContent = titles[view];
     }
@@ -393,6 +393,10 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       window.addEventListener('pagehide', clearReminder);
       download.addEventListener('click', clearReminder);
       download.addEventListener('click', () => offerDownload(false));
+      document.getElementById('choose-download').addEventListener('click', () => {
+        dialog.close();
+        offerDownload(false);
+      });
     }
     download.hidden = false;
   }
@@ -402,10 +406,27 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     if (android && embedded) return show('browser-guide');
     if (!android) return recommend(preset?.dataset.family);
     // A failed intent comes back here with download=1. Do not reopen the same prompt.
-    const installed = params.get('download') !== '1' && await within(hasTier0(navigator), 800, false);
+    if (params.get('download') === '1') return offerDownload(true);
+
+    // An empty result, blocked API or slow response cannot prove absence.
+    // Keep the user-initiated Android intent available regardless of phone brand.
+    const detection = hasTier0(navigator);
+    const verified = await within(detection, 350, false);
     if (!canPrompt || dialog.open || document.hidden) return;
-    if (installed) show('installed');
-    else offerDownload(true);
+    if (!verified) {
+      const description = document.getElementById('installed-description');
+      const confirmedText = description.textContent;
+      description.textContent = '已安装 Tier0？点击「打开」进入应用。未安装可选择「下载」。';
+      document.querySelector('#installed .cancel').hidden = true;
+      document.getElementById('choose-download').hidden = false;
+      // A late match may refine the message, never change a button under a finger.
+      detection.then(found => {
+        if (found && dialog.open && !description.closest('section').hidden) {
+          description.textContent = confirmedText;
+        }
+      });
+    }
+    show('installed');
   }
   if (document.hidden) document.addEventListener('visibilitychange', promptOnEntry, { once: true });
   else promptOnEntry();

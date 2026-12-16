@@ -77,6 +77,13 @@ async function interactive(b) {
   const click = async (s) => l(s).click(),
     wait = async (s) => l(s).waitFor({ state: 'visible' });
   const result = async (s) => p.getByText(s, { exact: true }).first().waitFor();
+  async function chooseDownload() {
+    await wait('#choose-download');
+    assert.equal(await l('#dialog-title').innerText(), '打开 Tier0');
+    assert(!await l('#picker').isVisible());
+    assert.doesNotMatch(await l('#installed-description').innerText(), /检测到/);
+    await click('#choose-download');
+  }
   async function confirm(f) {
     await wait('#recommendation');
     assert.equal(await l('h2#dialog-title').innerText(), stores[f][1]);
@@ -105,6 +112,7 @@ async function interactive(b) {
     assert(!(await l('dialog').isVisible()));
     pass(f, 'installed');
     await setup(model, 'missing');
+    await chooseDownload();
     assert.equal(await p.innerText('code'), '');
     await confirm(f);
     await shot(p, 'confirm-' + f);
@@ -113,6 +121,7 @@ async function interactive(b) {
     assert.equal(await p.innerText('code'), target);
     pass(f, 'not installed', target);
     await setup(model, 'marketBlocked', '', 'honor');
+    await chooseDownload();
     assert.equal(await p.innerText('code'), '');
     await confirm(f);
     await click('#visit-store');
@@ -126,6 +135,7 @@ async function interactive(b) {
     assert(!(await l('dialog').isVisible()));
     pass(f, 'market blocked, switch and cancel');
     await setup('K', 'missing', '', f);
+    await chooseDownload();
     assert.equal(await p.innerText('code'), '');
     await confirm(f);
     pass(f, 'unknown model, scanned QR');
@@ -139,6 +149,7 @@ async function interactive(b) {
     pass(f, 'blocked, manual download');
   }
   await setup('K', 'missing');
+  await chooseDownload();
   await wait('#picker');
   assert.equal(await l('#default-market').getAttribute('href'), 'market://details?id=' + pkg);
   assert.equal(await l('#picker [data-family]').count(), 5);
@@ -177,7 +188,29 @@ async function interactive(b) {
   assert(!await l('dialog').isVisible());
   assert.equal(await p.innerText('code'), '');
   pass('unknown model, installed, close');
+  for (const state of ['installed', 'unlinked']) {
+    await setup('SM-S9280', state);
+    await wait('#confirm-open');
+    assert.equal(await l('#dialog-title').innerText(), '打开 Tier0');
+    assert.equal((await l('#installed-description').innerText()).includes('检测到'), state === 'installed');
+    assert(!await l('#picker').isVisible());
+    await shot(p, 'samsung-' + state);
+    await click('#confirm-open');
+    await result('已打开 Tier0');
+    await p.click('section button');
+    pass('Samsung', state, 'app opens on first confirmation');
+  }
+  await setup('SM-S9280', 'missing');
+  await click('#confirm-open');
+  await wait('#picker');
+  assert(!await l('#installed').isVisible());
+  pass('Samsung', 'missing falls back once');
+  await setup('SM-S9280', 'unsupported');
+  await chooseDownload();
+  await wait('#picker');
+  pass('Samsung', 'no API, manual download');
   await setup('PHY110', 'unsupported');
+  await chooseDownload();
   await confirm('oppo');
   assert(!await l('#installed').isVisible());
   pass('unsupported detection, no false claim');
@@ -300,17 +333,27 @@ async function devices(b) {
     );
     await p.tap('#visit-store');
     assert.deepEqual(await p.evaluate(() => lastLink), [target, true, true]);
+    assert.equal(await p.getByText('在网页中查看').count(), 0);
+    await p.tap('#visit-help [data-copy=name]');
+    assert.equal(await p.evaluate(() => copied), 'Tier0');
+    assert.equal(await p.textContent('.feedback'), '');
     await fit(p);
     pass(f, 'touch targets and clipboard');
   }
+  await go('model=SM-S9280&pending');
+  await p.waitForSelector('#choose-download');
+  await p.evaluate(() => done());
+  await p.getByText(/检测到你已安装/).waitFor();
+  assert(await p.isVisible('#confirm-open'));
+  pass('Samsung', 'late verified result updates copy');
   await go('model=PHY110&pending');
-  await p.waitForSelector('#recommendation');
-  await p.tap('#recommendation .cancel');
+  await p.waitForSelector('#choose-download');
+  await p.tap('dialog .close');
   await p.evaluate(() => done());
   await p.waitForTimeout(80);
   assert(!await p.isVisible('dialog'));
   pass('late installation response cannot reopen');
-  await go('model=PHY110&late');
+  await go('model=PHY110&late&download=1');
   await p.tap('#download-tier0');
   await p.tap('#open-tier0');
   await p.evaluate(() => finish());
@@ -318,6 +361,7 @@ async function devices(b) {
   assert(!(await p.isVisible('dialog')));
   pass('launch cancels pending store choice');
   await go('deny&store=constructor');
+  await p.tap('#choose-download');
   await p.waitForSelector('#picker');
   pass('denied model, invalid QR');
   await go('download=1&late');
@@ -341,8 +385,13 @@ async function devices(b) {
     assert(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     await p.tap('#installed .cancel');
     await go('model=PHY110&nocopy');
+    await p.tap('#choose-download');
     await p.tap('.store-link button');
     await p.waitForSelector('.feedback:not(:empty)');
+    await p.tap('#visit-store');
+    await p.tap('#visit-help [data-copy=name]');
+    await p.waitForSelector('.fallback input');
+    assert.equal(await p.inputValue('.fallback input'), 'Tier0');
     await fit(p);
     assert(await p.locator('dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
     pass(width, 'layout and copy denied');

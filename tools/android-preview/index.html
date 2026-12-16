@@ -178,6 +178,7 @@
             <option value="EVR-AN00">华为 · EVR-AN00</option>
             <option value="23127PN0CC">小米 · 23127PN0CC</option>
             <option value="V2307A">vivo · V2307A</option>
+            <option value="SM-S9280">三星 · SM-S9280</option>
             <option value="K">未知安卓机型</option>
             <option>iPhone</option>
           </select></label
@@ -186,6 +187,7 @@
           >模拟条件<select id="state">
             <option value="missing">未安装 Tier0</option>
             <option value="installed">已安装 Tier0</option>
+            <option value="unlinked">已安装，检测返回空</option>
             <option value="blocked">浏览器拦截唤起</option>
             <option value="stale">打开失败，返回下载</option>
             <option value="unsupported">无法检测安装状态</option>
@@ -243,10 +245,11 @@
       frame.src = entry.href;
       const states = {
         installed: '已安装，等待确认打开',
-        missing: '未安装，显示下载选项',
+        missing: '未安装，点「下载」或尝试打开后返回下载选项',
+        unlinked: '已安装，浏览器未识别，可点「打开」',
         blocked: '已安装，模拟浏览器拦截',
         stale: '已安装，模拟打开失败',
-        unsupported: '无法确认安装状态，提供下载选项',
+        unsupported: '无法确认安装状态，可打开或下载',
         marketBlocked: '未安装，模拟商店无响应',
       };
       q('output').textContent =
