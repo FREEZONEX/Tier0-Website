@@ -382,7 +382,7 @@ figcaption:has(.store-visit[hidden]) .scan-caption {
   }
 }
 
-#launch-toast {
+:is(#launch-toast, #store-toast) {
   position: fixed;
   z-index: 20;
   left: 50%;
@@ -401,9 +401,9 @@ figcaption:has(.store-visit[hidden]) .scan-caption {
   pointer-events: none;
   opacity: 0;
 }
-#launch-toast:not(:empty) { opacity: 1 }
+:is(#launch-toast, #store-toast):not(:empty) { opacity: 1 }
 @media (prefers-reduced-motion: no-preference) {
-  #launch-toast { transition: opacity .16s ease }
+  :is(#launch-toast, #store-toast) { transition: opacity .16s ease }
 }
 html:has(dialog[open]) { overflow: hidden }
 dialog {

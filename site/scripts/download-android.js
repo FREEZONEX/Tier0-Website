@@ -216,10 +216,18 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   }
 
   const toast = document.getElementById('launch-toast');
+  const storeToast = document.getElementById('store-toast');
   let toastTimer;
+  function showToast(target, message) {
+    clearToast();
+    target.textContent = message;
+    toastTimer = setTimeout(clearToast, 3200);
+  }
+
   function clearToast() {
     clearTimeout(toastTimer);
     toast.textContent = '';
+    storeToast.textContent = '';
   }
 
   function onOpenApp() {
@@ -227,8 +235,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     clearToast();
     toastTimer = setTimeout(() => {
       if (document.hidden || dialog.open) return;
-      toast.textContent = '未打开？请重试或选择应用商店。';
-      toastTimer = setTimeout(clearToast, 3200);
+      showToast(toast, '未打开？请重试或选择应用商店。');
     }, 2200);
   }
 
@@ -269,10 +276,15 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
           : '请将链接发到安卓手机，用手机浏览器打开，再前往' + name + '安装 Tier0。';
         visit.removeAttribute('href');
       } else {
-        description.textContent = android
-          ? '在' + (/^[a-z]/i.test(name) ? ' ' : '') + name + '中查看 Tier0。'
+        // A different manufacturer's store app may not exist on this phone.
+        const useWeb = webUrl && (!android || deviceFamily !== family);
+        const label = (/^[a-z]/i.test(name) ? ' ' : '') + name;
+        description.textContent = android && useWeb
+          ? '将在浏览器中打开' + label + '的 Tier0 详情页。'
+          : android
+          ? '在' + label + '中查看 Tier0。'
           : '可查看' + name + '的 Tier0 详情页。请在安卓手机上安装。';
-        visit.href = android ? storeDestinations[family] : webUrl;
+        visit.href = useWeb ? webUrl : storeDestinations[family];
         visit.textContent = android ? '前往应用商店' : '查看商店网页';
         visit.setAttribute('aria-label', android ? '前往应用商店（' + name + '）查看 Tier0' : '查看商店网页（' + name + '）');
       }
@@ -327,10 +339,18 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   visit.addEventListener('click', () => {
     if (!android || feishu) return;
     stopWaiting();
+    clearToast();
     // A tap is not a failure. Only offer manual search if we are still here.
     launchTimer = setTimeout(() => {
       launchTimer = undefined;
       if (document.hidden || !dialog.open || recommendation.hidden) return;
+      const { family, store } = lastStore.dataset;
+      if (!storePages[family]) {
+        showToast(storeToast, deviceFamily === family
+          ? '未打开？请在' + (family === 'oppo' ? ' ' : '') + store + '搜索 Tier0。'
+          : '未打开？请返回选择其他应用商店。');
+        return;
+      }
       visitHelp.hidden = false;
       visitHelp.scrollIntoView({ block: 'nearest' });
     }, visit.protocol === 'https:' ? 3500 : 1800);
@@ -367,6 +387,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   });
   dialog.addEventListener('close', () => {
     stopWaiting();
+    if (storeToast.textContent) clearToast();
     lastStore = null;
   });
   mobile.addEventListener('change', () => {
@@ -375,6 +396,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
   const openApp = document.getElementById('open-tier0');
   const canLaunch = android && !embedded;
+  let deviceFamily;
+  const model = canLaunch ? detectAndroidStore(navigator).catch(() => null) : null;
+  model?.then(family => { deviceFamily = family; });
   if (canLaunch) {
     const intent = tier0Intent(location.href, preset?.dataset.family);
     const confirmOpen = document.getElementById('confirm-open');
@@ -429,7 +453,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     }
     const launchFailed = entry && params.get('download') === '1';
     if (feishu && launchFailed) return feishuGuide('Tier0', preset?.dataset.family);
-    const model = entry ? detectAndroidStore(navigator).catch(() => null) : null;
     const verified = !launchFailed && await within(hasTier0(navigator), 1200, false);
     if (current !== checkId || document.hidden) return;
     openApp.hidden = !verified;
