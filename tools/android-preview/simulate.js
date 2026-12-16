@@ -40,6 +40,7 @@
     const a = e.target.closest('a');
     if (!a || e.defaultPrevented) return;
     e.preventDefault();
+    if (a.id === 'open-browser') return report('已请求打开浏览器，模拟未响应', a.href);
     if (a.id === 'open-tier0' || a.id === 'confirm-open') {
       const intent =
         /^intent:\/\/\/#Intent;scheme=tier0;package=io\.freezonex\.tier0;S\.browser_fallback_url=([^;]+);end$/.exec(

@@ -186,6 +186,7 @@
         <label
           >模拟条件<select id="state">
             <option value="missing">未安装 Tier0</option>
+            <option value="uninstalled">曾安装，已卸载</option>
             <option value="installed">已安装 Tier0</option>
             <option value="unlinked">已安装，检测返回空</option>
             <option value="blocked">浏览器拦截唤起</option>
@@ -245,6 +246,7 @@
       frame.src = entry.href;
       const states = {
         installed: '已安装，等待确认打开',
+        uninstalled: '已卸载，显示下载选项',
         missing: '未安装，提供商店下载选项',
         unlinked: '浏览器未确认安装，仅显示「选择应用商店」',
         blocked: '已安装，模拟浏览器拦截',
