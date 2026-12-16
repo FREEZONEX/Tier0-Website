@@ -29,7 +29,6 @@
   const feishu = /Lark|Feishu/i.test(env);
   // Simulate the app taking the foreground, then returning to this tab.
   function handoff() {
-    if (!feishu) return;
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
     delete document.hidden;
