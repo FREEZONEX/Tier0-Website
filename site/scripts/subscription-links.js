@@ -1,4 +1,4 @@
-(()=>{const html="<a class=\"site-subscribe-link\" href=\"https://ofra65wfwe.feishu.cn/share/base/form/shrcnSxxcHQnXARG5VDhVn3hRec\" target=\"_blank\" rel=\"noopener noreferrer\">订阅更新</a>";function sync(){document.querySelectorAll('.framer-ZtfjZ').forEach(footer=>{const row=footer.querySelector('.framer-qs3zcv');if(!row)return;let link=footer.querySelector('.site-subscribe-link');if(!link){row.insertAdjacentHTML('beforeend',html);link=row.querySelector('.site-subscribe-link')}if(link.parentElement!==row)row.appendChild(link);if(!row.querySelector('.site-footer-contact')){const original=footer.querySelector('.framer-2ky2a3-container a');if(original){const a=document.createElement('a');a.className='site-footer-action site-footer-contact';a.href='https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf';a.target='_blank';a.rel='noopener noreferrer';a.textContent='联系团队';row.appendChild(a)}}if(!row.querySelector('.site-footer-discord')){const original=footer.querySelector('.framer-e5li9b-container a');if(original){const a=document.createElement('a');a.className='site-footer-action site-footer-discord';a.href=original.href;a.target='_blank';a.rel='noopener noreferrer';const svg=original.querySelector('svg');if(svg){const icon=svg.cloneNode(true);icon.setAttribute('width','30');icon.setAttribute('height','24');icon.style.width='30px';icon.style.height='24px';icon.setAttribute('aria-hidden','true');a.appendChild(icon)}const text=document.createElement('span');text.textContent='加入 Discord 社区 ↗';a.appendChild(text);row.appendChild(a)}}})}sync();new MutationObserver(sync).observe(document.body,{childList:true,subtree:true})})();
+(()=>{const html="<a class=\"site-subscribe-link\" href=\"https://ofra65wfwe.feishu.cn/share/base/form/shrcnSxxcHQnXARG5VDhVn3hRec\" target=\"_blank\" rel=\"noopener noreferrer\">订阅更新</a>";function sync(){document.querySelectorAll('.framer-ZtfjZ').forEach(footer=>{const row=footer.querySelector('.framer-qs3zcv');if(!row)return;let link=footer.querySelector('.site-subscribe-link');if(!link){row.insertAdjacentHTML('beforeend',html);link=row.querySelector('.site-subscribe-link')}if(link.parentElement!==row)row.appendChild(link);if(!row.querySelector('.site-footer-contact')){const original=footer.querySelector('.framer-2ky2a3-container a');if(original){const a=document.createElement('a');a.className='site-footer-action site-footer-contact';a.href='https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf';a.target='_blank';a.rel='noopener noreferrer';a.textContent='联系团队';row.appendChild(a)}}})}sync();new MutationObserver(sync).observe(document.body,{childList:true,subtree:true})})();
 (()=>{
   const subscribe='https://ofra65wfwe.feishu.cn/share/base/form/shrcnSxxcHQnXARG5VDhVn3hRec';
   const contact='https://ofra65wfwe.feishu.cn/share/base/form/shrcnTPbamrUM5RWS4tolTcj3wf';
@@ -29,6 +29,11 @@
   style.textContent+=`.framer-ZtfjZ[data-cn-footer] .framer-qs3zcv>a{border-radius:4px!important;background:#20262f!important;border:0!important;box-shadow:none!important;transition:background-color .16s ease,color .16s ease}.framer-ZtfjZ[data-cn-footer] .framer-qs3zcv>a:hover{background:#303844!important}.framer-ZtfjZ[data-cn-footer] .site-subscribe-link{color:#b2ed1d!important}.framer-ZtfjZ[data-cn-footer] .site-footer-contact{color:#fff!important}`;
   style.textContent+=`
 .cn-footer-wechat{position:relative}
+.cn-nav-wechat{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--token-a48e7a66-3d76-4bfa-9d8c-23d3e889a2fa,#fff);color:#000;flex:none}
+.cn-nav-wechat>svg{width:24px;height:24px}
+.cn-nav-wechat:is(:hover,:focus-visible){color:var(--token-dd2c0890-99af-4c24-8cd0-d4ba3526fc08,#73b200)}
+a[ozl2sm1fk="Discord"]:has(+.cn-nav-wechat){display:none!important}
+.cn-nav-wechat .cn-footer-wechat-popup:not([popover]){top:100%;bottom:auto;padding:10px 0 0}
 .cn-footer-wechat:focus-visible{outline:2px solid #b2ed1d;outline-offset:3px}
 .cn-footer-wechat-popup[popover]{position:fixed;inset:auto;margin:0;border:0;background:transparent;overflow:visible;transform:none;padding:0;visibility:visible;opacity:1}
 .cn-footer-wechat-popup{position:absolute;z-index:10;bottom:100%;left:50%;transform:translateX(-50%);width:176px;padding-bottom:10px;visibility:hidden;opacity:0;transition:opacity .16s ease}
@@ -64,16 +69,15 @@
   }
   window.addEventListener('scroll', positionWeChat, { capture: true, passive: true });
   window.addEventListener('resize', positionWeChat);
-  function addWeChat(row) {
-    if (row.querySelector('.cn-footer-wechat')) return;
+  function createWeChat(buttonClass) {
     const link = document.createElement('a');
-    link.className = 'cn-footer-icon-button cn-footer-wechat';
+    link.className = buttonClass + ' cn-footer-wechat';
     link.href = 'https://work.weixin.qq.com/kfid/kfcd0dc523f1cc13cbd';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.setAttribute('aria-label', '微信咨询');
     link.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg viewBox="0 -1 24 24" fill="currentColor" aria-hidden="true">
         <path d="M9 2C4.58 2 1 4.86 1 8.4c0 2 1.13 3.77 2.92 4.94L3.2 16l2.89-1.47c.75.19 1.56.3 2.39.32a6.45 6.45 0 0 1-.38-2.18c0-3.62 3.44-6.55 7.68-6.55l.62.02C15.34 3.71 12.42 2 9 2ZM6.2 8.65a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5.6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
         <path d="M23 13.16c0-3.06-3.12-5.54-6.97-5.54s-6.97 2.48-6.97 5.54c0 3.07 3.12 5.55 6.97 5.55.76 0 1.49-.1 2.18-.27l2.35 1.19-.6-2.19C21.8 16.44 23 14.9 23 13.16ZM13.7 13.1a.86.86 0 1 1 0-1.72.86.86 0 0 1 0 1.72Zm4.65 0a.86.86 0 1 1 0-1.72.86.86 0 0 1 0 1.72Z"/>
       </svg>
@@ -108,7 +112,7 @@
         if (openWeChat === link && !link.matches(':hover')) closeWeChat();
       });
     }
-    row.append(link);
+    return link;
   }
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -117,18 +121,23 @@
       link.setAttribute('data-qr-dismissed', '');
     });
   });
-  function sync(){document.querySelectorAll('.framer-ZtfjZ').forEach(footer=>{
+  function sync(){
+    for (const discord of document.querySelectorAll('a[ozl2sm1fk="Discord"]')) {
+      if (!discord.nextElementSibling?.matches('.cn-nav-wechat')) {
+        discord.after(createWeChat('cn-nav-wechat'));
+      }
+    }
+    document.querySelectorAll('.framer-ZtfjZ').forEach(footer=>{
     const row=footer.querySelector('.framer-qs3zcv');if(!row)return;footer.querySelectorAll('.framer-o89qn').forEach(e=>{if(e.style.getPropertyValue('display')!=='none')e.style.setProperty('display','none','important')});
     row.style.setProperty('display','flex','important');row.style.setProperty('flex-direction','row','important');row.style.setProperty('align-items','center','important');row.style.setProperty('flex-wrap','wrap','important');row.style.setProperty('gap','var(--footer-action-gap,10px)','important');
-    for(const [label,match]of [['LinkedIn','linkedin.com'],['GitHub','github.com']]){
+    for(const [label,match]of [['GitHub','github.com']]){
       if(row.querySelector('[data-footer-social="'+label+'"]'))continue;
       const source=[...footer.querySelectorAll('.framer-195pta a')].find(a=>a.href.includes(match));const artwork=source?.querySelector('[data-framer-component-type="SVG"],svg');if(!source||!artwork)continue;
       const a=document.createElement('a');a.className='cn-footer-icon-button';a.dataset.footerSocial=label;a.href=source.href;a.target='_blank';a.rel='noopener noreferrer';a.title=label;a.setAttribute('aria-label',label);
       const icon=artwork.cloneNode(true);[icon,...icon.querySelectorAll('[class]')].forEach(n=>n.removeAttribute('class'));icon.style.position='static';icon.style.inset='auto';icon.style.width='22px';icon.style.height='22px';a.append(icon);row.append(a);
     }
-    const discord=row.querySelector('.site-footer-discord');if(discord){discord.classList.add('cn-footer-icon-button');discord.dataset.footerSocial='Discord';discord.title='Discord';discord.setAttribute('aria-label','Discord');const text=discord.querySelector('span');if(text)text.remove();if(discord!==row.lastElementChild)row.append(discord)}
-    addWeChat(row);
-    const ordered=[row.querySelector('.site-subscribe-link'),row.querySelector('.site-footer-contact'),row.querySelector('[data-footer-social="LinkedIn"]'),row.querySelector('[data-footer-social="GitHub"]'),row.querySelector('[data-footer-social="Discord"]'),row.querySelector('.cn-footer-wechat')];ordered.forEach((e,i)=>{if(!e)return;e.style.setProperty('order',String(i),'important');e.style.setProperty('border-width','0px','important');e.style.setProperty('box-sizing','border-box','important')});
+    if (!row.querySelector('.cn-footer-wechat')) row.append(createWeChat('cn-footer-icon-button'));
+    const ordered=[row.querySelector('.site-subscribe-link'),row.querySelector('.site-footer-contact'),row.querySelector('[data-footer-social="GitHub"]'),row.querySelector('.cn-footer-wechat')];ordered.forEach((e,i)=>{if(!e)return;e.style.setProperty('order',String(i),'important');e.style.setProperty('border-width','0px','important');e.style.setProperty('box-sizing','border-box','important')});
     if(!footer.querySelector('.cn-footer-bottom')){
       const bottom=document.createElement('div');bottom.className='cn-footer-bottom';const line=document.createElement('div');line.className='cn-footer-bottom-row';const nav=document.createElement('nav');nav.className='cn-footer-bottom-links';nav.setAttribute('aria-label','政策与网站信息');
       for(const [label,url]of links){const a=document.createElement('a');a.href=url;a.textContent=label;if(url==='/system-status'){a.dataset.footerStatus='';a.title='沿用系统状态页默认状态，实时状态尚未确认';const dot=document.createElement('i');dot.className='cn-footer-status-dot';dot.setAttribute('aria-hidden','true');a.prepend(dot)}nav.append(a)}
