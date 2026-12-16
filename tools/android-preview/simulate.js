@@ -26,6 +26,15 @@
       },
     },
   });
+  const feishu = /Lark|Feishu/i.test(env);
+  // Simulate the app taking the foreground, then returning to this tab.
+  function handoff() {
+    if (!feishu) return;
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
   const report = (action, url) => parent.postMessage({ action, url }, location.origin);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
@@ -38,10 +47,10 @@
         );
       if (!intent) return report('地址有误', a.href);
       if (state === 'installed' || state === 'unlinked') {
-        document.dispatchEvent(new Event('visibilitychange'));
+        handoff();
         return report('已打开 Tier0', a.href);
       }
-      if (state === 'blocked') return report('浏览器未响应，请点「下载应用」', a.href);
+      if (state === 'blocked') return report(feishu ? '飞书未响应，请查看浏览器引导' : '浏览器未响应，请点「选择应用商店」', a.href);
       const fallback = new URL(decodeURIComponent(intent[1]));
       if (
         fallback.origin !== location.origin ||
@@ -49,9 +58,10 @@
         fallback.searchParams.get('download') !== '1'
       )
         return report('回退地址有误', fallback.href);
-      report('未能唤起，显示下载选项', fallback.href);
+      report(feishu ? '未能唤起，请在手机浏览器中打开' : '未能唤起，显示下载选项', fallback.href);
       location.replace(fallback.href);
     } else if (['visit-store', 'default-market'].includes(a.id)) {
+      if (state !== 'marketBlocked') handoff();
       report(state === 'marketBlocked' ? '商店未响应，请查看页面提示' : '前往应用商店', a.href);
     }
   });
