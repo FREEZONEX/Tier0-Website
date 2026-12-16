@@ -77,15 +77,19 @@ async function interactive(b) {
   const click = async (s) => l(s).click(),
     wait = async (s) => l(s).waitFor({ state: 'visible' });
   const result = async (s) => p.getByText(s, { exact: true }).first().waitFor();
-  async function chooseDownload() {
-    await wait('#choose-download');
-    assert.equal(await l('#dialog-title').innerText(), '打开 Tier0');
-    assert(!await l('#picker').isVisible());
-    assert.doesNotMatch(await l('#installed-description').innerText(), /检测到/);
-    await click('#choose-download');
+  async function actions(verified) {
+    assert.equal(await l('#page-heading').innerText(), '下载 Tier0 客户端');
+    assert.equal(await l('#open-tier0').isVisible(), verified);
+    assert.equal(await l('#download-tier0').innerText(), '选择应用商店');
+    assert.equal(await l('#download-tier0').evaluate(el => getComputedStyle(el).backgroundColor),
+      verified ? 'rgb(255, 255, 255)' : 'rgb(178, 237, 29)');
   }
   async function confirm(f) {
     await wait('#recommendation');
+    assert(!await l('#installed').isVisible());
+    assert.equal(await l('.store-link').count(), 0);
+    assert.equal(await l('#visit-store').innerText(), '前往应用商店');
+    assert((await l('#store-description').innerText()).includes(stores[f][1] + '中查看 Tier0'));
     assert.equal(await l('h2#dialog-title').innerText(), stores[f][1]);
     assert.equal(await l('#visit-store').getAttribute('href'), stores[f][2]);
     const d = await l('dialog').boundingBox(),
@@ -95,8 +99,8 @@ async function interactive(b) {
   for (const [f, [model, name, target]] of Object.entries(stores)) {
     await setup(model, 'installed', '', '');
     await wait('#installed');
-    assert.equal(await l('#confirm-open').innerText(), '打开');
-    assert.match(await l('#installed-description').innerText(), /检测到你已安装 Tier0/);
+    assert.equal(await l('#confirm-open').innerText(), '打开 Tier0');
+    assert.match(await l('#installed-description').innerText(), /这台手机已安装 Tier0/);
     assert(!(await l('#recommendation').isVisible()));
     assert(!(await p.isVisible('section')));
     assert.equal(await p.innerText('code'), '');
@@ -112,7 +116,6 @@ async function interactive(b) {
     assert(!(await l('dialog').isVisible()));
     pass(f, 'installed');
     await setup(model, 'missing');
-    await chooseDownload();
     assert.equal(await p.innerText('code'), '');
     await confirm(f);
     await shot(p, 'confirm-' + f);
@@ -121,10 +124,10 @@ async function interactive(b) {
     assert.equal(await p.innerText('code'), target);
     pass(f, 'not installed', target);
     await setup(model, 'marketBlocked', '', 'honor');
-    await chooseDownload();
     assert.equal(await p.innerText('code'), '');
     await confirm(f);
     await click('#visit-store');
+    assert(!await l('#visit-help').isVisible());
     await wait('#visit-help .search-term');
     await result('商店未响应，请查看页面提示');
     await click('.back');
@@ -134,39 +137,91 @@ async function interactive(b) {
     await click('#recommendation .cancel');
     assert(!(await l('dialog').isVisible()));
     pass(f, 'market blocked, switch and cancel');
-    await setup('K', 'missing', '', f);
-    await chooseDownload();
+    await setup(f === 'honor' ? 'SM-S9280' : 'K', 'missing', '', f);
     assert.equal(await p.innerText('code'), '');
-    await confirm(f);
-    pass(f, 'unknown model, scanned QR');
+    await p.waitForTimeout(150);
+    await actions(false);
+    assert(!await l('dialog').isVisible());
+    if (f === 'honor') await shot(p, 'samsung-honor');
+    pass(f, 'unmatched phone ignores QR brand');
     await setup(model, 'blocked');
     await click('#confirm-open');
-    await result('浏览器未响应，请点「下载应用」');
-    if (f === 'xiaomi') await wait('#open-tip');
+    await result('浏览器未响应，请点「选择应用商店」');
+    assert.equal(await l('#open-tip').count(), 0);
     assert(!(await l('dialog').isVisible()));
+    await actions(true);
     await click('#download-tier0');
+    await wait('#picker');
+    await click('#picker [data-family=' + f + ']');
     await confirm(f);
     pass(f, 'blocked, manual download');
   }
   await setup('K', 'missing');
-  await chooseDownload();
+  await click('#download-tier0');
   await wait('#picker');
   assert.equal(await l('#default-market').getAttribute('href'), 'market://details?id=' + pkg);
   assert.equal(await l('#picker [data-family]').count(), 5);
+  assert.equal(await l('#dialog-title').innerText(), '选择应用商店');
   await shot(p, 'chooser');
   await click('#picker [data-family=vivo]');
   await confirm('vivo');
   pass('unknown', 'picker');
-  for (const env of ['MicroMessenger/8.0', 'wxwork/4', 'DingTalk', 'QQ/8', 'Lark']) {
+  await setup('PHY110', 'installed', 'Lark');
+  await wait('#installed');
+  assert(!await l('.browser-tip').isVisible());
+  await click('#confirm-open');
+  await result('已打开 Tier0');
+  await p.click('section button');
+  await p.waitForTimeout(2400);
+  assert(!await l('dialog').isVisible());
+  pass('Feishu', 'app handoff and return without guide');
+
+  await setup('PHY110', 'blocked', 'Lark');
+  await click('#confirm-open');
+  assert(!await l('#browser-guide').isVisible());
+  await wait('#browser-guide');
+  assert.match(await l('#guide-text').innerText(), /Tier0.*在浏览器中打开/);
+  await shot(p, 'feishu-app-guide');
+  pass('Feishu', 'blocked app guide');
+  await setup('PHY110', 'stale', 'Lark');
+  const returned = p.waitForEvent('framenavigated', f => f.url().includes('?download=1'));
+  await click('#confirm-open');
+  await returned;
+  await wait('#browser-guide');
+  assert(!await l('#installed').isVisible());
+  pass('Feishu', 'explicit intent failure');
+  for (const [f, [model, , target]] of Object.entries(stores)) {
+    await setup(model, 'missing', 'Lark');
+    await confirm(f);
+    assert(!await l('.browser-tip').isVisible());
+    if (f === 'oppo') await shot(p, 'feishu-store');
+    await click('#visit-store');
+    await result('前往应用商店');
+    assert.equal(await p.innerText('code'), target);
+    await p.click('section button');
+    assert(!await l('dialog').isVisible());
+    pass('Feishu', f, 'direct store handoff');
+  }
+  await setup('K', 'marketBlocked', 'Lark');
+  await click('#download-tier0');
+  await click('#default-market');
+  await wait('#browser-guide');
+  assert.match(await l('#guide-text').innerText(), /应用商店/);
+  pass('Feishu', 'default market fallback');
+  for (const env of ['MicroMessenger/8.0', 'wxwork/4', 'DingTalk', 'QQ/8']) {
     for (const state of ['installed', 'missing']) {
       await setup('PHY110', state, env, 'vivo');
       await wait('#browser-guide');
-      assert.equal(await l('#dialog-title').innerText(), '请在浏览器中打开');
+      assert.equal(await l('#dialog-title').innerText(), '请在手机浏览器中打开');
       assert(!(await l('#open-tier0').isVisible()));
       assert(!(await l('#visit-store').isVisible()));
       await click('#browser-guide .cancel');
+      await actions(false);
       await click('#download-tier0');
-      await wait('#browser-guide');
+      await wait('#picker');
+      await click('#picker [data-family=oppo]');
+      await wait('#share-store');
+      assert(!await l('#visit-store').isVisible());
       pass(env, state, 'guide');
     }
   }
@@ -176,10 +231,13 @@ async function interactive(b) {
     await click('#installed .cancel');
     assert(!await l('dialog').isVisible());
     assert.equal(await p.innerText('code'), '');
+    await actions(true);
     pass(f, 'cancel without launch');
     await setup(model, 'stale');
     await click('#confirm-open');
     await confirm(f);
+    await click('#recommendation .cancel');
+    await actions(false);
     pass(f, 'intent fallback avoids loop');
   }
   await setup('K', 'installed');
@@ -188,29 +246,25 @@ async function interactive(b) {
   assert(!await l('dialog').isVisible());
   assert.equal(await p.innerText('code'), '');
   pass('unknown model, installed, close');
-  for (const state of ['installed', 'unlinked']) {
+  await setup('SM-S9280', 'installed');
+  await wait('#installed');
+  await click('dialog .close');
+  await actions(true);
+  await click('#open-tier0');
+  await result('已打开 Tier0');
+  await p.click('section button');
+  pass('Samsung', 'verified page launch');
+  for (const state of ['unlinked', 'missing', 'unsupported']) {
     await setup('SM-S9280', state);
-    await wait('#confirm-open');
-    assert.equal(await l('#dialog-title').innerText(), '打开 Tier0');
-    assert.equal((await l('#installed-description').innerText()).includes('检测到'), state === 'installed');
-    assert(!await l('#picker').isVisible());
+    await wait('#download-tier0');
+    await actions(false);
+    assert(!await l('dialog').isVisible());
     await shot(p, 'samsung-' + state);
-    await click('#confirm-open');
-    await result('已打开 Tier0');
-    await p.click('section button');
-    pass('Samsung', state, 'app opens on first confirmation');
+    await click('#download-tier0');
+    await wait('#picker');
+    pass('Samsung', state, 'only store selection');
   }
-  await setup('SM-S9280', 'missing');
-  await click('#confirm-open');
-  await wait('#picker');
-  assert(!await l('#installed').isVisible());
-  pass('Samsung', 'missing falls back once');
-  await setup('SM-S9280', 'unsupported');
-  await chooseDownload();
-  await wait('#picker');
-  pass('Samsung', 'no API, manual download');
   await setup('PHY110', 'unsupported');
-  await chooseDownload();
   await confirm('oppo');
   assert(!await l('#installed').isVisible());
   pass('unsupported detection, no false claim');
@@ -222,6 +276,7 @@ async function interactive(b) {
   ]) {
     await setup('iPhone', state, env, source);
     await wait('.pick-store[data-open="picker"]');
+    await actions(false);
     assert(!await l('dialog').isVisible());
     assert(!await l('.browser-tip').isVisible());
     assert(!await l('#open-tier0').isVisible());
@@ -246,17 +301,25 @@ async function interactive(b) {
     assert.equal(await l('#visit-store').isVisible(), !!web);
     assert.equal(await l('#visit-store').getAttribute('href'), web || null);
     assert.equal(await l('#share-store').isVisible(), !web);
-    assert.equal(await l('.store-link button').isVisible(), !!web);
+    assert.equal(await l('.store-link').count(), 0);
+    if (web) assert.equal(await l('#visit-store').innerText(), '查看商店网页');
+    assert((await l('#store-description').innerText()).includes(name));
     const url = web || 'https://tier0.cn/download/android/?store=' + family;
-    assert.equal(await l('.store-link input').inputValue(), url);
     if (family === 'oppo' || family === 'huawei') await shot(p, 'iphone-' + family);
-    await click(web ? '.store-link button' : '#share-store');
-    assert.equal(await l('body').evaluate(() => window.copied), url);
+    if (!web) {
+      await click('#share-store');
+      assert.equal(await l('body').evaluate(() => window.copied), url);
+      assert.equal(await l('#share-store').innerText(), '复制链接');
+      assert.doesNotMatch(await l('dialog').innerText(), /已复制/);
+    }
     await click('dialog .back');
     await wait('#picker');
     pass('iPhone', name, web ? 'web listing' : 'share only');
   }
   await click('#picker [data-open=help]');
+  await click('#help [data-copy]');
+  assert.equal(await l('body').evaluate(() => window.copied), 'https://tier0.cn/download/android/');
+  assert.doesNotMatch(await l('dialog').innerText(), /已复制/);
   await click('#help .mobile-return');
   await wait('#picker');
   await click('dialog .close');
@@ -276,6 +339,7 @@ async function devices(b) {
   await p.addInitScript(() => {
     const q = new URLSearchParams(location.search);
     Object.defineProperty(navigator, 'getInstalledRelatedApps', {
+      writable: true,
       value: async () => {
         if (q.has('deny')) throw Error('blocked');
         if (q.has('pending')) return new Promise(resolve => window.done = () =>
@@ -326,42 +390,40 @@ async function devices(b) {
     await go('model=' + model + '&installed&store=oppo&download=1');
     await p.waitForSelector('#recommendation');
     assert.equal(await p.innerText('#dialog-title'), name);
-    await p.tap('.store-link button');
-    assert.equal(
-      await p.evaluate(() => copied),
-      stores[f][3] || 'https://tier0.cn/download/android/?store=' + f,
-    );
+    assert.equal(await p.locator('.store-link').count(), 0);
     await p.tap('#visit-store');
     assert.deepEqual(await p.evaluate(() => lastLink), [target, true, true]);
     assert.equal(await p.getByText('在网页中查看').count(), 0);
     await p.tap('#visit-help [data-copy=name]');
     assert.equal(await p.evaluate(() => copied), 'Tier0');
-    assert.equal(await p.textContent('.feedback'), '');
+    assert.doesNotMatch(await p.innerText('dialog'), /已复制/);
     await fit(p);
     pass(f, 'touch targets and clipboard');
   }
   await go('model=SM-S9280&pending');
-  await p.waitForSelector('#choose-download');
+  await p.waitForFunction(() => typeof window.done === 'function');
   await p.evaluate(() => done());
-  await p.getByText(/检测到你已安装/).waitFor();
+  await p.getByText(/这台手机已安装/).waitFor();
   assert(await p.isVisible('#confirm-open'));
   pass('Samsung', 'late verified result updates copy');
   await go('model=PHY110&pending');
-  await p.waitForSelector('#choose-download');
+  await p.waitForSelector('#recommendation');
   await p.tap('dialog .close');
   await p.evaluate(() => done());
   await p.waitForTimeout(80);
   assert(!await p.isVisible('dialog'));
   pass('late installation response cannot reopen');
+  assert(!await p.isVisible('#open-tier0'));
   await go('model=PHY110&late&download=1');
   await p.tap('#download-tier0');
-  await p.tap('#open-tier0');
+  await p.waitForSelector('#picker');
+  await p.tap('dialog .close');
   await p.evaluate(() => finish());
   await p.waitForTimeout(120);
   assert(!(await p.isVisible('dialog')));
-  pass('launch cancels pending store choice');
+  pass('manual choice prevents delayed store prompt');
   await go('deny&store=constructor');
-  await p.tap('#choose-download');
+  await p.tap('#download-tier0');
   await p.waitForSelector('#picker');
   pass('denied model, invalid QR');
   await go('download=1&late');
@@ -371,23 +433,65 @@ async function devices(b) {
   await p.waitForSelector('#recommendation');
   assert.equal(await p.innerText('#dialog-title'), stores.honor[1]);
   pass('slow model preserves manual selection');
-  await go('download=1&late');
-  await p.tap('#open-tier0');
-  await p.evaluate(() => finish());
-  await p.waitForTimeout(80);
-  assert(!(await p.isVisible('dialog')));
-  pass('no late dialog after manual launch');
-  for (const width of [320, 390, 700, 701, 882]) {
-    await p.setViewportSize({ width, height: width === 882 ? 420 : 744 });
+  await go('model=SM-S9280&pending');
+  await p.waitForFunction(() => typeof window.done === 'function');
+  assert(!await p.isVisible('#open-tier0'));
+  // Deliver the positive result during the same task as the manual choice,
+  // before the installation timeout, even on a busy test runner.
+  await p.evaluate(() => {
+    document.getElementById('download-tier0').click();
+    window.done();
+  });
+  await p.waitForSelector('#open-tier0');
+  assert(await p.isVisible('#picker'));
+  await p.tap('dialog .close');
+  assert(!await p.isVisible('dialog'));
+  pass('manual picker retained when installation verified');
+  await go('model=23127PN0CC');
+  await p.tap('#recommendation .cancel');
+  await p.evaluate(() => {
+    navigator.getInstalledRelatedApps = async () => [{ platform:'play', id:'io.freezonex.tier0' }];
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await p.waitForSelector('#open-tier0');
+  assert(!await p.isVisible('dialog'));
+  await p.evaluate(() => {
+    navigator.getInstalledRelatedApps = async () => [];
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await p.waitForSelector('#open-tier0', { state: 'hidden' });
+  assert(!await p.isVisible('dialog'));
+  pass('return from store refreshes buttons without a new dialog');
+  for (const width of [320, 390, 665, 700, 701, 882]) {
+    await p.setViewportSize({ width, height: width === 882 ? 420 : width === 320 ? 568 : width === 665 ? 989 : 744 });
     await go('model=PHY110&installed');
     await p.waitForSelector('#installed');
     await fit(p);
     assert(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
     await p.tap('#installed .cancel');
-    await go('model=PHY110&nocopy');
-    await p.tap('#choose-download');
-    await p.tap('.store-link button');
-    await p.waitForSelector('.feedback:not(:empty)');
+    await p.evaluate(() => document.fonts.ready);
+    assert(await p.locator('h1').evaluate(h => h.offsetHeight <= parseFloat(getComputedStyle(h).lineHeight) + 1), 'heading wrap ' + width);
+    const open = await p.locator('#open-tier0').boundingBox();
+    const download = await p.locator('#download-tier0').boundingBox();
+    assert.equal(open.y, download.y);
+    assert.equal(open.height, download.height);
+    assert(download.width >= 115 && download.height >= 48);
+    assert.equal(await p.locator('#download-tier0').evaluate(b=>getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)');
+    await shot(p, 'actions-' + width);
+    await go('model=23127PN0CC&nocopy');
+    await p.waitForSelector('#recommendation');
+    assert.equal(await p.innerText('#dialog-title'), '小米应用商店');
+    assert.equal(await p.locator('#open-tip,.store-link').count(), 0);
+    await p.tap('#recommendation .cancel');
+    assert(!await p.isVisible('#open-tier0'));
+    assert.equal(await p.innerText('#download-tier0'), '选择应用商店');
+    assert.equal(await p.locator('#download-tier0').evaluate(b=>getComputedStyle(b).backgroundColor), 'rgb(178, 237, 29)');
+    await shot(p, 'store-only-' + width);
+    await p.tap('#download-tier0');
+    await p.waitForSelector('#picker');
+    await p.tap('#picker [data-family=xiaomi]');
+    await p.waitForSelector('#recommendation');
+    if (width === 390) await shot(p, 'xiaomi-dialog');
     await p.tap('#visit-store');
     await p.tap('#visit-help [data-copy=name]');
     await p.waitForSelector('.fallback input');
@@ -398,6 +502,131 @@ async function devices(b) {
   }
   await p.close();
 }
+async function copyGuide(b) {
+  const p = await page(b, {
+    isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; K) Mobile MicroMessenger/8.0'
+  });
+  await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { async writeText(text) {
+      if (window.deny) throw Error('blocked');
+      window.copied = text;
+    } },
+  }));
+  for (const width of [320, 390]) {
+    await p.setViewportSize({width, height: 760});
+    await p.goto(site + '?store=oppo');
+    const button = p.locator('#browser-guide [data-copy]');
+    await button.waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    assert.equal(await button.innerText(), '复制链接');
+    assert(await button.locator('svg').isVisible());
+    assert.equal(await button.locator('use').getAttribute('href'), '#copy');
+    const before = await p.locator('dialog').boundingBox();
+    await button.tap();
+    assert.equal(await p.evaluate(() => window.copied), 'https://tier0.cn/download/android/?store=oppo');
+    assert.equal(await button.innerText(), '复制链接');
+    assert.doesNotMatch(await p.innerText('dialog'), /已复制/);
+    assert.deepEqual(await p.locator('dialog').boundingBox(), before);
+    assert(await button.evaluate(el => el.scrollWidth <= el.clientWidth));
+    await shot(p, 'copy-guide-' + width);
+    await p.evaluate(() => window.deny = true);
+    await button.tap();
+    await p.waitForSelector('.fallback input');
+    assert.equal(await p.inputValue('.fallback input'), 'https://tier0.cn/download/android/?store=oppo');
+    pass(width, 'copy guide icon, unchanged dialog and manual fallback');
+  }
+  await p.close();
+}
+async function feishuWebview(b) {
+  const p = await page(b, {
+    isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; K; wv) AppleWebKit/537.36 Mobile Feishu/7.0',
+  });
+  await p.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {value: {writeText: async t => window.copied = t}});
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      window.clicked = link.href;
+      event.preventDefault();
+    });
+  });
+  await p.goto(site + '?store=vivo');
+  await p.tap('#download-tier0');
+  await p.tap('#picker [data-family=vivo]');
+  await p.waitForSelector('#visit-store');
+  await p.tap('.back');
+  await p.tap('#picker [data-family=oppo]');
+  await p.tap('#visit-store');
+  assert.equal(await p.evaluate(() => clicked), stores.oppo[2]);
+  assert(!await p.isVisible('#visit-help'));
+  assert(!await p.isVisible('#browser-guide'));
+  await p.waitForSelector('#browser-guide');
+  assert.match(await p.innerText('#guide-text'), /OPPO 软件商店.*在浏览器中打开/);
+  await p.tap('#browser-guide [data-copy]');
+  assert.equal(await p.evaluate(() => copied), 'https://tier0.cn/download/android/?store=oppo');
+  await shot(p, 'feishu-store-guide');
+  pass('Feishu with wv', 'blocked store retains manual choice');
+  await p.goto(site + '?store=honor');
+  await p.tap('#download-tier0');
+  await p.tap('#picker [data-family=honor]');
+  await p.tap('#visit-store');
+  await p.tap('dialog .close');
+  await p.waitForTimeout(2400);
+  assert(!await p.isVisible('dialog'));
+  pass('Feishu', 'closing cancels guide');
+  await p.goto(site + '?store=oppo');
+  await p.tap('#download-tier0');
+  await p.tap('#picker [data-family=oppo]');
+  await p.tap('#visit-store');
+  await p.tap('.back');
+  await p.tap('#picker [data-family=huawei]');
+  await p.waitForTimeout(2400);
+  assert.equal(await p.innerText('#dialog-title'), stores.huawei[1]);
+  pass('Feishu', 'changing store cancels guide');
+  await p.goto(site + '?store=xiaomi');
+  await p.tap('#download-tier0');
+  await p.tap('#picker [data-family=xiaomi]');
+  await p.tap('#visit-store');
+  assert.equal(await p.evaluate(() => clicked), stores.xiaomi[2]);
+  await p.waitForSelector('#browser-guide');
+  assert.match(await p.innerText('#guide-text'), /小米应用商店/);
+  pass('Feishu', 'blocked Xiaomi HTTPS guide');
+  await p.close();
+}
+async function firstPaint(b) {
+  for (const width of [390, 882]) {
+    const p = await page(b, {
+      viewport: {width, height: 844}, colorScheme: 'dark', isMobile: true, hasTouch: true,
+      userAgent: 'Mozilla/5.0 (Linux; Android 14; Xiaomi 14) AppleWebKit/537.36 Mobile Safari/537.36'
+    });
+    let unlock;
+    const gate = new Promise(resolve => { unlock = resolve; });
+    await p.route('**/scripts/download-android.js*', async route => {
+      await gate;
+      await route.continue();
+    });
+    await p.goto(site, { waitUntil: 'commit' });
+    await p.waitForSelector('#page-heading');
+    assert.equal(await p.locator('#stores .store-list').count(), 1);
+    assert(!await p.isVisible('#stores .store-list'));
+    assert(!await p.isVisible('#store-code'));
+    assert(!await p.isVisible('dialog'));
+    assert.deepEqual(await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme.split(' ').sort()), ['light', 'only']);
+    await p.waitForFunction(() => document.querySelector('link[href*="download-android.css"]').sheet !== null);
+    assert.equal(await p.locator('#stores').evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+    await shot(p, 'before-js-' + width);
+    unlock();
+    await p.waitForSelector('#recommendation');
+    assert.equal(await p.innerText('#dialog-title'), '小米应用商店');
+    assert.equal(await p.locator('dialog').evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    await p.tap('#recommendation .cancel');
+    assert(!await p.isVisible('#stores .store-list'));
+    pass(width, 'dark preference, delayed script, no store list flash');
+    await p.close();
+  }
+}
 async function desktop(b) {
   const p = await page(b);
   await p.goto(site);
@@ -405,6 +634,8 @@ async function desktop(b) {
   assert.equal(await p.getAttribute('#stores [aria-pressed=true]', 'data-family'), 'huawei');
   for (const width of [1490, 882, 701]) {
     await p.setViewportSize({ width, height: 940 });
+    await p.evaluate(() => document.fonts.ready);
+    assert(await p.locator('h1').evaluate(h => h.offsetHeight <= parseFloat(getComputedStyle(h).lineHeight) + 1), 'desktop heading wrap ' + width);
     assert(!(await p.isVisible('#open-tier0')));
     assert(!(await p.isVisible('dialog')));
     for (const [key, store] of Object.entries(stores)) {
@@ -428,7 +659,7 @@ async function desktop(b) {
 (async () => {
   const b = await chromium.launch({ channel: 'chrome', headless: true });
   try {
-    const results = await Promise.allSettled([interactive(b), devices(b), desktop(b)]);
+    const results = await Promise.allSettled([interactive(b), devices(b), desktop(b), firstPaint(b), copyGuide(b), feishuWebview(b)]);
     for (const r of results) if (r.status === 'rejected') errors.push(String(r.reason.stack));
     console.log('PASSED', checks.length, 'ERRORS', errors.length);
     if (out) fs.writeFileSync(out + '/results.json', JSON.stringify({ checks, errors }, null, 2));

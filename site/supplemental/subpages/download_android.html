@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><meta name="color-scheme" content="only light"><style data-tier0-light>:root{color-scheme:only light}</style>
   <meta charset="utf-8">
   <script data-tier0-canonical-route>if(location.pathname!=="/"&&location.pathname.endsWith("/")){history.replaceState(history.state,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)}</script>
   <script async src="/scripts/geo-guidance.v3.js"></script>
@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="/styles/layout-refinements.css?v=42">
   <link rel="stylesheet" href="/styles/navigation-hover.css?v=20261117-1">
   <link rel="stylesheet" href="/styles/site-fonts.css?v=20261117">
-  <link rel="stylesheet" href="/styles/download-android.css?v=20261216-5">
+  <link rel="stylesheet" href="/styles/download-android.css?v=20261216-9">
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261216-wechat-nav-size"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
   <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
-  <script type="module" src="/scripts/download-android.js?v=20261216-5"></script>
+  <script type="module" src="/scripts/download-android.js?v=20261216-12"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -59,11 +59,11 @@
           </svg>
           Android 客户端
         </div>
-        <h1 id="page-heading">下载 Tier0</h1>
+        <h1 id="page-heading">下载 Tier0 客户端</h1>
         <p class="description">在手机上使用团队应用，<span>查看工单进度，接收设备提醒。</span></p>
         <div class="options" id="stores">
           <p class="browser-tip" hidden>点击右上角的「···」，选择「在浏览器中打开」。</p>
-          <div class="store-list" role="group" aria-label="应用商店">
+          <div class="store-list" hidden role="group" aria-label="应用商店">
             <button data-store="华为应用市场" data-family="huawei"><span class="mark huawei" aria-hidden="true"></span>华为应用市场</button>
             <button data-store="小米应用商店" data-family="xiaomi"><span class="mark mi" aria-hidden="true"></span>小米应用商店</button>
             <button data-store="OPPO 软件商店" data-family="oppo" data-scan-label="请用 OPPO 手机扫码"><span class="mark oppo" aria-hidden="true"></span>OPPO 软件商店</button>
@@ -71,7 +71,7 @@
             <button data-store="荣耀应用市场" data-family="honor" data-scan-label="请用荣耀手机扫码"><span class="mark honor" aria-hidden="true"></span>荣耀应用市场</button>
           </div>
           <div class="download-link">
-            <figure id="store-code">
+            <figure id="store-code" hidden>
               <div class="code-frame">
                 <img class="qr" data-qr-family="huawei" src="/assets/android/qr-huawei.svg?v=20261216-3" alt="华为应用市场下载二维码" width="220" height="220">
                 <span class="scan-line" aria-hidden="true"></span>
@@ -84,9 +84,7 @@
               </figcaption>
             </figure>
             <a id="open-tier0" class="pick-store" hidden>打开 Tier0</a>
-            <p id="open-tip" role="status" hidden>未打开？请重试或下载应用。</p>
-            <button id="download-tier0" aria-haspopup="dialog" hidden>下载应用</button>
-            <button class="pick-store" data-open="picker" aria-haspopup="dialog" hidden>选择应用商店</button>
+            <button id="download-tier0" class="pick-store" data-open="picker" aria-haspopup="dialog" hidden>选择应用商店</button>
           </div>
           <noscript><p>在手机应用商店搜索 Tier0。</p></noscript>
         </div>
@@ -168,41 +166,35 @@
         <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       </div>
       <section id="installed" hidden>
-        <p id="installed-description">检测到你已安装 Tier0，是否打开应用？</p>
+        <p id="installed-description">这台手机已安装 Tier0，无需再次下载。</p>
         <div class="store-actions">
           <button class="cancel">取消</button>
-          <button id="choose-download" class="download-choice" hidden>下载</button>
-          <a id="confirm-open" class="store-action">打开</a>
+          <a id="confirm-open" class="store-action">打开 Tier0</a>
         </div>
       </section>
       <section id="browser-guide" hidden>
-        <p id="guide-text">点击右上角的「···」，选择「在浏览器中打开」，再打开或下载 Tier0。</p>
+        <p id="guide-text">点右上角的「···」，选择「在浏览器中打开」。没有这个选项？请复制链接，再粘贴到手机浏览器的地址栏打开。</p>
         <div class="store-actions">
           <button class="cancel">取消</button>
-          <button class="store-action" data-copy="url">复制链接</button>
+          <button class="store-action" data-copy="url"><svg aria-hidden="true"><use href="#copy"/></svg>复制链接</button>
         </div>
       </section>
       <section id="recommendation" hidden>
-        <p id="store-description">将打开<strong>Tier0</strong>详情页，请按提示安装。</p>
-        <div class="store-link">
-          <input type="url" readonly aria-label="下载链接" dir="ltr">
-          <button class="text-action" data-copy="url"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制链接</span></button>
-        </div>
+        <p id="store-description"></p>
         <div class="store-actions">
           <button class="cancel">取消</button>
-          <button id="share-store" class="store-action" data-copy="url" hidden><span aria-live="polite">复制链接</span></button>
-          <a id="visit-store" class="store-action">前往下载</a>
+          <button id="share-store" class="store-action" data-copy="url" hidden><svg aria-hidden="true"><use href="#copy"/></svg>复制链接</button>
+          <a id="visit-store" class="store-action">前往应用商店</a>
         </div>
-        <p id="device-help" role="status" hidden></p>
         <div id="visit-help" hidden>
-          <p>若商店未打开，请在商店中搜索</p>
+          <p id="search-in-store"></p>
           <div class="search-term">Tier0<button class="text-action" data-copy="name"><svg aria-hidden="true"><use href="#copy"/></svg>复制名称</button></div>
         </div>
       </section>
       <section id="picker" hidden>
-        <p id="picker-description">选择手机自带的应用商店，下载 Tier0。</p>
+        <p id="picker-description">选择这台手机上的应用商店，查看 Tier0。</p>
         <div class="picker-embedded" hidden>
-          <p>点击右上角的「···」，选择「在浏览器中打开」，或复制链接到手机浏览器。</p>
+          <p>点击右上角的「···」，选择「在浏览器中打开」。也可以复制链接，粘贴到手机浏览器的地址栏打开。</p>
           <button class="text-action" data-copy="url"><svg aria-hidden="true"><use href="#copy"/></svg>复制下载链接</button>
         </div>
         <a id="default-market" class="store-action" hidden>打开默认应用商店</a>
@@ -210,13 +202,12 @@
       </section>
       <section id="help" hidden>
         <h3>应用商店打不开？</h3>
-        <p>在微信等应用中，点击右上角的「···」，选择「在浏览器中打开」。也可以复制链接，粘贴到手机浏览器的地址栏。</p>
+        <p>如果你在微信中打开了本页，请点右上角的「···」，选择「在浏览器中打开」。也可以复制链接，粘贴到手机浏览器的地址栏打开。</p>
         <button class="text-action" data-copy="url"><svg aria-hidden="true"><use href="#copy"/></svg>复制下载链接</button>
         <h3>搜索不到 Tier0？</h3>
-        <p>确认输入的是 Tier0，最后一位是数字 0。若仍找不到，请尝试其他应用商店，或联系工作空间管理员。</p>
+        <p>请搜索 Tier0，最后一位是数字 0。如果仍找不到，请换一家应用商店，或联系工作空间管理员。</p>
         <button class="mobile-return" data-open="picker">选择应用商店</button>
       </section>
-      <p class="feedback" role="status"></p>
       <div class="fallback" hidden>
         <p>请长按或选中下方内容复制</p>
         <input readonly aria-label="手动复制">

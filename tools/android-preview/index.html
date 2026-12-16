@@ -205,7 +205,7 @@
           </select></label
         >
         <label
-          >扫码来源<select id="source">
+          >二维码来源（不决定商店）<select id="source">
             <option value="">统一下载页</option>
             <option value="huawei">华为</option>
             <option value="xiaomi">小米</option>
@@ -245,17 +245,17 @@
       frame.src = entry.href;
       const states = {
         installed: '已安装，等待确认打开',
-        missing: '未安装，点「下载」或尝试打开后返回下载选项',
-        unlinked: '已安装，浏览器未识别，可点「打开」',
+        missing: '未安装，提供商店下载选项',
+        unlinked: '浏览器未确认安装，仅显示「选择应用商店」',
         blocked: '已安装，模拟浏览器拦截',
         stale: '已安装，模拟打开失败',
-        unsupported: '无法确认安装状态，可打开或下载',
+        unsupported: '无法确认安装状态，仅显示「选择应用商店」',
         marketBlocked: '未安装，模拟商店无响应',
       };
       q('output').textContent =
         frame.dataset.model === 'iPhone'
           ? '点「选择应用商店」查看安卓下载方式'
-          : frame.dataset.env
+          : frame.dataset.env && frame.dataset.env !== 'Lark'
             ? '请按提示用系统浏览器打开'
             : states[frame.dataset.state];
       q('code').textContent = '';
