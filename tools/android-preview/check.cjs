@@ -84,14 +84,14 @@ async function interactive(b) {
     assert.equal(await l('#download-tier0').evaluate(el => getComputedStyle(el).backgroundColor),
       verified ? 'rgb(255, 255, 255)' : 'rgb(178, 237, 29)');
   }
-  async function confirm(f) {
+  async function confirm(f, web = false) {
     await wait('#recommendation');
     assert(!await l('#installed').isVisible());
     assert.equal(await l('.store-link').count(), 0);
     assert.equal(await l('#visit-store').innerText(), '前往应用商店');
-    assert((await l('#store-description').innerText()).includes(stores[f][1] + '中查看 Tier0'));
+    assert((await l('#store-description').innerText()).includes(stores[f][1] + (web ? '的 Tier0 详情页' : '中查看 Tier0')));
     assert.equal(await l('h2#dialog-title').innerText(), stores[f][1]);
-    assert.equal(await l('#visit-store').getAttribute('href'), stores[f][2]);
+    assert.equal(await l('#visit-store').getAttribute('href'), stores[f][web ? 3 : 2]);
     const d = await l('dialog').boundingBox(),
       v = await p.locator('iframe').boundingBox();
     assert(Math.abs(d.y + d.height / 2 - v.y - v.height / 2) < 2);
@@ -128,10 +128,19 @@ async function interactive(b) {
     await confirm(f);
     await click('#visit-store');
     assert(!await l('#visit-help').isVisible());
-    await wait('#visit-help .search-term');
+    if (f === 'oppo' || f === 'honor') {
+      const box = await l('dialog').boundingBox();
+      await l('#store-toast').filter({ hasText: '搜索 Tier0' }).waitFor();
+      assert.deepEqual(await l('dialog').boundingBox(), box);
+      assert(!await l('#visit-help').isVisible());
+      await shot(p, 'store-toast-' + f);
+    } else {
+      await wait('#visit-help .search-term');
+    }
     await result('商店未响应，请查看页面提示');
     await click('.back');
     await wait('#picker');
+    assert.equal(await l('#store-toast').textContent(), '');
     await click('#picker [data-family=oppo]');
     await confirm('oppo');
     await click('#recommendation .cancel');
@@ -173,8 +182,21 @@ async function interactive(b) {
   assert.equal(await l('#dialog-title').innerText(), '选择应用商店');
   await shot(p, 'chooser');
   await click('#picker [data-family=vivo]');
-  await confirm('vivo');
+  await confirm('vivo', true);
   pass('unknown', 'picker');
+  for (const model of ['SM-S9280', 'PHY110']) {
+    for (const f of ['huawei', 'xiaomi', 'vivo']) {
+      await setup(model, 'missing');
+      if (model === 'PHY110') await click('#recommendation .cancel');
+      await click('#download-tier0');
+      await click('#picker [data-family=' + f + ']');
+      await confirm(f, true);
+      await click('#visit-store');
+      await result('前往应用商店');
+      assert.equal(await p.innerText('code'), stores[f][3]);
+      pass(model, 'cross-brand web listing', f);
+    }
+  }
   await setup('PHY110', 'installed', 'Lark');
   await wait('#installed');
   assert(!await l('.browser-tip').isVisible());
@@ -409,8 +431,13 @@ async function devices(b) {
     await p.tap('#visit-store');
     assert.deepEqual(await p.evaluate(() => lastLink), [target, true, true]);
     assert.equal(await p.getByText('在网页中查看').count(), 0);
-    await p.tap('#visit-help [data-copy=name]');
-    assert.equal(await p.evaluate(() => copied), 'Tier0');
+    if (f === 'oppo' || f === 'honor') {
+      await p.getByText('未打开？请在' + (f === 'oppo' ? ' ' : '') + name + '搜索 Tier0。').waitFor();
+      await p.waitForSelector('#store-toast:empty', { state: 'attached' });
+    } else {
+      await p.tap('#visit-help [data-copy=name]');
+      assert.equal(await p.evaluate(() => copied), 'Tier0');
+    }
     assert.doesNotMatch(await p.innerText('dialog'), /已复制/);
     await fit(p);
     pass(f, 'touch targets and clipboard');
