@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="/styles/layout-refinements.css?v=42">
   <link rel="stylesheet" href="/styles/navigation-hover.css?v=20261117-1">
   <link rel="stylesheet" href="/styles/site-fonts.css?v=20261117">
-  <link rel="stylesheet" href="/styles/download-android.css?v=20261216-4">
+  <link rel="stylesheet" href="/styles/download-android.css?v=20261216-5">
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261216-wechat-nav-size"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
   <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
-  <script type="module" src="/scripts/download-android.js?v=20261216-4"></script>
+  <script type="module" src="/scripts/download-android.js?v=20261216-5"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -171,6 +171,7 @@
         <p id="installed-description">检测到你已安装 Tier0，是否打开应用？</p>
         <div class="store-actions">
           <button class="cancel">取消</button>
+          <button id="choose-download" class="download-choice" hidden>下载</button>
           <a id="confirm-open" class="store-action">打开</a>
         </div>
       </section>
@@ -194,7 +195,6 @@
         </div>
         <p id="device-help" role="status" hidden></p>
         <div id="visit-help" hidden>
-          <a class="text-action web-fallback" target="_blank" rel="noopener" hidden>在网页中查看<svg aria-hidden="true"><use href="#out"/></svg></a>
           <p>若商店未打开，请在商店中搜索</p>
           <div class="search-term">Tier0<button class="text-action" data-copy="name"><svg aria-hidden="true"><use href="#copy"/></svg>复制名称</button></div>
         </div>

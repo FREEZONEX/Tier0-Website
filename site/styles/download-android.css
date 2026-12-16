@@ -16,7 +16,7 @@ button, a { color: inherit; font: inherit; text-decoration: none; -webkit-tap-hi
 button { cursor: pointer; border: 0; padding: 0; background: none }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
 img { display: block }
-button svg:not(.mark), .store-list svg:not(.mark), .web-fallback svg, .store-visit svg {
+button svg:not(.mark), .store-list svg:not(.mark), .store-visit svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -507,15 +507,14 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
   border-radius: 6px;
   font-weight: 500;
 }
-.cancel { border: 1px solid #cdd2d5 }
-.cancel:hover { background: #f5f5f6 }
+.cancel, .download-choice { border: 1px solid #cdd2d5 }
+.cancel:hover, .download-choice:hover { background: #f5f5f6 }
 #default-market { margin-top: 14px }
 .store-action { background: var(--lime) }
 .store-action svg { width: 18px; height: 18px }
 .store-action:hover { background: #c5f44e }
 .store-action:active { background: #9bda11 }
 #visit-help, #device-help { margin-top: 14px }
-.web-fallback { margin: -8px 0 4px }
 #visit-help .search-term { margin: 6px 0 }
 @media (max-width: 360px) {
   #dialog-title:has(.mark) { font-size: 17px }

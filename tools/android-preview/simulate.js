@@ -5,7 +5,9 @@
   const ios = model === 'iPhone';
   const ua = ios
     ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148'
-    : 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 Chrome/141 Mobile Safari/537.36';
+    : model === 'SM-S9280'
+      ? 'Mozilla/5.0 (Linux; Android 14; SM-S9280) AppleWebKit/537.36 SamsungBrowser/27.0 Chrome/125 Mobile Safari/537.36'
+      : 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 Chrome/141 Mobile Safari/537.36';
   Object.defineProperties(navigator, {
     userAgent: { value: ua + ' ' + env },
     getInstalledRelatedApps: {
@@ -35,7 +37,7 @@
           a.href,
         );
       if (!intent) return report('地址有误', a.href);
-      if (state === 'installed') {
+      if (state === 'installed' || state === 'unlinked') {
         document.dispatchEvent(new Event('visibilitychange'));
         return report('已打开 Tier0', a.href);
       }
@@ -49,7 +51,7 @@
         return report('回退地址有误', fallback.href);
       report('未能唤起，显示下载选项', fallback.href);
       location.replace(fallback.href);
-    } else if (['visit-store', 'default-market'].includes(a.id) || a.matches('.web-fallback')) {
+    } else if (['visit-store', 'default-market'].includes(a.id)) {
       report(state === 'marketBlocked' ? '商店未响应，请查看页面提示' : '前往应用商店', a.href);
     }
   });
