@@ -49,8 +49,28 @@ export async function detectAndroidStore({ userAgent = '', userAgentData }) {
 
 const packageId = 'io.freezonex.tier0';
 
-// Web links encoded in the corresponding supplied QR images.
-// OPPO and HONOR use the Tier0 page with a fixed store parameter instead.
+// Only a verified positive match can justify saying Tier0 is installed.
+// Empty results can also mean that the site and installed build are not linked.
+export async function hasTier0(device) {
+  try {
+    const apps = await device.getInstalledRelatedApps?.();
+    return apps?.some(app => app.platform === 'play' && app.id === packageId) ?? false;
+  } catch {
+    return false;
+  }
+}
+
+// Expo registers the tier0 scheme. The root route handles login and workspace state.
+// Keep the browser fallback on this origin. Never forward untrusted query strings.
+export function tier0Intent(pageUrl, family) {
+  const fallback = new URL('/download/android/', pageUrl);
+  fallback.searchParams.set('download', '1');
+  if (Object.hasOwn(storeDestinations, family)) fallback.searchParams.set('store', family);
+  return 'intent:///#Intent;scheme=tier0;package=' + packageId +
+    ';S.browser_fallback_url=' + encodeURIComponent(fallback.href) + ';end';
+}
+
+// Desktop web listings. All QR codes go through the app-first page.
 export const storePages = {
   xiaomi: 'https://app.mi.com/details?id=' + packageId,
   vivo: 'https://h5coml.vivo.com.cn/h5coml/appdetail_h5/browser_v2/index.html?appId=5639315',

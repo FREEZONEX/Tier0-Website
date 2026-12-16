@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," /><title>Tier0 · Android 下载模拟</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        15px/1.6 system-ui,
+        sans-serif;
+      color: #081018;
+      background: #f4f5f6;
+    }
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 7vw, 120px);
+      min-height: 100dvh;
+      padding: 24px;
+    }
+    aside {
+      width: min(100%, 340px);
+    }
+    h1 {
+      font-size: 28px;
+      margin: 12px 0 4px;
+      letter-spacing: -1px;
+    }
+    p {
+      color: #52606b;
+      margin: 0 0 24px;
+    }
+    label {
+      display: block;
+      font-weight: 550;
+      font-size: 14px;
+    }
+    select,
+    button {
+      width: 100%;
+      height: 44px;
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #d3d7db;
+      border-radius: 7px;
+      padding: 0 12px;
+      margin: 6px 0 16px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      background: #b2ed1d;
+      border: none;
+    }
+    small {
+      display: block;
+      color: #52606b;
+    }
+    output {
+      display: block;
+      font-weight: 550;
+      border-top: 1px solid #d3d7db;
+      padding-top: 15px;
+    }
+    code {
+      font-size: 12px;
+      color: #536271;
+      overflow-wrap: anywhere;
+      display: block;
+      min-height: 54px;
+      margin-top: 8px;
+    }
+    article {
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 15px 46px #172f4919,
+        0 0 0 1px #d7dadd;
+      border-radius: 24px;
+      background: white;
+      width: min(390px, 100%);
+      height: clamp(580px, 90dvh, 844px);
+    }
+    iframe,
+    section {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    section {
+      position: absolute;
+      inset: 0;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    section[hidden] {
+      display: none;
+    }
+    section img {
+      border-radius: 14px;
+      max-height: calc(100% - 160px);
+      max-width: 90%;
+    }
+    section button {
+      width: 80%;
+      margin: 0;
+    }
+    strong {
+      font-size: 20px;
+    }
+    b {
+      font-size: 19px;
+      letter-spacing: -1px;
+    }
+    b span {
+      color: #639605;
+    }
+    #market {
+      width: 56px;
+      border-radius: 12px;
+    }
+    img[hidden] {
+      display: none;
+    }
+    @media (max-width: 799px) {
+      main {
+        flex-direction: column;
+        padding: 15px;
+        gap: 18px;
+      }
+      aside {
+        width: min(390px, 100%);
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 10px;
+      }
+      form button {
+        grid-column: span 2;
+      }
+      p {
+        margin-bottom: 12px;
+      }
+      select {
+        max-width: 100%;
+      }
+      label {
+        min-width: 0;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      code {
+        min-height: 0;
+      }
+    }
+  </style>
+  <main>
+    <aside>
+      <b>TIER <span>0</span></b>
+      <h1>安卓下载模拟</h1>
+      <p>选择手机和安装状态，切换打开方式。跳转仅供模拟，不会安装应用。</p>
+      <form>
+        <label
+          >手机型号<select id="model">
+            <option value="PHY110">OPPO · PHY110</option>
+            <option value="PGT-AN00">荣耀 · PGT-AN00</option>
+            <option value="EVR-AN00">华为 · EVR-AN00</option>
+            <option value="23127PN0CC">小米 · 23127PN0CC</option>
+            <option value="V2307A">vivo · V2307A</option>
+            <option value="K">未知安卓机型</option>
+            <option>iPhone</option>
+          </select></label
+        >
+        <label
+          >模拟条件<select id="state">
+            <option value="missing">未安装 Tier0</option>
+            <option value="installed">已安装 Tier0</option>
+            <option value="blocked">浏览器拦截唤起</option>
+            <option value="stale">打开失败，返回下载</option>
+            <option value="unsupported">无法检测安装状态</option>
+            <option value="marketBlocked">商店无法打开</option>
+          </select></label
+        >
+        <label
+          >打开方式<select id="env">
+            <option value="">系统浏览器</option>
+            <option value="MicroMessenger/8.0">微信</option>
+            <option value="wxwork/4">企业微信</option>
+            <option value="DingTalk">钉钉</option>
+            <option value="Lark">飞书</option>
+            <option value="QQ/8">QQ</option>
+          </select></label
+        >
+        <label
+          >扫码来源<select id="source">
+            <option value="">统一下载页</option>
+            <option value="huawei">华为</option>
+            <option value="xiaomi">小米</option>
+            <option value="oppo">OPPO</option>
+            <option value="vivo">vivo</option>
+            <option value="honor">荣耀</option>
+          </select></label
+        >
+        <button>重新体验</button>
+      </form>
+      <output aria-live="polite"></output><code></code><small id="note"></small>
+    </aside>
+    <article>
+      <iframe title="手机下载页" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+      <section hidden>
+        <small>模拟跳转结果</small><strong></strong
+        ><img id="launch" src="/assets/android/launchpad.svg" alt="应用启动台示意" /><img
+          id="market"
+          alt=""
+          hidden
+        /><button>返回下载页</button>
+      </section>
+    </article>
+  </main>
+  <script>
+    const q = (s) => document.querySelector(s),
+      frame = q('iframe'),
+      form = q('form'),
+      result = q('section');
+    function start() {
+      result.hidden = true;
+      for (const key of ['env', 'model', 'state']) frame.dataset[key] = q('#' + key).value;
+      const source = q('#source').value;
+      q('#note').textContent = '本地模拟安装状态和跳转结果，未连接真机。';
+      const entry = new URL('/download/android/', location.origin);
+      if (source) entry.searchParams.set('store', source);
+      frame.src = entry.href;
+      const states = {
+        installed: '已安装，等待确认打开',
+        missing: '未安装，显示下载选项',
+        blocked: '已安装，模拟浏览器拦截',
+        stale: '已安装，模拟打开失败',
+        unsupported: '无法确认安装状态，提供下载选项',
+        marketBlocked: '未安装，模拟商店无响应',
+      };
+      q('output').textContent =
+        frame.dataset.model === 'iPhone'
+          ? '点「选择应用商店」查看安卓下载方式'
+          : frame.dataset.env
+            ? '请按提示用系统浏览器打开'
+            : states[frame.dataset.state];
+      q('code').textContent = '';
+    }
+    form.onchange = start;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      start();
+    };
+    window.addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data?.action) return;
+      showResult(e.data.action, e.data.url);
+    });
+    function showResult(action, url) {
+      q('output').textContent = action;
+      q('code').textContent = url;
+      const open = action === '已打开 Tier0';
+      if (!open && action !== '前往应用商店') return;
+      const family = {
+        'app.mi.com': 'xiaomi',
+        'h5coml.vivo.com.cn': 'vivo',
+        'appgallery.huawei.com': 'huawei',
+        'appmarket:': 'huawei',
+        'oppomarket:': 'oppo',
+        'honormarket:': 'honor',
+        'vivomarket:': 'vivo',
+      };
+      const u = open ? null : new URL(url),
+        key = u && (family[u.hostname] || family[u.protocol]);
+      q('strong').textContent = open
+        ? '已打开 Tier0'
+        : ({
+            huawei: '华为应用市场',
+            oppo: 'OPPO 软件商店',
+            xiaomi: '小米应用商店',
+            vivo: 'vivo 应用商店',
+            honor: '荣耀应用市场',
+          }[key] || '系统应用商店') + ' · Tier0';
+      q('#launch').hidden = !open;
+      q('#market').hidden = open || !key;
+      if (key) q('#market').src = '/assets/android/logo-' + key + '.svg';
+      result.hidden = false;
+    }
+    q('section button').onclick = () => {
+      result.hidden = true;
+      q('output').textContent = '已返回下载页';
+    };
+    start();
+  </script>
+</html>
