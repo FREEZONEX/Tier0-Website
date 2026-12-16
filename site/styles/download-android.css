@@ -181,27 +181,11 @@ figcaption {
   text-align: center;
   color: var(--secondary);
   font-size: 15px;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 figcaption:has(.store-visit[hidden]) .scan-caption {
   color: var(--ink);
   font-weight: 500;
-}
-.store-handoff button {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.handoff-url {
-  width: 100%;
-  min-width: 0;
-  height: 1.5em;
-  padding: 0 4px;
-  font: inherit;
-  color: var(--ink);
-  border: 0;
-  border-radius: 4px;
 }
 .store-visit {
   display: inline-flex;
@@ -304,7 +288,6 @@ figcaption:has(.store-visit[hidden]) .scan-caption {
   .download-link { display: flex; flex-direction: column; align-items: center }
   .download-link figure { width: 100% }
   .code-frame { position: relative; overflow: hidden; background: white; border-radius: 10px }
-  .qr[src*=".png"] { image-rendering: pixelated }
 
   .scan-line {
     position: absolute;
@@ -532,7 +515,6 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
 .store-action:hover { background: #c5f44e }
 .store-action:active { background: #9bda11 }
 #visit-help, #device-help { margin-top: 14px }
-#embedded-description:not([hidden]) ~ p { display: none }
 .web-fallback { margin: -8px 0 4px }
 #visit-help .search-term { margin: 6px 0 }
 @media (max-width: 360px) {
@@ -596,6 +578,22 @@ h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px }
   border-radius: 6px;
   background: var(--lime);
 }
+#download-tier0 {
+  display: block;
+  margin: 4px auto 0;
+  min-height: 44px;
+  width: min(100%, 240px);
+  font-weight: 500;
+}
+#open-tier0:not([hidden]) ~ #download-tier0 { color: var(--secondary); font-size: 15px }
+.options #open-tier0[hidden] ~ #download-tier0 { background: var(--lime); border-radius: 6px; min-height: 48px }
+#open-tip { margin: 6px 0; color: var(--secondary); font-size: 14px }
+#installed .store-actions { margin-top: 22px }
+#dialog-title .tier0-icon {
+  background: url("/assets/android/builder-logo-dark.svg?v=20261216-1") center / contain no-repeat;
+  border-radius: 0;
+}
+#browser-guide .store-actions { margin-top: 20px }
 .options .pick-store:active { background: #a6e014 }
 @media (max-width: 700px) {
   .download-link figure, .options.enhanced .store-list { display: none }

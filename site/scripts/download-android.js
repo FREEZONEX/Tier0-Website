@@ -1,4 +1,4 @@
-import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePages } from './android-brand.js?v=20261215-4';
+import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePages, tier0Intent, hasTier0 } from './android-brand.js?v=20261216-3';
 
 (() => {
   const page = document.querySelector('.options');
@@ -20,18 +20,14 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   }
 
   const appleMobile = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = !appleMobile && (/\bAndroid\b/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android');
   const mobile = matchMedia('(max-width: 700px)');
-  const handset = navigator.userAgentData?.mobile || /iPhone|iPod/i.test(navigator.userAgent) ||
-    (/\bAndroid\b/i.test(navigator.userAgent) && /\bMobile\b/i.test(navigator.userAgent));
+  const handset = android || appleMobile || !!navigator.userAgentData?.mobile;
   const isPhone = () => mobile.matches || handset;
   const desktopList = page.querySelector('.store-list');
   const list = desktopList.cloneNode(true);
   const storeVisit = page.querySelector('.store-visit');
-  const handoff = page.querySelector('.store-handoff');
-  const copyHandoff = handoff.querySelector('button');
-  const handoffUrl = page.querySelector('.handoff-url');
-  const android = /\bAndroid\b/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android';
-  const embedded = /MicroMessenger|wxwork|DingTalk|Lark|Feishu|\bQQ\//i.test(navigator.userAgent);
+  const embedded = !appleMobile && /MicroMessenger|wxwork|DingTalk|Lark|Feishu|\bQQ\/|\bwv\b/i.test(navigator.userAgent);
 
   const frame = page.querySelector('.code-frame');
   const scan = frame.querySelector('.scan-line');
@@ -39,12 +35,12 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   const codes = new Map([[defaultCode.dataset.qrFamily, defaultCode]]);
   const caption = page.querySelector('.scan-caption');
   const choices = [...desktopList.querySelectorAll('button:enabled')];
-  const requested = new URLSearchParams(location.search).get('store');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('store');
   // QR links may specify a known store, never an arbitrary redirect URL.
   const preset = choices.find(row => row.dataset.family === requested);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let selected;
-  let activeUrl = downloadUrl;
   const storeLink = family => storePages[family] || downloadUrl + '?store=' + family;
 
   // Use separate images: a slow response must never leave the previous
@@ -55,8 +51,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       const code = new Image(220, 220);
       code.className = 'qr';
       code.alt = store + '下载二维码';
-      const format = storePages[family] ? 'png' : 'svg';
-      code.src = '/assets/android/qr-' + family + '.' + format + '?v=20261215-1';
+      code.src = '/assets/android/qr-' + family + '.svg?v=20261216-2';
       codes.set(family, code);
     }
     return codes.get(family);
@@ -68,7 +63,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     selected = row;
     const { family, store } = row.dataset;
     const webUrl = storePages[family];
-    activeUrl = storeLink(family);
     desktopList.style.setProperty('--selection', choices.indexOf(row));
     desktopList.classList.add('has-selection');
     desktopList.classList.toggle('is-switching', !!previous);
@@ -78,16 +72,13 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
 
     const qr = codeFor(row);
     if (!frame.contains(qr)) frame.querySelector('.qr').replaceWith(qr);
-    // Native-only stores can also open on Android tablets using this layout.
-    const destination = webUrl || (android && storeDestinations[family]);
-    storeVisit.hidden = !destination;
-    handoff.hidden = handoffUrl.hidden = true;
+    storeVisit.hidden = !webUrl;
     caption.hidden = false;
-    if (destination) {
-      storeVisit.href = destination;
-      storeVisit.target = webUrl ? '_blank' : '_self';
+    if (webUrl) {
+      storeVisit.href = webUrl;
+      storeVisit.target = '_blank';
       storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
-      caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
+      caption.textContent = '手机扫码打开或下载';
     } else {
       storeVisit.removeAttribute('href');
       storeVisit.removeAttribute('target');
@@ -113,32 +104,6 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       }
     }
   }
-
-  // A browser cannot tell us whether a native store opened. Offer a
-  // non-scanning fallback in place of the caption without another dialog.
-  storeVisit.addEventListener('click', () => {
-    if (storeVisit.hidden || storePages[selected.dataset.family]) return;
-    caption.hidden = handoffUrl.hidden = true;
-    copyHandoff.textContent = '复制手机链接';
-    handoff.firstElementChild.hidden = false;
-    handoff.hidden = false;
-  });
-  copyHandoff.addEventListener('click', async () => {
-    const url = activeUrl;
-    try {
-      await navigator.clipboard.writeText(url);
-      if (url !== activeUrl) return;
-      handoff.firstElementChild.hidden = true;
-      copyHandoff.textContent = '手机链接已复制';
-    } catch {
-      if (url !== activeUrl) return;
-      handoff.hidden = true;
-      handoffUrl.value = url;
-      handoffUrl.hidden = false;
-      handoffUrl.focus();
-      handoffUrl.select();
-    }
-  });
 
   for (const choice of choices) {
     choice.setAttribute('aria-controls', 'store-code');
@@ -171,8 +136,11 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       const copyStore = !copyName && recommendation.contains(button);
       const copyValue = () => {
         if (copyName) return 'Tier0';
+        if (button.closest('#browser-guide')) {
+          return preset ? downloadUrl + '?store=' + preset.dataset.family : downloadUrl;
+        }
         if (copyStore) return link.value;
-        return isPhone() && !preset ? downloadUrl : activeUrl;
+        return isPhone() && !preset ? downloadUrl : storeLink(selected.dataset.family);
       };
       const text = copyValue();
       clearFeedback();
@@ -209,17 +177,17 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   if (!dialog.showModal) return;
   const picker = document.getElementById('picker');
   const back = dialog.querySelector('.back');
-  const titles = { picker: '选择应用商店', help: '下载帮助' };
+  const titles = { 'browser-guide': '请在浏览器中打开', picker: '选择应用商店', help: '下载帮助' };
   const visit = document.getElementById('visit-store');
   const deviceHelp = document.getElementById('device-help');
   const visitHelp = document.getElementById('visit-help');
-  const embeddedHelp = document.getElementById('embedded-description');
   link.addEventListener('click', () => link.select());
   let lastStore;
   let canPrompt = performance.getEntriesByType('navigation')[0]?.type !== 'back_forward';
 
   function show(view) {
     canPrompt = false;
+    if (view === 'picker' && android && embedded) view = 'browser-guide';
     if (view === 'picker' && !isPhone()) {
       dialog.close();
       (selected || choices[0]).focus();
@@ -232,7 +200,13 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     back.hidden = view !== 'recommendation';
     const title = dialog.querySelector('h2');
     dialog.removeAttribute('aria-describedby');
-    if (view === 'recommendation') {
+    if (view === 'installed') {
+      dialog.setAttribute('aria-describedby', 'installed-description');
+      const icon = document.createElement('span');
+      icon.className = 'mark tier0-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      title.replaceChildren(icon, '打开 Tier0');
+    } else if (view === 'recommendation') {
       dialog.setAttribute('aria-describedby', 'store-description');
       const store = lastStore;
       const { family } = store.dataset;
@@ -240,15 +214,25 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       visitHelp.hidden = true;
       deviceHelp.hidden = true;
       deviceHelp.textContent = '';
-      // For native schemes, preserve the choice across the handoff to the system browser.
       const destination = storeDestinations[family];
-      link.value = embedded && !destination.startsWith('https:') ? downloadUrl + '?store=' + family : storeLink(family);
+      link.value = storeLink(family);
       link.scrollLeft = 0;
       // Use a web listing where available outside an Android system browser.
       const webUrl = storePages[family];
-      visit.href = (embedded || appleMobile) && webUrl ? webUrl : destination;
-      visit.setAttribute('aria-label', '前往' + store.dataset.store + '下载 Tier0');
-      embeddedHelp.hidden = !embedded || !!webUrl;
+      // iOS can browse web listings or share a link with an Android device.
+      const shareOnly = appleMobile && !webUrl;
+      if (appleMobile) {
+        document.getElementById('store-description').textContent = shareOnly
+          ? '复制下方链接，在安卓手机上打开并下载 Tier0。'
+          : '在应用商店网页中查看 Tier0 详情。';
+        recommendation.querySelector('.store-link button').hidden = shareOnly;
+        document.getElementById('share-store').hidden = !shareOnly;
+        visit.hidden = shareOnly;
+        visit.textContent = '查看商店网页';
+      }
+      if (shareOnly) visit.removeAttribute('href');
+      else visit.href = !android && webUrl ? webUrl : destination;
+      visit.setAttribute('aria-label', appleMobile ? '查看' + store.dataset.store + '网页' : '前往' + store.dataset.store + '下载 Tier0');
       const fallback = recommendation.querySelector('.web-fallback');
       fallback.hidden = !webUrl || webUrl === visit.href;
       if (fallback.hidden) fallback.removeAttribute('href');
@@ -263,7 +247,9 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     if (target === lastStore) target.scrollIntoView({ block: 'nearest' });
   }
 
-  document.getElementById('picker-description').hidden = embedded;
+  const pickerDescription = document.getElementById('picker-description');
+  pickerDescription.hidden = embedded;
+  if (appleMobile) pickerDescription.textContent = '选择应用商店，查看安卓下载方式。';
   const browserGuide = picker.querySelector('.picker-embedded');
   browserGuide.hidden = !embedded;
   browserGuide.after(list);
@@ -287,8 +273,8 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   });
 
   function recommend(family) {
-    if (!canPrompt || dialog.open || !isPhone()) return;
-    const store = list.querySelector(`[data-family="${family}"]:enabled`);
+    if (dialog.open || !isPhone()) return;
+    const store = family && list.querySelector(`[data-family="${family}"]:enabled`);
     if (!store) {
       if (android && !embedded) {
         const defaultMarket = document.getElementById('default-market');
@@ -303,8 +289,8 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   }
 
   visit.addEventListener('click', event => {
-    // iOS cannot handle an Android-only store URI. Keep the share link available.
-    if (appleMobile && !visit.href.startsWith('https:')) {
+    if (appleMobile) return;
+    if (!android && !visit.href.startsWith('https:')) {
       event.preventDefault();
       deviceHelp.hidden = false;
       deviceHelp.textContent = '请用安卓手机扫码，或将上方链接复制到安卓手机打开。';
@@ -353,19 +339,76 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     } else if (!handset) promptOnEntry();
   });
 
-  function promptOnEntry() {
-    if (!canPrompt || !isPhone()) return;
-    if (preset) recommend(preset.dataset.family);
-    else {
-      // Do not hold up the picker on a slow model hint or device table.
-      const timeout = setTimeout(() => recommend(null), 650);
-      detectAndroidStore(navigator).catch(() => null).then(family => {
-        clearTimeout(timeout);
-        recommend(family);
-      });
+  const openApp = document.getElementById('open-tier0');
+  const download = document.getElementById('download-tier0');
+  let attempt = 0;
+  // Resolve the model while checking installation. If device info is unavailable,
+  // use an explicit QR choice or the picker. Do not switch a dialog mid-use.
+  const detectedFamily = android && !embedded ? detectAndroidStore(navigator).catch(() => null) : null;
+  async function within(promise, limit, fallback) {
+    let timer;
+    const timeout = new Promise(resolve => { timer = setTimeout(resolve, limit, fallback); });
+    try {
+      return await Promise.race([promise, timeout]);
+    } finally {
+      clearTimeout(timer);
     }
   }
-  promptOnEntry();
+
+  async function offerDownload(automatic) {
+    const current = ++attempt;
+    const match = await within(detectedFamily, 1200, null);
+    if (attempt !== current || (automatic && !canPrompt) || document.hidden) return;
+    recommend(match || preset?.dataset.family);
+  }
+
+  if (android) {
+    page.querySelector('[data-open="picker"]').hidden = true;
+    if (embedded) {
+      download.textContent = '打开或下载 Tier0';
+      download.addEventListener('click', () => show('browser-guide'));
+    } else {
+      // The OS resolves the package on a user gesture. No timeout can prove
+      // that the app is absent. Users can still download if intents are blocked.
+      openApp.href = tier0Intent(location.href, preset?.dataset.family);
+      openApp.hidden = false;
+      const tip = document.getElementById('open-tip');
+      let reminder;
+      function clearReminder() {
+        ++attempt;
+        clearTimeout(reminder);
+        tip.hidden = true;
+      }
+      const confirmOpen = document.getElementById('confirm-open');
+      confirmOpen.href = openApp.href;
+      function onLaunch() {
+        if (dialog.open) dialog.close();
+        clearReminder();
+        // Only show a hint on the same visible page. Never navigate on a timer.
+        reminder = setTimeout(() => { tip.hidden = false; }, 1800);
+      }
+      openApp.addEventListener('click', onLaunch);
+      confirmOpen.addEventListener('click', onLaunch);
+      document.addEventListener('visibilitychange', clearReminder);
+      window.addEventListener('pagehide', clearReminder);
+      download.addEventListener('click', clearReminder);
+      download.addEventListener('click', () => offerDownload(false));
+    }
+    download.hidden = false;
+  }
+
+  async function promptOnEntry() {
+    if (!canPrompt || !isPhone() || appleMobile) return;
+    if (android && embedded) return show('browser-guide');
+    if (!android) return recommend(preset?.dataset.family);
+    // A failed intent comes back here with download=1. Do not reopen the same prompt.
+    const installed = params.get('download') !== '1' && await within(hasTier0(navigator), 800, false);
+    if (!canPrompt || dialog.open || document.hidden) return;
+    if (installed) show('installed');
+    else offerDownload(true);
+  }
+  if (document.hidden) document.addEventListener('visibilitychange', promptOnEntry, { once: true });
+  else promptOnEntry();
 })();
 
 // The three cards are the controls. A tap on the front cycles it to the back.
