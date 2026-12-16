@@ -356,7 +356,7 @@ function $() {
         },
         fHDmqdJOv: {
           elements: {},
-          page: x(() => import("./5hhCxmHIav3ERnTqsgR9QVEaVxEM1I4aQ7FHfVKcXdE.6UV5oRvN.mjs?v=20261207-cn-website-policy")),
+          page: x(() => import("./5hhCxmHIav3ERnTqsgR9QVEaVxEM1I4aQ7FHfVKcXdE.6UV5oRvN.mjs?v=20261215-policy-email-links")),
           path: `/policy`,
         },
         q61sgHWli: {
@@ -376,12 +376,12 @@ function $() {
         },
         KJSVessEO: {
           elements: {},
-          page: x(() => import("./HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs?v=20261207-policy-date-monthly")),
+          page: x(() => import("./HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs?v=20261216-policy-android")),
           path: `/tier0-policy`,
         },
         QF1mELLnB: {
           elements: {},
-          page: x(() => import("./lP8ht8iEj0nEFn7bvJS1M4CaHlE_xcHyWSlmwHW9Xzg.DAVA9_5q.mjs?v=20261207-terms-contact-label")),
+          page: x(() => import("./lP8ht8iEj0nEFn7bvJS1M4CaHlE_xcHyWSlmwHW9Xzg.DAVA9_5q.mjs?v=20261215-policy-email-links")),
           path: `/terms`,
         },
         sbQ_pJmt8: {

@@ -69,7 +69,7 @@ function Ce(e) {
 var I;
 function L() {
   return (L = e(() => {
-    (_(), (I = { AYmst8Nt3: new w(() => import("./KJSVessEO-0.BeXUQ5-G.mjs?v=20261116-migration-v2")) }));
+    (_(), (I = { AYmst8Nt3: new w(() => import("./KJSVessEO-0.BeXUQ5-G.mjs?v=20261215-policy-email-links")) }));
   }))();
 }
 var R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $;
@@ -232,7 +232,7 @@ function we() {
                                       style: { "--framer-text-color": `rgba(9, 9, 9, 0.6)` },
                                       children: [
                                         /*#__PURE__*/ c(`strong`, { children: `最后更新时间：` }),
-                                        `2026年12月7日`,
+                                        `2026年12月16日`,
                                       ],
                                     }),
                                   }),
@@ -437,7 +437,7 @@ function we() {
                                                               style: {
                                                                 "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
                                                               },
-                                                              children: `账户注册：姓名、工作邮箱、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。`,
+                                                              children: `账户注册：姓名、工作邮箱或手机号码、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。使用手机号码注册或登录时，我们会向该号码发送短信验证码，用于验证您的身份。`,
                                                             }),
                                                           }),
                                                           /*#__PURE__*/ c(`li`, {
@@ -549,7 +549,7 @@ function we() {
                                                         style: {
                                                           "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
                                                         },
-                                                        children: `如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。`,
+                                                        children: ["如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。", c("br", {}), "如果您使用微信登录，经您在微信内授权后，我们会从微信获得您的微信账号标识（OpenID、UnionID）、昵称和头像，用于创建或登录您的 Tier0 账号。"],
                                                       }),
                                                       /*#__PURE__*/ c(`p`, {
                                                         dir: `auto`,
@@ -1075,6 +1075,7 @@ function we() {
                                               }),
                                             ],
                                           }),
+                                          androidPermissionsDisclosure("p"),
                                           androidSdkDisclosure("p"),
                                           /*#__PURE__*/ l(`li`, {
                                             "data-preset-tag": `p`,
@@ -1099,19 +1100,8 @@ function we() {
                                                 dir: `auto`,
                                                 style: { "--framer-text-color": `rgb(51, 51, 51)` },
                                                 children: [
-                                                  /*#__PURE__*/ c(`li`, {
-                                                    "data-preset-tag": `p`,
-                                                    style: {
-                                                      "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
-                                                    },
-                                                    children: /*#__PURE__*/ c(`p`, {
-                                                      dir: `auto`,
-                                                      style: {
-                                                        "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
-                                                      },
-                                                      children: `电子邮箱：privacypolicy@tier0.dev`,
-                                                    }),
-                                                  }),
+                                                  policyEmail("支持邮箱：", "support@freezonex.io"),
+                                                  policyEmail("隐私咨询邮箱：", "privacy@freezonex.io"),
                                                   /*#__PURE__*/ c(`li`, {
                                                     "data-preset-tag": `p`,
                                                     children: /*#__PURE__*/ c(`p`, {
@@ -1119,7 +1109,7 @@ function we() {
                                                       style: {
                                                         "--framer-text-color": `rgb(51, 51, 51)`,
                                                       },
-                                                      children: `地址：1 Fusionpolis Link #03-03/03-04, Nexus at One-North, Singapore 138542`,
+                                                      children: `联系地址：浙江省杭州市西湖区云谷中心A2-1302`,
                                                     }),
                                                   }),
                                                 ],
@@ -1321,7 +1311,7 @@ function we() {
                                                               style: {
                                                                 "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
                                                               },
-                                                              children: `账户注册：姓名、工作邮箱、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。`,
+                                                              children: `账户注册：姓名、工作邮箱或手机号码、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。使用手机号码注册或登录时，我们会向该号码发送短信验证码，用于验证您的身份。`,
                                                             }),
                                                           }),
                                                           /*#__PURE__*/ c(`li`, {
@@ -1433,7 +1423,7 @@ function we() {
                                                         style: {
                                                           "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
                                                         },
-                                                        children: `如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。`,
+                                                        children: ["如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。", c("br", {}), "如果您使用微信登录，经您在微信内授权后，我们会从微信获得您的微信账号标识（OpenID、UnionID）、昵称和头像，用于创建或登录您的 Tier0 账号。"],
                                                       }),
                                                       /*#__PURE__*/ c(`p`, {
                                                         dir: `auto`,
@@ -1959,6 +1949,7 @@ function we() {
                                               }),
                                             ],
                                           }),
+                                          androidPermissionsDisclosure("p"),
                                           androidSdkDisclosure("p"),
                                           /*#__PURE__*/ l(`li`, {
                                             "data-preset-tag": `p`,
@@ -1983,19 +1974,8 @@ function we() {
                                                 dir: `auto`,
                                                 style: { "--framer-text-color": `rgb(51, 51, 51)` },
                                                 children: [
-                                                  /*#__PURE__*/ c(`li`, {
-                                                    "data-preset-tag": `p`,
-                                                    style: {
-                                                      "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
-                                                    },
-                                                    children: /*#__PURE__*/ c(`p`, {
-                                                      dir: `auto`,
-                                                      style: {
-                                                        "--framer-text-color": `var(--token-ea08e036-790b-4312-a476-c04f2b22e5f0, rgb(5, 11, 20))`,
-                                                      },
-                                                      children: `电子邮箱：privacypolicy@tier0.dev`,
-                                                    }),
-                                                  }),
+                                                  policyEmail("支持邮箱：", "support@freezonex.io"),
+                                                  policyEmail("隐私咨询邮箱：", "privacy@freezonex.io"),
                                                   /*#__PURE__*/ c(`li`, {
                                                     "data-preset-tag": `p`,
                                                     children: /*#__PURE__*/ c(`p`, {
@@ -2003,7 +1983,7 @@ function we() {
                                                       style: {
                                                         "--framer-text-color": `rgb(51, 51, 51)`,
                                                       },
-                                                      children: `地址：1 Fusionpolis Link #03-03/03-04, Nexus at One-North, Singapore 138542`,
+                                                      children: `联系地址：浙江省杭州市西湖区云谷中心A2-1302`,
                                                     }),
                                                   }),
                                                 ],
@@ -2202,7 +2182,7 @@ function we() {
                                                             style: {
                                                               "--framer-text-color": `rgb(51, 51, 51)`,
                                                             },
-                                                            children: `账户注册：姓名、工作邮箱、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。`,
+                                                            children: `账户注册：姓名、工作邮箱或手机号码、公司名称和身份验证凭证（经过哈希处理的密码或 SSO 令牌）。使用手机号码注册或登录时，我们会向该号码发送短信验证码，用于验证您的身份。`,
                                                           }),
                                                         }),
                                                         /*#__PURE__*/ c(`li`, {
@@ -2308,7 +2288,7 @@ function we() {
                                                       style: {
                                                         "--framer-text-color": `rgb(51, 51, 51)`,
                                                       },
-                                                      children: `如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。`,
+                                                      children: ["如果您通过 AWS Marketplace 等合作伙伴渠道订阅 Tier0，我们可能会从这些合作伙伴处收到相关信息。", c("br", {}), "如果您使用微信登录，经您在微信内授权后，我们会从微信获得您的微信账号标识（OpenID、UnionID）、昵称和头像，用于创建或登录您的 Tier0 账号。"],
                                                     }),
                                                     /*#__PURE__*/ c(`p`, {
                                                       dir: `auto`,
@@ -2834,6 +2814,7 @@ function we() {
                                             }),
                                           ],
                                         }),
+                                        androidPermissionsDisclosure("h5"),
                                         androidSdkDisclosure("h5"),
                                         /*#__PURE__*/ l(`li`, {
                                           "data-preset-tag": `h5`,
@@ -2860,6 +2841,8 @@ function we() {
                                               dir: `auto`,
                                               style: { "--framer-text-color": `rgb(51, 51, 51)` },
                                               children: [
+                                                policyEmail("支持邮箱：", "support@freezonex.io"),
+                                                policyEmail("隐私咨询邮箱：", "privacy@freezonex.io"),
                                                 /*#__PURE__*/ c(`li`, {
                                                   "data-preset-tag": `p`,
                                                   children: /*#__PURE__*/ c(`p`, {
@@ -2867,17 +2850,7 @@ function we() {
                                                     style: {
                                                       "--framer-text-color": `rgb(51, 51, 51)`,
                                                     },
-                                                    children: `电子邮箱：privacypolicy@tier0.dev`,
-                                                  }),
-                                                }),
-                                                /*#__PURE__*/ c(`li`, {
-                                                  "data-preset-tag": `p`,
-                                                  children: /*#__PURE__*/ c(`p`, {
-                                                    dir: `auto`,
-                                                    style: {
-                                                      "--framer-text-color": `rgb(51, 51, 51)`,
-                                                    },
-                                                    children: `地址：1 Fusionpolis Link #03-03/03-04, Nexus at One-North, Singapore 138542`,
+                                                    children: `联系地址：浙江省杭州市西湖区云谷中心A2-1302`,
                                                   }),
                                                 }),
                                               ],
@@ -3172,7 +3145,7 @@ we();
 export { $ as __FramerMetadata__, Q as default, H as queryParamNames };
 //# sourceMappingURL=HE4Fm_ND0hZLxnMnHOpYi--wVPVmnNcYXS2taZrhj0k.l-79RHFU.mjs.map
 
-const androidPushSdks = [
+const androidSdks = [
   [
     "阿里云移动推送 SDK（EMAS）",
     "由阿里云计算有限公司提供，集成版本为 3.10.1。适用设备为全部安卓设备。",
@@ -3214,6 +3187,13 @@ const androidPushSdks = [
     "在 vivo / iQOO 设备上通过系统通道推送通知。使用场景为App 不在前台或被关闭时接收通知。",
     "处理的信息包括设备标识符、推送 RegId、设备型号、系统版本、应用包名与版本、网络类型。",
     "https://dev.vivo.com.cn/documentCenter/doc/878"
+  ],
+  [
+    "微信 OpenSDK",
+    "由深圳市腾讯计算机系统有限公司提供，集成版本为 6.8.34。适用设备为全部安卓设备。",
+    "提供微信登录。使用场景为您在登录页选择微信登录时，打开微信完成授权。",
+    "处理的信息包括设备上微信 App 的安装状态；经您在微信内授权后，微信向我们提供您的微信账号标识（OpenID、UnionID）、昵称和头像。",
+    "https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8"
   ]
 ];
 
@@ -3223,12 +3203,12 @@ function androidSdkDisclosure(heading) {
     "data-preset-tag": heading,
     children: [
       c(heading, { dir: "auto", children: c("strong", { children: "第三方 SDK 共享清单" }) }),
-      paragraph("为向您发送消息通知，Tier0 国内安卓版 1.0.4（包名 io.freezonex.tier0）接入以下推送 SDK。我们在您同意本政策后才初始化相关 SDK。厂商推送 SDK 仅在对应品牌设备上启用。"),
+      paragraph("为向您发送消息通知和提供微信登录，Tier0 国内安卓版 1.0.4（包名 io.freezonex.tier0）接入以下第三方 SDK。我们在您同意本政策后才初始化相关 SDK。厂商推送 SDK 仅在对应品牌设备上启用，微信 OpenSDK 仅在您选择微信登录时调用。"),
       l("ul", {
         className: "cn-sdk-list",
         role: "list",
         dir: "auto",
-        children: androidPushSdks.map(([name, provider, usage, data, href]) => l("li", {
+        children: androidSdks.map(([name, provider, usage, data, href]) => l("li", {
           "data-preset-tag": "p",
           children: [
             c("p", { dir: "auto", children: c("strong", { children: name }) }),
@@ -3236,11 +3216,38 @@ function androidSdkDisclosure(heading) {
             paragraph(usage),
             paragraph(data),
             c("p", { dir: "auto", children: c("a", {
-              href, target: "_blank", rel: "noopener noreferrer", children: "查看" + name + "的隐私说明"
+              href, target: "_blank", rel: "noopener noreferrer", children: "查看" + name + (name === "微信 OpenSDK" ? " " : "") + "的隐私说明"
             }) })
           ]
         }, name))
       })
     ]
   }, "android-push-sdks");
+}
+
+function policyEmail(label, email) {
+  return c("li", {
+    "data-preset-tag": "p",
+    children: l("p", { dir: "auto", children: [label, c("a", { href: "mailto:" + email, children: email })] })
+  });
+}
+
+function androidPermissionsDisclosure(heading) {
+  return l("li", {
+    "data-preset-tag": heading,
+    children: [
+      c(heading, { dir: "auto", children: c("strong", { children: "App 权限使用说明" }) }),
+      c("p", { dir: "auto", children: "Tier0 国内安卓版仅在您使用对应功能时申请以下权限。您可以拒绝授权，也可以随时在系统设置中关闭；拒绝后仅对应功能无法使用，不影响其他功能。" }),
+      c("ul", {
+        className: "cn-permissions-list",
+        dir: "auto",
+        children: [
+          "相机：在您打开的工作空间应用需要扫码、拍照或录像时使用。",
+          "麦克风：在您打开的工作空间应用需要录音或录像时使用。",
+          "位置信息：在您打开的工作空间应用请求位置时使用，例如记录巡检地点。",
+          "通知：用于向您展示消息通知。"
+        ].map(text => c("li", { "data-preset-tag": "p", children: c("p", { dir: "auto", children: text }) }, text))
+      })
+    ]
+  }, "android-permissions");
 }
