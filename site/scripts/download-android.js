@@ -349,24 +349,37 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     show('recommendation');
   }
 
-  visit.addEventListener('click', () => {
-    if (!android || feishu) return;
+  const nativeOnlyMessage = family => family === 'oppo'
+    ? '非 OPPO 手机无法跳转，请使用 OPPO 手机打开。'
+    : '非荣耀手机无法跳转，请使用荣耀手机打开。';
+
+  visit.addEventListener('click', event => {
+    if (!android) return;
+    const { family, store } = lastStore.dataset;
+    if (!storePages[family] && deviceFamily && deviceFamily !== family) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      stopWaiting();
+      showToast(storeToast, nativeOnlyMessage(family));
+      return;
+    }
+    if (feishu) return;
     stopWaiting();
     clearToast();
     // A tap is not a failure. Only offer manual search if we are still here.
+    const delay = visit.protocol === 'https:' ? 3500 : (!storePages[family] && !deviceFamily ? 800 : 1800);
     launchTimer = setTimeout(() => {
       launchTimer = undefined;
       if (document.hidden || !dialog.open || recommendation.hidden) return;
-      const { family, store } = lastStore.dataset;
       if (!storePages[family]) {
         showToast(storeToast, deviceFamily === family
           ? '未打开？请在' + (family === 'oppo' ? ' ' : '') + store + '搜索 Tier0。'
-          : '未打开？请返回选择其他应用商店。');
+          : nativeOnlyMessage(family));
         return;
       }
       visitHelp.hidden = false;
       visitHelp.scrollIntoView({ block: 'nearest' });
-    }, visit.protocol === 'https:' ? 3500 : 1800);
+    }, delay);
   });
 
   document.querySelectorAll('[data-open]').forEach(button => {
