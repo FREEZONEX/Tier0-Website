@@ -20,6 +20,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
   const list = desktopList.cloneNode(true);
   list.hidden = false;
   const storeVisit = page.querySelector('.store-visit');
+  const storeCopy = page.querySelector('.store-copy');
   // Feishu's Android user agent can also include the generic WebView marker.
   const feishu = android && /Lark|Feishu/i.test(navigator.userAgent);
   const embedded = !appleMobile && !feishu && /MicroMessenger|wxwork|DingTalk|Lark|Feishu|\bQQ\/|\bwv\b/i.test(navigator.userAgent);
@@ -49,7 +50,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
       const code = new Image(220, 220);
       code.className = 'qr';
       code.alt = store + '下载二维码';
-      code.src = '/assets/android/qr-' + family + '.svg?v=20261216-2';
+      code.src = '/assets/android/qr-' + family + '.svg?v=20261217-1';
       codes.set(family, code);
     }
     return codes.get(family);
@@ -71,17 +72,19 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     const qr = codeFor(row);
     if (!frame.contains(qr)) frame.querySelector('.qr').replaceWith(qr);
     storeVisit.hidden = !webUrl;
+    if (storeCopy) storeCopy.hidden = !!webUrl;
     caption.hidden = false;
     if (webUrl) {
       storeVisit.href = webUrl;
       storeVisit.target = '_blank';
       storeVisit.setAttribute('aria-label', '前往' + store + '下载 Tier0');
-      caption.textContent = '手机扫码打开或下载';
+      caption.textContent = (/^[a-z]/i.test(store) ? '扫码前往 ' : '扫码前往') + store;
     } else {
       storeVisit.removeAttribute('href');
       storeVisit.removeAttribute('target');
       storeVisit.removeAttribute('aria-label');
       caption.textContent = row.dataset.scanLabel || '请用手机扫码下载';
+      if (storeCopy) storeCopy.setAttribute('aria-label', '复制' + store + '下载链接');
     }
 
     if (animate && !reduceMotion.matches && qr.animate) {
@@ -229,6 +232,16 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     toast.textContent = '';
     storeToast.textContent = '';
   }
+
+  storeCopy?.addEventListener('click', async () => {
+    const text = storeLink(selected.dataset.family);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(toast, '已复制链接');
+    } catch {
+      showToast(toast, '未复制，请用手机扫码');
+    }
+  });
 
   function onOpenApp() {
     if (dialog.open) dialog.close();
@@ -441,7 +454,8 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     const entry = firstVisit && canPrompt;
     firstVisit = false;
     if (!canLaunch) {
-      if (!entry || !isPhone() || appleMobile) return;
+      if (!entry || !isPhone()) return;
+      if (appleMobile) return show('picker');
       if (android && embedded) browserPrompt(preset?.dataset.family);
       return;
     }
@@ -460,7 +474,7 @@ import { defaultStoreDestination, detectAndroidStore, storeDestinations, storePa
     if (verified) return show('installed');
 
     const family = await within(model, 1200, null);
-    if (current === checkId && canPrompt && !document.hidden && (family || launchFailed)) {
+    if (current === checkId && canPrompt && !document.hidden) {
       recommend(family);
     }
   }

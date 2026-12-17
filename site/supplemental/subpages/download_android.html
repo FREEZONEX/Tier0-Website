@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="/styles/layout-refinements.css?v=42">
   <link rel="stylesheet" href="/styles/navigation-hover.css?v=20261117-1">
   <link rel="stylesheet" href="/styles/site-fonts.css?v=20261117">
-  <link rel="stylesheet" href="/styles/download-android.css?v=20261216-17">
+  <link rel="stylesheet" href="/styles/download-android.css?v=20261217-2">
   <script defer src="/scripts/contact-links.js?v=20261130-contact"></script>
   <script defer src="/scripts/subscription-links.js?v=20261216-wechat-nav-size"></script>
   <script defer src="/scripts/navigation-consistency.js?v=20261204-footer3"></script>
   <link rel="modulepreload" href="/scripts/android-models.js?v=20261215-2" media="(max-width: 700px)">
-  <script type="module" src="/scripts/download-android.js?v=20261216-17"></script>
+  <script type="module" src="/scripts/download-android.js?v=20261217-1"></script>
   <script type="module" src="/scripts/site-navigation.js?v=20261215-2"></script>
 </head>
 <body>
@@ -30,8 +30,8 @@
     <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
   </svg>
 
-  <div class="download-page">
-    <header id="main" class="site-header">
+  <div id="main" class="download-page">
+    <header class="site-header">
       <div class="header-fallback">
         <a href="/" aria-label="Tier0 官网"><img src="/assets/mes/tier0-logo-black.svg" alt="Tier0" width="80" height="20"></a>
         <nav aria-label="官网导航">
@@ -73,14 +73,17 @@
           <div class="download-link">
             <figure id="store-code" hidden>
               <div class="code-frame">
-                <img class="qr" data-qr-family="huawei" src="/assets/android/qr-huawei.svg?v=20261216-3" alt="华为应用市场下载二维码" width="220" height="220">
+                <img class="qr" data-qr-family="huawei" src="/assets/android/qr-huawei.svg?v=20261217-1" alt="华为应用市场下载二维码" width="220" height="220">
                 <span class="scan-line" aria-hidden="true"></span>
               </div>
               <figcaption aria-live="polite" aria-atomic="true">
-                <span class="scan-caption">手机扫码打开或下载</span>
+                <span class="scan-caption">扫码前往华为应用市场</span>
                 <a class="store-visit" rel="noopener noreferrer" hidden>
                   前往应用商店<svg aria-hidden="true"><use href="#out"/></svg>
                 </a>
+                <button type="button" class="store-copy" hidden>
+                  <svg aria-hidden="true"><use href="#copy"/></svg>复制链接
+                </button>
               </figcaption>
             </figure>
             <a id="open-tier0" class="pick-store" hidden>打开 Tier0</a>
