@@ -148,11 +148,12 @@ async function interactive(b) {
     pass(f, 'market blocked, switch and cancel');
     await setup(f === 'honor' ? 'SM-S9280' : 'K', 'missing', '', f);
     assert.equal(await p.innerText('code'), '');
-    await p.waitForTimeout(150);
-    await actions(false);
-    assert(!await l('dialog').isVisible());
+    await wait('#picker');
+    assert(!await l('#recommendation').isVisible());
     if (f === 'honor') await shot(p, 'samsung-honor');
-    pass(f, 'unmatched phone ignores QR brand');
+    await click('dialog .close');
+    await actions(false);
+    pass(f, 'unmatched phone opens picker instead of QR brand');
     await setup(model, 'blocked');
     await click('#confirm-open');
     await result('浏览器未响应，请点「选择应用商店」');
@@ -175,7 +176,6 @@ async function interactive(b) {
     pass(f, 'blocked, manual download');
   }
   await setup('K', 'missing');
-  await click('#download-tier0');
   await wait('#picker');
   assert.equal(await l('#default-market').getAttribute('href'), 'market://details?id=' + pkg);
   assert.equal(await l('#picker [data-family]').count(), 5);
@@ -187,8 +187,12 @@ async function interactive(b) {
   for (const model of ['SM-S9280', 'PHY110']) {
     for (const f of ['huawei', 'xiaomi', 'vivo']) {
       await setup(model, 'missing');
-      if (model === 'PHY110') await click('#recommendation .cancel');
-      await click('#download-tier0');
+      if (model === 'PHY110') {
+        await click('#recommendation .cancel');
+        await click('#download-tier0');
+      } else {
+        await wait('#picker');
+      }
       await click('#picker [data-family=' + f + ']');
       await confirm(f, true);
       await click('#visit-store');
@@ -234,7 +238,7 @@ async function interactive(b) {
     pass('Feishu', f, 'direct store handoff');
   }
   await setup('K', 'marketBlocked', 'Lark');
-  await click('#download-tier0');
+  await wait('#picker');
   await click('#default-market');
   await wait('#browser-guide');
   assert.match(await l('#guide-text').innerText(), /应用商店/);
@@ -293,13 +297,11 @@ async function interactive(b) {
   pass('Samsung', 'verified page launch');
   for (const state of ['unlinked', 'missing', 'uninstalled', 'unsupported']) {
     await setup('SM-S9280', state);
-    await wait('#download-tier0');
-    await actions(false);
-    assert(!await l('dialog').isVisible());
-    await shot(p, 'samsung-' + state);
-    await click('#download-tier0');
     await wait('#picker');
-    pass('Samsung', state, 'only store selection');
+    await shot(p, 'samsung-' + state);
+    await click('dialog .close');
+    await actions(false);
+    pass('Samsung', state, 'auto-opens store picker');
   }
   await setup('PHY110', 'unsupported');
   await confirm('oppo');
@@ -312,13 +314,11 @@ async function interactive(b) {
     ['missing', '', ''],
   ]) {
     await setup('iPhone', state, env, source);
-    await wait('.pick-store[data-open="picker"]');
-    await actions(false);
-    assert(!await l('dialog').isVisible());
+    await wait('#picker');
     assert(!await l('.browser-tip').isVisible());
     assert(!await l('#open-tier0').isVisible());
     assert.equal(await p.innerText('code'), '');
-    pass('iPhone', state, env || 'browser', source || 'default', 'no prompt');
+    pass('iPhone', state, env || 'browser', source || 'default', 'auto-opens picker');
   }
   await shot(p, 'iphone');
   await l('body').evaluate(() => {
@@ -326,7 +326,6 @@ async function interactive(b) {
       value: { writeText: async (value) => { window.copied = value; } },
     });
   });
-  await click('.pick-store[data-open="picker"]');
   await wait('#picker');
   assert(!await l('#default-market').isVisible());
   assert.equal(await l('#picker [data-family]').count(), 5);
@@ -476,7 +475,6 @@ async function devices(b) {
   assert(!(await p.isVisible('dialog')));
   pass('manual choice prevents delayed store prompt');
   await go('deny&store=constructor');
-  await p.tap('#download-tier0');
   await p.waitForSelector('#picker');
   pass('denied model, invalid QR');
   await go('download=1&late');
@@ -597,7 +595,7 @@ async function feishuWebview(b) {
     });
   });
   await p.goto(site + '?store=vivo');
-  await p.tap('#download-tier0');
+  await p.waitForSelector('#picker');
   await p.tap('#picker [data-family=vivo]');
   await p.waitForSelector('#visit-store');
   await p.tap('.back');
@@ -613,7 +611,7 @@ async function feishuWebview(b) {
   await shot(p, 'feishu-store-guide');
   pass('Feishu with wv', 'blocked store retains manual choice');
   await p.goto(site + '?store=honor');
-  await p.tap('#download-tier0');
+  await p.waitForSelector('#picker');
   await p.tap('#picker [data-family=honor]');
   await p.tap('#visit-store');
   await p.tap('dialog .close');
@@ -621,7 +619,7 @@ async function feishuWebview(b) {
   assert(!await p.isVisible('dialog'));
   pass('Feishu', 'closing cancels guide');
   await p.goto(site + '?store=oppo');
-  await p.tap('#download-tier0');
+  await p.waitForSelector('#picker');
   await p.tap('#picker [data-family=oppo]');
   await p.tap('#visit-store');
   await p.tap('.back');
@@ -630,7 +628,7 @@ async function feishuWebview(b) {
   assert.equal(await p.innerText('#dialog-title'), stores.huawei[1]);
   pass('Feishu', 'changing store cancels guide');
   await p.goto(site + '?store=xiaomi');
-  await p.tap('#download-tier0');
+  await p.waitForSelector('#picker');
   await p.tap('#picker [data-family=xiaomi]');
   await p.tap('#visit-store');
   assert.equal(await p.evaluate(() => clicked), stores.xiaomi[2]);
@@ -690,6 +688,7 @@ async function desktop(b) {
       }, key);
       assert.equal(await p.getAttribute('.store-visit', 'href'), store[3] || null);
       assert.equal(await p.isVisible('.store-visit'), !!store[3]);
+      assert.equal(await p.isVisible('.store-copy'), !store[3]);
       await fit(p);
       if (out) await p.locator('.code-frame').screenshot({ path: out + '/qr-' + width + '-' + key + '.png' });
       const r = await p.locator('.scan-caption').boundingBox();
