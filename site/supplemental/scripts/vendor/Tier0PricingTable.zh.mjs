@@ -196,6 +196,8 @@ const DOCS = {
   uns: "/product/tier0-platform/uns",
   appBuilder: "/product/tier0-platform/app-builder"
 };
+const showHardware = false;
+const visibleFeature = item => showHardware || item.k !== "hardware";
 const CLOUD_PLANS = [
   {
     id: "trial",
@@ -1116,7 +1118,7 @@ function Tier0PricingTable(props) {
         React.createElement(TagIcon),
         React.createElement("span", null, "首次订阅优惠，最多 3 个月，到期恢复原价")),
       (cycle === "yearly" || cycle === "biennial") && React.createElement("span", { className: "t0p-billing-total" },
-        (cycle === "yearly" ? "年付合计 " : "两年合计 ") + money(billingTotal(id), P.s))
+        "每年 " + price(id, true).big)
     );
   };
   const Column = (i, name, desc, priceNode, button, popular, below, planId) => React.createElement(
@@ -1147,7 +1149,7 @@ function Tier0PricingTable(props) {
       }
     },
     /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: C.sub, marginBottom: 6 } }, p.from ? fill(t(T.plus), { v: p.from }) : t(T.includes)),
-    p.features.map((f) => /* @__PURE__ */ React.createElement(
+    p.features.filter(visibleFeature).map((f) => /* @__PURE__ */ React.createElement(
       "div",
       {
         key: f.text.en,
@@ -1578,7 +1580,7 @@ function Tier0PricingTable(props) {
   };
   const CLOUD_COMPARE = CLOUD_GROUPS.map((g) => ({
     ...g,
-    rows: g.rows.map((r) => ({ ...r, cells: r.cells.slice(1) }))
+    rows: g.rows.filter(visibleFeature).map((r) => ({ ...r, cells: r.cells.slice(1) }))
   }));
   const Section = (title, body) => /* @__PURE__ */ React.createElement(Reveal, { style: { marginTop: mobile ? 52 : 76 } }, /* @__PURE__ */ React.createElement(
     "div",
@@ -1722,7 +1724,7 @@ function Tier0PricingTable(props) {
     children
   );
   const AddOns = Section(
-    t(T.addonsTitle),
+    showHardware ? t(T.addonsTitle) : t(l("Add-ons", "增购项目")),
     /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 16 } }, XCard(
       ICON.seat,
       t(T.seatAdd),
@@ -1750,7 +1752,7 @@ function Tier0PricingTable(props) {
       )),
       fill(t(T.packsDesc), { c: P.credit }),
       t(T.paidOnly)
-    ), XCard(
+    ), showHardware && XCard(
       ICON.hw,
       t(T.hw),
       /* @__PURE__ */ React.createElement("span", { style: { display: "flex", flexWrap: "wrap", gap: 6 } }, Chip(
